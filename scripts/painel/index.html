@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--orange:#FF4A00;--orange-dim:#CC3B00;--orange-light:#FF7033;--charcoal:#1E1A18;--mid:#2E2825;--soft:#3D3632;--line:rgba(255,255,255,.14);--txt:rgba(255,255,255,.76);
---reels:#F04500;--bio:#B58A1F;--seguidores:#1B98AA;--outros:#8A7F76}
+--reels:#F04500;--bio:#2E9BD6;--seguidores:#2F9E57;--stories:#7C5CE0;--direct:#E0559F;--outros:#8A7F76}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--charcoal);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
@@ -31,11 +31,6 @@ button[aria-pressed=true]{background:#fff;color:var(--charcoal);border-color:#ff
 .cta:hover{background:var(--orange-dim)}
 .seg{display:flex;flex-wrap:wrap;gap:0}.seg button+button{margin-left:-1px}
 .aviso{padding:14px 18px;background:var(--mid);border-left:8px solid var(--orange);margin-bottom:22px}
-.origens{display:grid;gap:2px;grid-template-columns:1fr}
-.origens>div{background:var(--mid);padding:22px 20px;border-top:8px solid var(--c)}
-.origens b{display:block;font-weight:900;font-size:64px;line-height:1;letter-spacing:-.05em;margin:10px 0 4px}
-.origens p{color:var(--txt)}
-@media(min-width:760px){.origens{grid-template-columns:repeat(3,1fr)}}
 .kpis{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:8px 0 46px}
 .kpis li{padding:20px 12px 18px 0}
 .kpis b{display:block;font-weight:800;font-size:25px;letter-spacing:-.03em;line-height:1.25}
@@ -47,18 +42,56 @@ section{margin-bottom:54px}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--txt);margin-bottom:8px}
 .leg i,.dot{display:inline-block;width:11px;height:11px;background:var(--c);margin-right:7px}
-#graf{position:relative;height:290px}
-#graf svg{display:block;width:100%;height:100%}
-#graf text{fill:rgba(255,255,255,.7);font:500 12px Montserrat,sans-serif}
-#graf .cap{fill:#fff;font-weight:700}
-#dica{position:absolute;pointer-events:none;background:#fff;color:var(--charcoal);padding:11px 13px;font-size:13px;line-height:1.55;min-width:170px;z-index:3}
-#dica b{display:block;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font-weight:600;font-size:14px;border-radius:99px;color:rgba(255,255,255,.62)}
+.chips button::before{content:"";width:12px;height:12px;border-radius:3px;border:2px solid var(--c);margin-right:9px}
+.chips button[aria-pressed=true]{background:var(--mid);color:#fff;border-color:var(--c)}
+.chips button[aria-pressed=true]::before{background:var(--c)}
+.grafs{display:grid;gap:34px 40px}
+.grafs.sep{grid-template-columns:1fr}@media(min-width:900px){.grafs.sep{grid-template-columns:1fr 1fr}}
+.g h3{margin:0 0 6px;font-size:15px;font-weight:600;display:flex;align-items:baseline;gap:9px}.g h3 b{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-left:auto}
+.g .rolagem{overflow-x:auto;overflow-y:hidden}
+.g .area{position:relative}
+.g svg{display:block}
+.g text{fill:rgba(255,255,255,.7);font:500 12px Montserrat,sans-serif}
+.g .cap{fill:#fff;font-weight:700}
+#dica{position:fixed;pointer-events:none;background:#fff;color:var(--charcoal);padding:11px 13px;font-size:13px;line-height:1.55;min-width:170px;z-index:30;box-shadow:0 12px 30px -10px #000}
+#dica b{font-weight:800}#dica>b{display:block}
 #dica div{display:flex;justify-content:space-between;gap:16px}
-.funil li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:11px 0}
-.funil b{font-weight:800;font-size:19px;letter-spacing:-.02em}
-.funil .bar{grid-column:1/-1;height:22px;background:var(--mid)}
-.funil .bar i{display:block;height:100%;background:var(--orange);border-radius:0 4px 4px 0;min-width:2px}
-.funil small{grid-column:1/-1;color:var(--txt);font-size:13px}
+/* calendário */
+.data{position:relative}
+.data>button svg{width:18px;height:18px;margin-left:10px}
+.cal{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:316px;max-width:calc(100vw - 36px);background:#fff;color:var(--charcoal);padding:16px;box-shadow:0 24px 60px -18px #000}
+.cal .mes{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.cal button{color:inherit;border:0;justify-content:center;padding:0}
+.cal .mes button{width:44px;font-size:22px}.cal button:hover:not(:disabled){background:#EFEFEF}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal .gr span{font-size:12px;font-weight:600;color:#6B625C;padding:6px 0}
+.cal .gr button{min-height:40px;font-weight:600;font-size:14px}
+.cal .gr button:disabled{color:#B9B1AB;cursor:default}
+.cal .gr .meio{background:#FFE4D9}.cal .gr .ponta,.cal .gr .ponta:hover{background:var(--orange)!important;color:#fff;font-weight:800}
+.cal .hj{text-decoration:underline;text-underline-offset:4px}
+.cal p{font-size:13px;line-height:1.4;color:#5A514C;margin:10px 0}
+.cal .ok{width:100%;background:var(--charcoal);color:#fff}.cal .ok:hover{background:var(--soft)!important}
+@media(max-width:700px){.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
+/* funis */
+.funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}}
+.fu{background:var(--mid);padding:20px 22px 22px}
+.fu h3{margin:0 0 16px;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center}
+.fu .et{display:grid;grid-template-columns:repeat(3,1fr) 104px;column-gap:4px;grid-template-rows:auto 118px auto}
+.fu .rot{grid-row:3;padding:8px 6px 0 9px;border-left:1px solid var(--line);border-top:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--txt)}
+.fu .rot.sobe{grid-row:1;border-top:0;border-bottom:1px solid var(--line);padding:0 6px 8px 9px;align-self:end}
+.fu .rot strong{display:block;color:#fff;font-weight:700;font-size:14px}.fu .rot b{color:#fff;font-weight:800}
+.fu .f{grid-row:2;display:grid;place-items:center;font-weight:800;font-size:25px;letter-spacing:-.03em;background:color-mix(in srgb,var(--c) 66%,#1E1A18)}
+.fu .f1{grid-column:1;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
+.fu .f2{grid-column:2;background:var(--c);clip-path:polygon(0 12%,100% 24%,100% 76%,0 88%)}
+.fu .f3{grid-column:3;clip-path:polygon(0 24%,100% 36%,100% 64%,0 76%)}
+.fu .los{grid-row:2;grid-column:4;position:relative;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.3;color:var(--txt);margin-left:8px}
+.fu .los::before{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;border:2px solid rgba(255,255,255,.34);transform:translate(-50%,-50%) rotate(45deg)}
+.fu .los b{display:block;color:#fff;font-size:16px;font-weight:800;letter-spacing:-.03em}
+@media(max-width:560px){.fu{padding:18px 14px}.fu .et{grid-template-columns:repeat(3,1fr) 84px;grid-template-rows:auto 100px auto;column-gap:3px}.fu .f{font-size:20px}.fu .rot{font-size:12px;padding-left:7px;padding-right:0}.fu .rot strong{font-size:12.5px}.fu .los{margin-left:4px;font-size:10px}.fu .los::before{width:56px;height:56px}.fu .los b{font-size:14px}}
+details.mais{margin-top:18px}details.mais summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:#fff}details.mais summary::before{content:"+";font-size:22px;margin-right:10px;color:var(--orange-light)}details.mais[open] summary::before{content:"–"}
+details.mais .funis{margin-top:8px}
 .rol{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:12px 14px 12px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -85,22 +118,26 @@ tr.tot td{font-weight:800}
   <main id="app" hidden>
     <header>
       <div><h1>painel de vendas</h1><p class="sub" id="sub"></p></div>
-      <div class="ctrl"><div class="seg" id="periodo" role="group" aria-label="Período"></div><button id="sair" hidden>Sair</button></div>
+      <div class="ctrl"><div class="seg" id="periodo" role="group" aria-label="Período"></div>
+        <div class="data" id="data"><button type="button" id="abreCal" aria-expanded="false" aria-controls="cal"><span id="calTxt">Escolher data</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg></button><div class="cal" id="cal" role="dialog" aria-label="Escolher data" hidden></div></div>
+        <button id="sair" hidden>Sair</button></div>
     </header>
     <p class="aviso" id="aviso" hidden></p>
 
-    <div class="origens" id="origens"></div>
     <ul class="kpis" id="kpis"></ul>
 
     <section>
-      <div class="cab"><h2 id="gTit"></h2><div class="ctrl"><div class="seg" id="metrica" role="group" aria-label="Métrica"></div><div class="seg" id="passo" role="group" aria-label="Agrupar por"></div></div></div>
-      <div class="leg" id="leg"></div>
-      <div id="graf"><svg role="img"></svg><div id="dica" hidden></div></div>
+      <div class="cab"><div><h2>Funil de cada origem</h2><p class="sub">Quem viu a página, quem foi pro checkout e quem comprou.</p></div></div>
+      <div class="funis" id="funis"></div>
+      <details class="mais"><summary>Ver o funil dos outros canais</summary><div class="funis" id="funisMais"></div></details>
     </section>
 
     <section>
-      <div class="cab"><h2>Da visita até a compra</h2><select id="fOrig" aria-label="Canal do funil"></select></div>
-      <ol class="funil" id="funil"></ol>
+      <div class="cab"><h2 id="gTit"></h2><div class="ctrl"><div class="seg" id="metrica" role="group" aria-label="Métrica"></div><div class="seg" id="passo" role="group" aria-label="Agrupar por"></div></div></div>
+      <div class="cab"><div class="ctrl"><div class="seg" id="modo" role="group" aria-label="Como mostrar"></div><div class="seg" id="tipo" role="group" aria-label="Tipo de gráfico"></div></div></div>
+      <div class="chips" id="chips" role="group" aria-label="Origens no gráfico"></div>
+      <div class="grafs" id="grafs"></div>
+      <div id="dica" hidden></div>
     </section>
 
     <section>
@@ -121,37 +158,69 @@ tr.tot td{font-weight:800}
 <script type="module">
 const C=window.TSV,P=window.Painel,$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!q.has('real'),demo=q.has('demo');
-const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',demais:'var(--outros)'},cor=o=>COR[o]||COR.demais;
+const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',stories:'var(--stories)',direct:'var(--direct)',demais:'var(--outros)'},cor=o=>COR[o]||COR.demais;
 // No gráfico, os canais menores viram uma cor só; a tabela mostra cada um.
-const GRUPOS=['reels','bio','seguidores','demais'],grupoDe=o=>COR[o]?o:'demais',NG={...P.NOMES,demais:'Demais canais'};
+const GRUPOS=['reels','bio','seguidores','stories','direct','demais'],grupoDe=o=>COR[o]?o:'demais',NG={...P.NOMES,demais:'Demais canais'};
 const num=v=>v.toLocaleString('pt-BR'),brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
-const E={dias:30,metrica:'vendas',passo:'dia',orig:'total'};
+const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',tipo:'barras',ver:new Set(GRUPOS.slice(0,5))};
 let dados={},estranhos=0;
 
 function grupo(id,ops,chave){
   $(id).innerHTML=ops.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
   const marcar=()=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==E[chave]));
-  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;E[chave]=chave==='dias'?+b.dataset.v:b.dataset.v;marcar();pintar()};
-  marcar();
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;E[chave]=b.dataset.v;marcar();pintar()};
+  marcar();return marcar;
 }
-grupo('periodo',[[1,'Hoje'],[7,'7 dias'],[30,'30 dias'],[90,'90 dias']],'dias');
+const marcarPer=grupo('periodo',[['hoje','Hoje'],['ontem','Ontem'],['7','7 dias'],['30','30 dias'],['90','90 dias']],'per');
 grupo('metrica',[['vendas','Vendas'],['valor','Faturamento'],['visitantes','Visitantes']],'metrica');
 grupo('passo',[['dia','Por dia'],['semana','Por semana']],'passo');
-$('fOrig').innerHTML='<option value="total">Todos os canais</option>'+P.ORDEM.map(o=>`<option value="${o}">${P.NOMES[o]}</option>`).join('');
-$('fOrig').onchange=e=>{E.orig=e.target.value;funil()};
+grupo('modo',[['sep','Separados'],['juntos','Juntos']],'modo');
+grupo('tipo',[['barras','Barras'],['linhas','Linhas']],'tipo');
+$('chips').innerHTML=GRUPOS.map(o=>`<button type="button" data-v="${o}" style="--c:${COR[o]}" aria-pressed="${E.ver.has(o)}">${NG[o]}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.v;if(E.ver.has(o)){if(E.ver.size===1)return;E.ver.delete(o)}else E.ver.add(o);b.setAttribute('aria-pressed',E.ver.has(o));grafico()};
+
+// Período escolhido: os botões são relativos a hoje; o calendário guarda as datas.
+function datas(){
+  const h=P.diaSP(Date.now());
+  if(E.per==='cal')return [E.ini,E.fim];
+  if(E.per==='hoje')return [h,h];
+  if(E.per==='ontem'){const o=P.somaDias(h,-1);return [o,o]}
+  return [P.somaDias(h,1-E.per),h];
+}
+let mesCal='',parcial=false;
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function calendario(foco){
+  const h=P.diaSP(Date.now()),[a,b]=datas(),[y,m]=mesCal.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),v=new Date(Date.UTC(y,m-1,1)).getUTCDay();
+  let g=['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(v);
+  for(let i=1;i<=n;i++){const d=mesCal+'-'+String(i).padStart(2,'0');g+=`<button type="button" data-d="${d}" aria-label="${i} de ${MES[m-1]} de ${y}" class="${d===a||d===b?'ponta':d>a&&d<b?'meio':''}${d===h?' hj':''}"${d>h?' disabled':''}${d>=a&&d<=b?' aria-pressed="true"':''}>${i}</button>`}
+  $('cal').innerHTML=`<div class="mes"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><span>${MES[m-1]} de ${y}</span><button type="button" data-m="1" aria-label="Próximo mês"${mesCal>=h.slice(0,7)?' disabled style="visibility:hidden"':''}>›</button></div><div class="gr">${g}</div><p>${parcial?'Mostrando só esse dia. Pra ver um período, toque no último dia dele.':'Toque num dia. Pra ver um período, toque no primeiro e depois no último.'}</p><button type="button" class="ok">Pronto</button>`;
+  if(foco)$('cal').querySelector(foco)?.focus();
+}
+function fecharCal(volta){ $('cal').hidden=true;parcial=false;$('abreCal').setAttribute('aria-expanded','false');if(volta)$('abreCal').focus() }
+$('abreCal').onclick=()=>{if(!$('cal').hidden)return fecharCal();mesCal=datas()[1].slice(0,7);$('cal').hidden=false;$('abreCal').setAttribute('aria-expanded','true');calendario()};
+$('cal').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m){const [y,m]=mesCal.split('-').map(Number);mesCal=new Date(Date.UTC(y,m-1+ +b.dataset.m,1)).toISOString().slice(0,7);return calendario(`[data-m="${b.dataset.m}"]`)}
+  const d=b.dataset.d;if(!d)return fecharCal(true);
+  if(parcial&&d!==E.ini){[E.ini,E.fim]=[E.ini,d].sort();marcarPer();pintar();return fecharCal(true)}
+  E.per='cal';E.ini=E.fim=d;parcial=true;marcarPer();pintar();calendario(`[data-d="${d}"]`);
+};
+document.addEventListener('pointerdown',e=>{if(!$('cal').hidden&&!$('data').contains(e.target))fecharCal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cal').hidden)fecharCal(true)});
 
 let R;
 function pintar(){
-  const hoje=P.diaSP(Date.now()),ini=P.somaDias(hoje,1-E.dias);
-  R=P.calcular(dados,ini,hoje);
-  const A=P.calcular(dados,P.somaDias(ini,-E.dias),P.somaDias(ini,-1)).total,T=R.total;
-  $('sub').textContent=E.dias===1?'Hoje, '+dm(hoje):`De ${dm(ini)} a ${dm(hoje)}`;
-  $('origens').innerHTML=['reels','bio','seguidores'].map(o=>{const x=R.por[o];return `<div style="--c:${COR[o]}">${P.NOMES[o]}<b>${num(x.vendas)}</b><p>${x.vendas===1?'venda':'vendas'} de ${num(x.visitantes)} ${x.visitantes===1?'visitante':'visitantes'} (${pct(x.vendas,x.visitantes)})</p></div>`}).join('');
-  const antes=E.dias===1?'ontem':`${E.dias} dias antes`;
+  const [ini,fim]=datas(),hoje=P.diaSP(Date.now()),dias=Math.round((Date.parse(fim)-Date.parse(ini))/864e5)+1;
+  R=P.calcular(dados,ini,fim);
+  const A=P.calcular(dados,P.somaDias(ini,-dias),P.somaDias(ini,-1)).total,T=R.total,ano=d=>d.slice(0,4)===hoje.slice(0,4)?dm(d):dm(d)+'/'+d.slice(0,4);
+  const faixa=ini===fim?ano(ini):`${ano(ini)} a ${ano(fim)}`;
+  $('sub').textContent=E.per==='hoje'?'Hoje, '+faixa:E.per==='ontem'?'Ontem, '+faixa:ini===fim?'Dia '+faixa:'De '+faixa;
+  $('calTxt').textContent=E.per==='cal'?faixa:'Escolher data';$('abreCal').setAttribute('aria-pressed',E.per==='cal');
+  const antes=E.per==='hoje'?'ontem':dias===1?'dia anterior':`${dias} dias antes`;
   $('kpis').innerHTML=[
     ['Vendas no total',num(T.vendas),`${antes}: ${num(A.vendas)}`],
     ['Faturamento',brl(T.valor),`${antes}: ${brl(A.valor)}`],
@@ -160,13 +229,17 @@ function pintar(){
     ['Aguardando pagamento',num(T.aguardando),'Pix ou boleto gerado'],
     ['Reembolsos',num(T.reembolsos),`${num(T.recusadas)} com cartão recusado`]
   ].map(k=>`<li><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></li>`).join('');
-  funil();tabela();grafico();
+  funis();tabela();grafico();
 }
-function funil(){
-  const x=E.orig==='total'?R.total:R.por[E.orig];
-  const f=[['Visitaram a página',x.visitantes],['Viram a oferta',x.oferta],['Foram pro checkout',x.checkout],['Preencheram os dados',x.preencheu],['Compraram',x.vendas]];
-  const topo=Math.max(1,...f.map(i=>i[1]));
-  $('funil').innerHTML=f.map((i,n)=>`<li><span>${i[0]}</span><b>${num(i[1])}</b><div class="bar"><i style="width:${i[1]/topo*100}%"></i></div>${n?`<small>${pct(i[1],f[n-1][1])} de quem tava na etapa anterior</small>`:`<small>${num(x.views)} visualizações no total</small>`}</li>`).join('');
+function funis(){
+  const um=(nome,x,c)=>`<article class="fu" style="--c:${c}"><h3><i class="dot"></i>${nome}</h3><div class="et">
+    <div class="f f1">${num(x.visitantes)}</div><div class="rot" style="grid-column:1/3;margin-right:10px"><strong>Viram a página</strong>começo do funil</div>
+    <div class="f f2">${num(x.checkout)}</div><div class="rot sobe" style="grid-column:2/4"><strong>Foram pro checkout</strong><b>${pct(x.checkout,x.visitantes)}</b> de quem viu</div>
+    <div class="f f3">${num(x.vendas)}</div><div class="rot" style="grid-column:3/5"><strong>Compraram</strong><b>${pct(x.vendas,x.checkout)}</b> do checkout</div>
+    <div class="los"><b>${pct(x.vendas,x.visitantes)}</b>visita<br>→ venda</div></div></article>`;
+  const fixos=GRUPOS.slice(0,5);
+  $('funis').innerHTML=fixos.map(o=>um(P.NOMES[o],R.por[o],COR[o])).join('')+um('Todos os canais somados',R.total,COR.demais);
+  $('funisMais').innerHTML=P.ORDEM.filter(o=>!fixos.includes(o)).map(o=>um(P.NOMES[o],R.por[o],COR.demais)).join('');
 }
 function tabela(){
   const l=(n,x,o)=>`<tr class="${!o?'tot':x.views||x.vendas||x.preencheu?'':'zero'}"><td>${o?`<i class="dot" style="--c:${cor(o)}"></i>`:''}${n}</td><td>${num(x.visitantes)}</td><td>${num(x.oferta)}</td><td>${num(x.checkout)}</td><td>${num(x.preencheu)}</td><td>${num(x.vendas)}</td><td>${pct(x.vendas,x.visitantes)}</td><td>${brl(x.valor)}</td></tr>`;
@@ -175,37 +248,54 @@ function tabela(){
   $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
 }
 function grafico(){
-  const m=E.metrica,f=m==='valor'?brl:num,cols=[];
-  Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{},t:0});P.ORDEM.forEach(o=>{const n=R.dias[d][o][m],g=grupoDe(o);c.v[g]=(c.v[g]||0)+n;c.t+=n})});
-  $('gTit').textContent={vendas:'Vendas',valor:'Faturamento',visitantes:'Visitantes'}[m]+(E.passo==='dia'?' por dia':' por semana');
-  const ativos=GRUPOS.filter(o=>o!=='demais'||cols.some(c=>c.v.demais));
-  $('leg').innerHTML=ativos.map(o=>`<span style="--c:${COR[o]}"><i></i>${NG[o]}</span>`).join('');
-  const svg=$('graf').firstElementChild,W=$('graf').clientWidth,H=290,eixo=m==='valor'?66:42,top=24,base=H-28;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.setAttribute('aria-label',$('gTit').textContent+'. Os mesmos números estão nas tabelas abaixo.');
-  const max=Math.max(...cols.map(c=>c.t),0),esc10=m==='valor'?100:1,bruto=(max/esc10||4)/4,p10=10**Math.floor(Math.log10(Math.max(bruto,1)));
-  const passo=Math.max(1,[1,2,5,10].map(x=>x*p10).find(x=>x>=bruto))*esc10,teto=Math.max(passo*Math.ceil(max/passo),passo*4);
-  const y=v=>base-(base-top)*v/teto,larg=(W-eixo)/cols.length,w=Math.min(24,Math.max(2,larg*.66));
+  const m=E.metrica,f=m==='valor'?brl:num,cols=[],ver=GRUPOS.filter(o=>E.ver.has(o)),juntos=E.modo==='juntos';
+  Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{}});P.ORDEM.forEach(o=>{const g=grupoDe(o);c.v[g]=(c.v[g]||0)+R.dias[d][o][m]})});
+  $('gTit').textContent={vendas:'Vendas',valor:'Faturamento',visitantes:'Visitantes'}[m]+(E.passo==='dia'?' por dia':' por semana')+', por origem';
+  // Mesma escala em todos, pra dar pra comparar um com o outro.
+  const max=Math.max(0,...cols.flatMap(c=>ver.map(o=>c.v[o]))),un=m==='valor'?100:1,bruto=(max/un||4)/4,p10=10**Math.floor(Math.log10(Math.max(bruto,1)));
+  const passo=Math.max(1,[1,2,5,10].map(x=>x*p10).find(x=>x>=bruto))*un,teto=Math.max(passo*Math.ceil(max/passo),passo*4);
+  const cx=$('grafs');cx.className='grafs'+(juntos?'':' sep');
+  const quadros=juntos?[ver]:ver.map(o=>[o]);
+  cx.innerHTML=quadros.map(q=>`<div class="g"><h3>${q.length===1?`<span><i class="dot" style="--c:${COR[q[0]]}"></i>${NG[q[0]]}</span><b>${f(cols.reduce((a,c)=>a+c.v[q[0]],0))}</b>`:q.map(o=>`<span><i class="dot" style="--c:${COR[o]}"></i>${NG[o]}</span>`).join('')}</h3><div class="rolagem"><div class="area"></div></div></div>`).join('');
+  if(juntos&&ver.length>1)cx.querySelector('h3').style.cssText='flex-wrap:wrap;font-size:14px;gap:6px 18px';
+  quadros.forEach((q,i)=>desenhar(cx.children[i].querySelector('.area'),q,cols,{m,f,passo,teto,max}));
+}
+function desenhar(area,ser,cols,{m,f,passo,teto,max}){
+  const linhas=E.tipo==='linhas',H=E.modo==='juntos'?320:210,eixo=m==='valor'?70:42,top=24,base=H-28,disp=area.parentElement.clientWidth;
+  // No celular, barras demais ficam ilegíveis: o gráfico cresce e rola pro lado.
+  const W=Math.max(disp,linhas?0:eixo+cols.length*(ser.length*5+5)),larg=(W-eixo)/cols.length,y=v=>base-(base-top)*v/teto,X=i=>eixo+larg*(i+.5);
   let s='';
   for(let v=0;v<=teto;v+=passo)s+=`<line x1="${eixo}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?.1:.3})"/><text x="${eixo-10}" y="${y(v)+4}" text-anchor="end">${m==='valor'?'R$ '+num(v/100):num(v)}</text>`;
-  const cada=Math.ceil(cols.length/Math.max(1,Math.floor((W-eixo)/58))),pico=cols.findIndex(c=>c.t===max);
-  cols.forEach((c,i)=>{
-    const cx=eixo+larg*(i+.5);let ac=0;const segs=GRUPOS.filter(o=>c.v[o]);
-    segs.forEach((o,n)=>{const y0=y(ac),y1=y(ac+=c.v[o]),ult=n===segs.length-1,h=Math.max(1,y0-y1-(n?2:0)),r=ult?Math.min(4,w/2,h):0,yb=y1+h;
-      s+=`<path fill="${COR[o]}" d="M${cx-w/2} ${yb}V${y1+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V${yb}z"/>`});
-    if(i%cada===0)s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${dm(c.k)}</text>`;
-    if(max&&i===pico)s+=`<text class="cap" x="${Math.min(W-30,Math.max(eixo+30,cx))}" y="${y(c.t)-8}" text-anchor="middle">${f(c.t)}</text>`;
+  const cada=Math.ceil(cols.length/Math.max(1,Math.floor((W-eixo)/58)));
+  cols.forEach((c,i)=>{if(i%cada===0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${dm(c.k)}</text>`});
+  if(linhas)ser.forEach(o=>{
+    s+=`<polyline fill="none" stroke="${COR[o]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${cols.map((c,i)=>X(i)+','+y(c.v[o])).join(' ')}"/>`;
+    if(cols.length<=14)cols.forEach((c,i)=>{s+=`<circle cx="${X(i)}" cy="${y(c.v[o])}" r="4" fill="${COR[o]}" stroke="#1E1A18" stroke-width="2"/>`});
   });
-  svg.innerHTML=s;
-  const dica=$('dica'),sair=()=>{dica.hidden=true};
-  $('graf').onpointermove=$('graf').onpointerdown=e=>{
-    const x=e.clientX-$('graf').getBoundingClientRect().left,i=Math.floor((x-eixo)/larg),c=cols[i];if(!c)return sair();
-    dica.innerHTML=`<b>${E.passo==='dia'?dm(c.k):'Semana de '+dm(c.k)}</b>`+ativos.map(o=>`<div><span><i class="dot" style="--c:${COR[o]}"></i>${NG[o]}</span><b>${f(c.v[o]||0)}</b></div>`).join('')+`<div><span>Total</span><b>${f(c.t)}</b></div>`;
-    dica.hidden=false;const l=eixo+larg*(i+.5)+16;dica.style.top='10px';dica.style.left=(l+dica.offsetWidth>W?Math.max(0,l-dica.offsetWidth-32):l)+'px';
+  else{
+    const w=Math.min(24,Math.max(2,(larg*.76-(ser.length-1)*2)/ser.length)),bloco=w*ser.length+2*(ser.length-1);
+    cols.forEach((c,i)=>ser.forEach((o,n)=>{const v=c.v[o];if(!v)return;const h=Math.max(1,base-y(v)),r=Math.min(4,w/2,h),x=X(i)-bloco/2+n*(w+2);
+      s+=`<path fill="${COR[o]}" d="M${x} ${base}V${base-h+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V${base}z"/>`}));
+  }
+  const mx=Math.max(0,...cols.flatMap(c=>ser.map(o=>c.v[o])));
+  if(mx){const i=cols.findIndex(c=>ser.some(o=>c.v[o]===mx));s+=`<text class="cap" x="${Math.min(W-30,Math.max(eixo+30,X(i)))}" y="${y(mx)-9}" text-anchor="middle">${f(mx)}</text>`}
+  area.style.width=W+'px';
+  area.innerHTML=`<svg role="img" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${$('gTit').textContent}: ${ser.map(o=>NG[o]+', '+f(cols.reduce((a,c)=>a+c.v[o],0))).join('; ')}. Os totais também estão na tabela abaixo.">${s}<line class="mira" y1="${top}" y2="${base}" stroke="rgba(255,255,255,.4)" visibility="hidden"/></svg>`;
+  if(W>disp)area.parentElement.scrollLeft=W;
+  const dica=$('dica'),mira=area.querySelector('.mira'),sair=()=>{dica.hidden=true;mira.setAttribute('visibility','hidden')};
+  area.onpointermove=area.onpointerdown=e=>{
+    const i=Math.floor((e.clientX-area.getBoundingClientRect().left-eixo)/larg),c=cols[i];if(!c)return sair();
+    mira.setAttribute('x1',X(i));mira.setAttribute('x2',X(i));mira.setAttribute('visibility','visible');
+    dica.innerHTML=`<b>${E.passo==='dia'?dm(c.k):'Semana de '+dm(c.k)}</b>`+ser.map(o=>`<div><span><i class="dot" style="--c:${COR[o]}"></i>${NG[o]}</span><b>${f(c.v[o])}</b></div>`).join('')+(ser.length>1?`<div><span>Soma</span><b>${f(ser.reduce((a,o)=>a+c.v[o],0))}</b></div>`:'');
+    dica.hidden=false;
+    const l=e.clientX+18;dica.style.left=(l+dica.offsetWidth>innerWidth-8?Math.max(8,e.clientX-dica.offsetWidth-18):l)+'px';dica.style.top=Math.max(8,Math.min(innerHeight-dica.offsetHeight-8,e.clientY-30))+'px';
   };
-  $('graf').onpointerleave=sair;
+  area.onpointerleave=e=>{if(e.pointerType!=='touch')sair()};
 }
-const tam=new ResizeObserver(()=>{if(R)grafico()});tam.observe($('graf'));
+const limpa=()=>{$('dica').hidden=true;document.querySelectorAll('.mira').forEach(m=>m.setAttribute('visibility','hidden'))};
+addEventListener('scroll',limpa,{passive:true});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.area'))limpa()});
+let largAnt=0;
+new ResizeObserver(()=>{const w=$('grafs').clientWidth;if(R&&w&&w!==largAnt){largAnt=w;grafico()}}).observe($('grafs'));
 
 function abrir(){ $('porta').hidden=true;$('app').hidden=false }
 function porta(txt,botao){ $('app').hidden=true;$('porta').hidden=false;$('portaTxt').textContent=txt;$('entrar').hidden=!botao }
