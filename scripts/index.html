@@ -62,22 +62,23 @@ p.t b{color:var(--texto)}
 .topo .fundo{z-index:0}.topo .provas{z-index:3;pointer-events:none}
 .topo .fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 48%);mask-image:linear-gradient(90deg,transparent 4%,#000 48%)}
 .topo .fundo::after{content:"";position:absolute;inset:-2px;background:linear-gradient(rgba(23,20,18,.25),transparent 22%,transparent 58%,#171412)}
-.topo .ficha{left:auto;bottom:auto;right:6%;top:44px;max-width:150px;padding:10px 14px;border-radius:14px;font-size:12px;line-height:1.3}.topo .ficha strong{font-size:19px}
+.topo .ficha{left:auto;bottom:auto;right:4%;top:21%;max-width:130px;padding:10px 13px;border-radius:14px;font-size:12px;line-height:1.3;animation:flutua 3.2s ease-in-out infinite alternate}.topo .ficha strong{font-size:19px}
 .nome{font-weight:900;text-transform:lowercase;font-size:clamp(37px,3.9vw,50px);line-height:.88;letter-spacing:-.055em;color:#F0EDE8}
 h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.14;margin-top:34px}
 .topo .promessa{margin-top:16px;color:rgba(255,255,255,.8)}
 .ficha{position:absolute;background:rgba(23,20,18,.93);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 17px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.75);box-shadow:0 20px 40px -14px #000;animation:boia 6s ease-in-out infinite}
 .ficha strong{display:block;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#fff}
 .ficha.x{left:-20px;bottom:44px}.ficha.y{right:-16px;top:34px;animation-delay:-3s}
+@keyframes flutua{from{transform:translateY(-11px) rotate(-2.5deg)}to{transform:translateY(11px) rotate(2.5deg)}}
 @keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .selos{display:flex;gap:20px;flex-wrap:wrap;margin-top:17px;font-size:14px;color:var(--fosco)}
 .selos span{display:inline-flex;align-items:center;gap:7px}.selos svg{width:17px;height:17px;color:var(--laranja)}
 
 /* faixa que corre */
 .corre{background:var(--laranja);color:#fff;padding:15px 0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:19px;letter-spacing:-.01em}
-.corre div{display:inline-flex;animation:corre 38s linear infinite}
+.corre div{display:inline-flex;will-change:transform}.corre div.vai{animation:corre 38s linear infinite}
 .corre span::after{content:"";display:inline-block;width:8px;height:8px;margin:0 20px;background:#171412;transform:rotate(45deg) translateY(-2px)}
-@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes corre{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* conversa */
 .lado{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
@@ -230,7 +231,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   .ficha{padding:10px 14px}.ficha strong{font-size:18px}
   .ficha.x{left:-6px;bottom:20px}.ficha.y{right:-6px;top:20px}
   .topo .provas{left:0;width:auto}
-  .topo .ficha{right:16px;top:20px;max-width:116px;padding:8px 11px;border-radius:12px;font-size:10.5px}.topo .ficha strong{font-size:16px}
+  .topo .ficha{right:calc(50% - var(--l)*.5 + 9px);top:calc(var(--l)*.28);max-width:100px;padding:8px 9px;border-radius:12px;font-size:10px}.topo .ficha strong{font-size:16px}
   .filme .ficha.x{left:-8px;bottom:34px}.filme .ficha.y{right:-8px;top:66px}.aula .ficha.y{right:-8px;top:auto;bottom:-36px}
   .grade{grid-template-columns:1fr 1fr}
   .res li{grid-template-columns:60px 1fr;gap:12px;padding:23px 0}
@@ -245,6 +246,8 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .cs>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}
+  /* movimentos leves continuam, a pedido do dono da página */
+  .corre div.vai{animation:corre 50s linear infinite!important}.topo .ficha{animation:flutua 4s ease-in-out infinite alternate!important}
 }
 </style>
 </head>
@@ -478,7 +481,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
     ['Seu time fala a mesma língua','Todo mundo conduz a venda do melhor jeito, não cada um do seu.']
   ].map(function(r,i){return '<li class="rv"><span class="n">0'+(i+1)+'</span><div><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div></li>'}).join('');
   var q=['Imóveis','Serviços','Consultas','Cursos','Seguros','Carros','Projetos','Mentorias','Estética','Energia solar','Consórcio','Moda'].map(function(t){return '<span>'+t+'</span>'}).join('');
-  $('corre').innerHTML=q+q;
+  $('corre').innerHTML=q+q;void $('corre').offsetWidth;$('corre').classList.add('vai');
 
   // Entradas ao rolar
   todos('.cs').forEach(function(p){[].forEach.call(p.children,function(c,i){c.style.setProperty('--i',i)})});
