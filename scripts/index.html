@@ -62,11 +62,11 @@ p.t b{color:var(--texto)}
 .topo .fundo{z-index:0}.topo .provas{z-index:3;pointer-events:none}
 .topo .fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 48%);mask-image:linear-gradient(90deg,transparent 4%,#000 48%)}
 .topo .fundo::after{content:"";position:absolute;inset:-2px;background:linear-gradient(rgba(23,20,18,.25),transparent 22%,transparent 58%,#171412)}
-.avisos{--h:54px;--p:63px;position:absolute;right:3%;top:20%;width:184px;height:calc(var(--p)*3)}
-.avisos li{position:absolute;left:0;right:0;top:0;height:var(--h);display:flex;align-items:center;gap:10px;padding:0 13px;border-radius:16px;background:rgba(255,255,255,.93);color:#1E1A18;font-size:12px;line-height:1.25;box-shadow:0 14px 28px -12px rgba(0,0,0,.6);opacity:0;animation:avisa 11s cubic-bezier(.3,.8,.3,1) infinite;animation-delay:calc((var(--i) - 5)*2.2s)}
-.avisos i{font-style:normal;font-size:21px;line-height:1}.avisos b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em}.avisos small{font-size:11px;color:rgba(30,26,24,.68)}
+.avisos{--h:54px;--p:63px;position:absolute;right:14px;top:20%;width:208px;height:calc(var(--p)*3)}
+.avisos li{position:absolute;left:0;right:0;top:0;height:var(--h);display:flex;align-items:center;gap:10px;padding:0 13px;border-radius:16px;background:rgba(255,255,255,.93);color:#1E1A18;font-size:12px;line-height:1.25;box-shadow:0 14px 28px -12px rgba(0,0,0,.6);opacity:0;animation:avisa 6.5s cubic-bezier(.3,.8,.3,1) infinite;animation-delay:calc((var(--i) - 5)*1.3s)}
+.avisos i{font-style:normal;font-size:21px;line-height:1}.avisos b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em}.avisos b,.avisos u{white-space:nowrap}.avisos small{display:block;font-size:12px;font-weight:400;color:rgba(30,26,24,.78)}.avisos u{text-decoration:none}
 @keyframes avisa{0%{opacity:0;transform:translateY(calc(var(--p)*2.6)) scale(.8)}5%,20%{opacity:1;transform:translateY(calc(var(--p)*2))}25%,40%{opacity:1;transform:translateY(var(--p))}45%,60%{opacity:1;transform:translateY(0)}65%,100%{opacity:0;transform:translateY(calc(var(--p)*-.6)) scale(.9)}}
-@media(max-width:1100px){.avisos{--h:42px;--p:49px;width:112px;right:10px}.avisos li{gap:7px;padding:0 9px;border-radius:13px}.avisos i{font-size:17px}.avisos b{font-size:11px;line-height:1.2}.avisos small{display:none}}
+@media(max-width:1240px){.avisos{--h:50px;--p:56px;width:127px;right:8px}.avisos li{gap:6px;padding:0 7px;border-radius:13px}.avisos i{font-size:15px}.avisos b{font-size:10.5px;letter-spacing:-.035em;line-height:1.2}.avisos small{font-size:10px;line-height:1.2;margin-top:1px}}
 .nome{font-weight:900;text-transform:lowercase;font-size:clamp(37px,3.9vw,50px);line-height:.88;letter-spacing:-.055em;color:#F0EDE8}
 h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.14;margin-top:34px}
 .topo .promessa{margin-top:16px;color:rgba(255,255,255,.8)}
@@ -234,7 +234,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   .ficha{padding:10px 14px}.ficha strong{font-size:18px}
   .ficha.x{left:-6px;bottom:20px}.ficha.y{right:-6px;top:20px}
   .topo .provas{left:0;width:auto}
-  .avisos{--h:38px;--p:44px;width:102px;right:calc(50% - var(--l)*.5 + 8px);top:calc(var(--l)*.25)}.avisos b{font-size:10.5px}
+  .avisos{--h:47px;--p:52px;width:116px;right:calc(50% - var(--l)*.5 + 5px);top:calc(var(--l)*.23)}.avisos li{gap:5px;padding:0 6px}.avisos i{font-size:13px;width:15px;overflow:hidden}.avisos b{font-size:9.6px;letter-spacing:-.045em}
   .filme .ficha.x{left:-8px;bottom:34px}.filme .ficha.y{right:-8px;top:66px}.aula .ficha.y{right:-8px;top:auto;bottom:-36px}
   .grade{grid-template-columns:1fr 1fr}
   .res li{grid-template-columns:60px 1fr;gap:12px;padding:23px 0}
@@ -250,7 +250,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .cs>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}
   /* movimentos leves continuam, a pedido do dono da página */
-  .corre div.vai{animation:corre 50s linear infinite!important}.avisos li{animation:avisa 14s ease infinite!important;animation-delay:calc((var(--i) - 5)*2.8s)!important}
+  .corre div.vai{animation:corre 50s linear infinite!important}.avisos li{animation:avisa 10s ease infinite!important;animation-delay:calc((var(--i) - 5)*2s)!important}
 }
 </style>
 </head>
@@ -274,11 +274,11 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   </div>
   <div class="provas">
     <ul class="avisos" aria-hidden="true">
-      <li style="--i:0"><i>💰</i><span><b>Venda realizada</b><small>pelo WhatsApp</small></span></li>
-      <li style="--i:1"><i>✍️</i><span><b>Contrato assinado</b><small>proposta aceita</small></span></li>
-      <li style="--i:2"><i>✅</i><span><b>Pix recebido</b><small>no mesmo dia</small></span></li>
-      <li style="--i:3"><i>💰</i><span><b>Venda realizada</b><small>no presencial</small></span></li>
-      <li style="--i:4"><i>🤝</i><span><b>Negócio fechado</b><small>por telefone</small></span></li>
+      <li style="--i:0"><i>💰</i><span><b>Venda realizada</b><small>Você recebeu <u>R$ 1.500</u></small></span></li>
+      <li style="--i:1"><i>✍️</i><span><b>Contrato assinado</b><small>Contrato de <u>R$ 12.000</u></small></span></li>
+      <li style="--i:2"><i>✅</i><span><b>Pix recebido</b><small>Você recebeu <u>R$ 3.200</u></small></span></li>
+      <li style="--i:3"><i>💰</i><span><b>Venda realizada</b><small>Você vendeu <u>R$ 500.000</u></small></span></li>
+      <li style="--i:4"><i>🤝</i><span><b>Negócio fechado</b><small>Comissão de <u>R$ 8.000</u></small></span></li>
     </ul>
   </div>
 </section>
