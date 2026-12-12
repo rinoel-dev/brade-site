@@ -62,7 +62,7 @@ p.t b{color:var(--texto)}
 .topo .fundo{z-index:0}.topo .provas{z-index:3;pointer-events:none}
 .topo .fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 48%);mask-image:linear-gradient(90deg,transparent 4%,#000 48%)}
 .topo .fundo::after{content:"";position:absolute;inset:-2px;background:linear-gradient(rgba(23,20,18,.25),transparent 22%,transparent 58%,#171412)}
-.topo .ficha.y{right:6%;top:57%}.topo .ficha.x{left:30%;bottom:11%}
+.topo .ficha{left:auto;bottom:auto;right:6%;top:44px;max-width:150px;padding:10px 14px;border-radius:14px;font-size:12px;line-height:1.3}.topo .ficha strong{font-size:19px}
 .nome{font-weight:900;text-transform:lowercase;font-size:clamp(37px,3.9vw,50px);line-height:.88;letter-spacing:-.055em;color:#F0EDE8}
 h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.14;margin-top:34px}
 .topo .promessa{margin-top:16px;color:rgba(255,255,255,.8)}
@@ -229,8 +229,8 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   .topo .selos{justify-content:center}
   .ficha{padding:10px 14px}.ficha strong{font-size:18px}
   .ficha.x{left:-6px;bottom:20px}.ficha.y{right:-6px;top:20px}
-  .topo .provas{position:relative;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;margin-top:26px}
-  .topo .ficha{position:static;animation:none}
+  .topo .provas{left:0;width:auto}
+  .topo .ficha{right:16px;top:20px;max-width:116px;padding:8px 11px;border-radius:12px;font-size:10.5px}.topo .ficha strong{font-size:16px}
   .filme .ficha.x{left:-8px;bottom:34px}.filme .ficha.y{right:-8px;top:66px}.aula .ficha.y{right:-8px;top:auto;bottom:-36px}
   .grade{grid-template-columns:1fr 1fr}
   .res li{grid-template-columns:60px 1fr;gap:12px;padding:23px 0}
@@ -267,8 +267,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
     </div>
   </div>
   <div class="provas">
-    <div class="ficha y"><strong>R$ 20M+</strong>total vendido</div>
-    <div class="ficha x"><strong>4.000+</strong>vendas do time que liderei</div>
+    <div class="ficha"><strong>4.000+</strong>vendas do time que liderei</div>
   </div>
 </section>
 
