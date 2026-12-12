@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Táticas e Scripts de Vendas | Brade</title>
+<meta property="og:title" content="Táticas e Scripts de Vendas">
+<meta property="og:description" content="Aprenda a falar de um jeito que faz o cliente querer comprar de você.">
+<meta property="og:image" content="https://rinoel.com.br/scripts/img/og.jpg">
+<style>body{background:#1E1A18}</style>
+<script>
+// Link curto: marca a origem e abre a página. ?v=palavra identifica o vídeo, story ou anúncio.
+(function(){
+  var q=new URLSearchParams(location.search),v=q.get('v');
+  q.delete('v');
+  q.set('utm_source','whatsapp');q.set('utm_medium','whatsapp');q.set('utm_campaign','taticas-scripts');
+  if(v)q.set('utm_content',v);
+  location.replace('../?'+q.toString());
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../?utm_source=whatsapp&amp;utm_medium=whatsapp&amp;utm_campaign=taticas-scripts"></noscript>
+</head>
+<body></body>
+</html>

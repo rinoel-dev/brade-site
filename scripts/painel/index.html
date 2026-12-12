@@ -24,6 +24,8 @@ h2{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2}
 .sub{color:var(--txt);font-size:14px}
 button,.btn{font:700 15px/1.2 Montserrat,sans-serif;color:#fff;background:none;border:1px solid var(--line);padding:0 15px;min-height:44px;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;text-decoration:none}
 button:hover{background:var(--soft)}
+select{font:700 16px/1.2 Montserrat,sans-serif;color:#fff;background:var(--mid);border:1px solid var(--line);min-height:46px;padding:0 12px;border-radius:0}
+tr.zero td{color:rgba(255,255,255,.5)}
 button[aria-pressed=true]{background:#fff;color:var(--charcoal);border-color:#fff}
 .cta{background:var(--orange);border-color:var(--orange);font-size:19px;font-weight:800;min-height:58px;padding:0 26px}
 .cta:hover{background:var(--orange-dim)}
@@ -97,17 +99,17 @@ tr.tot td{font-weight:800}
     </section>
 
     <section>
-      <div class="cab"><h2>Da visita até a compra</h2><div class="seg" id="fOrig" role="group" aria-label="Origem do funil"></div></div>
+      <div class="cab"><h2>Da visita até a compra</h2><select id="fOrig" aria-label="Canal do funil"></select></div>
       <ol class="funil" id="funil"></ol>
     </section>
 
     <section>
-      <div class="cab"><h2>Comparação entre os links</h2></div>
+      <div class="cab"><h2>Todos os canais</h2></div>
       <div class="rol" tabindex="0"><table id="tab"></table></div>
     </section>
 
     <div class="cols">
-      <section><div class="cab"><h2>Vendas por vídeo</h2></div><div class="rol"><table id="vid"></table></div></section>
+      <section><div class="cab"><h2>Por vídeo, story ou anúncio</h2></div><div class="rol"><table id="vid"></table></div></section>
       <section><div class="cab"><h2>Últimos pedidos</h2></div><div class="rol" tabindex="0"><table class="esq" id="ped"></table></div></section>
     </div>
     <p class="sub">“Preencheram” é quem deixou os dados no checkout: comprou, gerou Pix ou boleto, teve o cartão recusado ou abandonou. Visitantes contam uma vez por aparelho por dia. A venda entra no dia em que o pagamento foi aprovado.</p>
@@ -119,7 +121,9 @@ tr.tot td{font-weight:800}
 <script type="module">
 const C=window.TSV,P=window.Painel,$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!q.has('real'),demo=q.has('demo');
-const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',outros:'var(--outros)'};
+const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',demais:'var(--outros)'},cor=o=>COR[o]||COR.demais;
+// No gráfico, os canais menores viram uma cor só; a tabela mostra cada um.
+const GRUPOS=['reels','bio','seguidores','demais'],grupoDe=o=>COR[o]?o:'demais',NG={...P.NOMES,demais:'Demais canais'};
 const num=v=>v.toLocaleString('pt-BR'),brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
@@ -137,7 +141,8 @@ function grupo(id,ops,chave){
 grupo('periodo',[[1,'Hoje'],[7,'7 dias'],[30,'30 dias'],[90,'90 dias']],'dias');
 grupo('metrica',[['vendas','Vendas'],['valor','Faturamento'],['visitantes','Visitantes']],'metrica');
 grupo('passo',[['dia','Por dia'],['semana','Por semana']],'passo');
-grupo('fOrig',[['total','Todos'],['reels','Reels'],['bio','Bio'],['seguidores','Seguidores']],'orig');
+$('fOrig').innerHTML='<option value="total">Todos os canais</option>'+P.ORDEM.map(o=>`<option value="${o}">${P.NOMES[o]}</option>`).join('');
+$('fOrig').onchange=e=>{E.orig=e.target.value;funil()};
 
 let R;
 function pintar(){
@@ -164,17 +169,17 @@ function funil(){
   $('funil').innerHTML=f.map((i,n)=>`<li><span>${i[0]}</span><b>${num(i[1])}</b><div class="bar"><i style="width:${i[1]/topo*100}%"></i></div>${n?`<small>${pct(i[1],f[n-1][1])} de quem tava na etapa anterior</small>`:`<small>${num(x.views)} visualizações no total</small>`}</li>`).join('');
 }
 function tabela(){
-  const l=(n,x,o)=>`<tr${o?'':' class="tot"'}><td>${o?`<i class="dot" style="--c:${COR[o]}"></i>`:''}${n}</td><td>${num(x.visitantes)}</td><td>${num(x.oferta)}</td><td>${num(x.checkout)}</td><td>${num(x.preencheu)}</td><td>${num(x.vendas)}</td><td>${pct(x.vendas,x.visitantes)}</td><td>${brl(x.valor)}</td></tr>`;
+  const l=(n,x,o)=>`<tr class="${!o?'tot':x.views||x.vendas||x.preencheu?'':'zero'}"><td>${o?`<i class="dot" style="--c:${cor(o)}"></i>`:''}${n}</td><td>${num(x.visitantes)}</td><td>${num(x.oferta)}</td><td>${num(x.checkout)}</td><td>${num(x.preencheu)}</td><td>${num(x.vendas)}</td><td>${pct(x.vendas,x.visitantes)}</td><td>${brl(x.valor)}</td></tr>`;
   $('tab').innerHTML='<thead><tr><th>Origem</th><th>Visitantes</th><th>Viram a oferta</th><th>Checkout</th><th>Preencheram</th><th>Compraram</th><th>Conversão</th><th>Faturamento</th></tr></thead><tbody>'+P.ORDEM.map(o=>l(P.NOMES[o],R.por[o],o)).join('')+l('Total',R.total)+'</tbody>';
-  $('vid').innerHTML=R.videos.length?'<thead><tr><th>Vídeo</th><th>Vendas</th><th>Faturamento</th></tr></thead><tbody>'+R.videos.slice(0,12).map(v=>`<tr><td>${esc(v.nome)}</td><td>${num(v.vendas)}</td><td>${brl(v.valor)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="vazio" style="white-space:normal">Nenhuma venda com o vídeo identificado. Use o link com ?v=palavra.</td></tr></tbody>';
+  $('vid').innerHTML=R.videos.length?'<thead><tr><th>Nome no link</th><th>Visitantes</th><th>Checkout</th><th>Vendas</th><th>Conversão</th></tr></thead><tbody>'+R.videos.slice(0,12).map(v=>`<tr><td><i class="dot" style="--c:${cor(v.origem)}"></i>${esc(v.nome)}</td><td>${num(v.visitantes)}</td><td>${num(v.checkout)}</td><td>${num(v.vendas)}</td><td>${pct(v.vendas,v.visitantes)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="vazio" style="white-space:normal">Nada por aqui ainda. Coloque ?v=nome no fim do link pra separar cada vídeo, story ou anúncio.</td></tr></tbody>';
   $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
 }
 function grafico(){
   const m=E.metrica,f=m==='valor'?brl:num,cols=[];
-  Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{},t:0});P.ORDEM.forEach(o=>{const n=R.dias[d][o][m];c.v[o]=(c.v[o]||0)+n;c.t+=n})});
+  Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{},t:0});P.ORDEM.forEach(o=>{const n=R.dias[d][o][m],g=grupoDe(o);c.v[g]=(c.v[g]||0)+n;c.t+=n})});
   $('gTit').textContent={vendas:'Vendas',valor:'Faturamento',visitantes:'Visitantes'}[m]+(E.passo==='dia'?' por dia':' por semana');
-  const ativos=P.ORDEM.filter(o=>o!=='outros'||cols.some(c=>c.v.outros));
-  $('leg').innerHTML=ativos.map(o=>`<span style="--c:${COR[o]}"><i></i>${P.NOMES[o]}</span>`).join('');
+  const ativos=GRUPOS.filter(o=>o!=='demais'||cols.some(c=>c.v.demais));
+  $('leg').innerHTML=ativos.map(o=>`<span style="--c:${COR[o]}"><i></i>${NG[o]}</span>`).join('');
   const svg=$('graf').firstElementChild,W=$('graf').clientWidth,H=290,eixo=m==='valor'?66:42,top=24,base=H-28;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.setAttribute('aria-label',$('gTit').textContent+'. Os mesmos números estão nas tabelas abaixo.');
@@ -185,7 +190,7 @@ function grafico(){
   for(let v=0;v<=teto;v+=passo)s+=`<line x1="${eixo}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?.1:.3})"/><text x="${eixo-10}" y="${y(v)+4}" text-anchor="end">${m==='valor'?'R$ '+num(v/100):num(v)}</text>`;
   const cada=Math.ceil(cols.length/Math.max(1,Math.floor((W-eixo)/58))),pico=cols.findIndex(c=>c.t===max);
   cols.forEach((c,i)=>{
-    const cx=eixo+larg*(i+.5);let ac=0;const segs=P.ORDEM.filter(o=>c.v[o]);
+    const cx=eixo+larg*(i+.5);let ac=0;const segs=GRUPOS.filter(o=>c.v[o]);
     segs.forEach((o,n)=>{const y0=y(ac),y1=y(ac+=c.v[o]),ult=n===segs.length-1,h=Math.max(1,y0-y1-(n?2:0)),r=ult?Math.min(4,w/2,h):0,yb=y1+h;
       s+=`<path fill="${COR[o]}" d="M${cx-w/2} ${yb}V${y1+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V${yb}z"/>`});
     if(i%cada===0)s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${dm(c.k)}</text>`;
@@ -195,7 +200,7 @@ function grafico(){
   const dica=$('dica'),sair=()=>{dica.hidden=true};
   $('graf').onpointermove=$('graf').onpointerdown=e=>{
     const x=e.clientX-$('graf').getBoundingClientRect().left,i=Math.floor((x-eixo)/larg),c=cols[i];if(!c)return sair();
-    dica.innerHTML=`<b>${E.passo==='dia'?dm(c.k):'Semana de '+dm(c.k)}</b>`+ativos.map(o=>`<div><span><i class="dot" style="--c:${COR[o]}"></i>${P.NOMES[o]}</span><b>${f(c.v[o]||0)}</b></div>`).join('')+`<div><span>Total</span><b>${f(c.t)}</b></div>`;
+    dica.innerHTML=`<b>${E.passo==='dia'?dm(c.k):'Semana de '+dm(c.k)}</b>`+ativos.map(o=>`<div><span><i class="dot" style="--c:${COR[o]}"></i>${NG[o]}</span><b>${f(c.v[o]||0)}</b></div>`).join('')+`<div><span>Total</span><b>${f(c.t)}</b></div>`;
     dica.hidden=false;const l=eixo+larg*(i+.5)+16;dica.style.top='10px';dica.style.left=(l+dica.offsetWidth>W?Math.max(0,l-dica.offsetWidth-32):l)+'px';
   };
   $('graf').onpointerleave=sair;
