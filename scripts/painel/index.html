@@ -73,7 +73,7 @@ section{margin-bottom:54px}
 .cal .hj{text-decoration:underline;text-underline-offset:4px}
 .cal p{font-size:13px;line-height:1.4;color:#5A514C;margin:10px 0}
 .cal .ok{width:100%;background:var(--charcoal);color:#fff}.cal .ok:hover{background:var(--soft)!important}
-@media(max-width:700px){.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
+@media(max-width:700px){#modo{display:flex;width:100%}#modo button{flex:1;padding:6px 8px;font-size:14px;justify-content:center;text-align:center}.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
 /* funis */
 .funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}}
 .fu{background:var(--mid);padding:20px 22px 22px}
@@ -134,7 +134,7 @@ tr.tot td{font-weight:800}
 
     <section>
       <div class="cab"><h2 id="gTit"></h2><div class="ctrl"><div class="seg" id="metrica" role="group" aria-label="Métrica"></div><div class="seg" id="passo" role="group" aria-label="Agrupar por"></div></div></div>
-      <div class="cab"><div class="ctrl"><div class="seg" id="modo" role="group" aria-label="Como mostrar"></div><div class="seg" id="tipo" role="group" aria-label="Tipo de gráfico"></div></div></div>
+      <div class="cab"><div class="ctrl"><div class="seg" id="modo" role="group" aria-label="Como mostrar"></div></div></div>
       <div class="chips" id="chips" role="group" aria-label="Origens no gráfico"></div>
       <div class="grafs" id="grafs"></div>
       <div id="dica" hidden></div>
@@ -166,7 +166,7 @@ const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
-const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',tipo:'barras',ver:new Set(GRUPOS.slice(0,5))};
+const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,5))};
 let dados={},estranhos=0;
 
 function grupo(id,ops,chave){
@@ -178,8 +178,7 @@ function grupo(id,ops,chave){
 const marcarPer=grupo('periodo',[['hoje','Hoje'],['ontem','Ontem'],['7','7 dias'],['30','30 dias'],['90','90 dias']],'per');
 grupo('metrica',[['vendas','Vendas'],['valor','Faturamento'],['visitantes','Visitantes']],'metrica');
 grupo('passo',[['dia','Por dia'],['semana','Por semana']],'passo');
-grupo('modo',[['sep','Separados'],['juntos','Juntos']],'modo');
-grupo('tipo',[['barras','Barras'],['linhas','Linhas']],'tipo');
+grupo('modo',[['sep','Barras separadas'],['juntos','Barras juntas'],['linhas','Linhas sobrepostas']],'modo');
 $('chips').innerHTML=GRUPOS.map(o=>`<button type="button" data-v="${o}" style="--c:${COR[o]}" aria-pressed="${E.ver.has(o)}">${NG[o]}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.v;if(E.ver.has(o)){if(E.ver.size===1)return;E.ver.delete(o)}else E.ver.add(o);b.setAttribute('aria-pressed',E.ver.has(o));grafico()};
 
@@ -248,7 +247,7 @@ function tabela(){
   $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
 }
 function grafico(){
-  const m=E.metrica,f=m==='valor'?brl:num,cols=[],ver=GRUPOS.filter(o=>E.ver.has(o)),juntos=E.modo==='juntos';
+  const m=E.metrica,f=m==='valor'?brl:num,cols=[],ver=GRUPOS.filter(o=>E.ver.has(o)),juntos=E.modo!=='sep';
   Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{}});P.ORDEM.forEach(o=>{const g=grupoDe(o);c.v[g]=(c.v[g]||0)+R.dias[d][o][m]})});
   $('gTit').textContent={vendas:'Vendas',valor:'Faturamento',visitantes:'Visitantes'}[m]+(E.passo==='dia'?' por dia':' por semana')+', por origem';
   // Mesma escala em todos, pra dar pra comparar um com o outro.
@@ -261,13 +260,18 @@ function grafico(){
   quadros.forEach((q,i)=>desenhar(cx.children[i].querySelector('.area'),q,cols,{m,f,passo,teto,max}));
 }
 function desenhar(area,ser,cols,{m,f,passo,teto,max}){
-  const linhas=E.tipo==='linhas',H=E.modo==='juntos'?320:210,eixo=m==='valor'?70:42,top=24,base=H-28,disp=area.parentElement.clientWidth;
+  const linhas=E.modo==='linhas',H=E.modo==='sep'?210:320,eixo=m==='valor'?70:42,top=24,base=H-28,disp=area.parentElement.clientWidth;
   // No celular, barras demais ficam ilegíveis: o gráfico cresce e rola pro lado.
   const W=Math.max(disp,linhas?0:eixo+cols.length*(ser.length*5+5)),larg=(W-eixo)/cols.length,y=v=>base-(base-top)*v/teto,X=i=>eixo+larg*(i+.5);
   let s='';
   for(let v=0;v<=teto;v+=passo)s+=`<line x1="${eixo}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?.1:.3})"/><text x="${eixo-10}" y="${y(v)+4}" text-anchor="end">${m==='valor'?'R$ '+num(v/100):num(v)}</text>`;
   const cada=Math.ceil(cols.length/Math.max(1,Math.floor((W-eixo)/58)));
   cols.forEach((c,i)=>{if(i%cada===0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${dm(c.k)}</text>`});
+  // Onde duas linhas têm o mesmo valor, a de baixo fica mais grossa pra não sumir atrás da outra.
+  if(linhas)ser.forEach((o,n)=>{
+    for(let i=0;i<cols.length-1;i++){const k=ser.slice(n+1).filter(p=>cols[i].v[p]===cols[i].v[o]&&cols[i+1].v[p]===cols[i+1].v[o]).length;
+      if(k)s+=`<line x1="${X(i)}" y1="${y(cols[i].v[o])}" x2="${X(i+1)}" y2="${y(cols[i+1].v[o])}" stroke="${COR[o]}" stroke-width="${2+k*4}"/>`}
+  });
   if(linhas)ser.forEach(o=>{
     s+=`<polyline fill="none" stroke="${COR[o]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${cols.map((c,i)=>X(i)+','+y(c.v[o])).join(' ')}"/>`;
     if(cols.length<=14)cols.forEach((c,i)=>{s+=`<circle cx="${X(i)}" cy="${y(c.v[o])}" r="4" fill="${COR[o]}" stroke="#1E1A18" stroke-width="2"/>`});
@@ -279,6 +283,7 @@ function desenhar(area,ser,cols,{m,f,passo,teto,max}){
   }
   const mx=Math.max(0,...cols.flatMap(c=>ser.map(o=>c.v[o])));
   if(mx){const i=cols.findIndex(c=>ser.some(o=>c.v[o]===mx));s+=`<text class="cap" x="${Math.min(W-30,Math.max(eixo+30,X(i)))}" y="${y(mx)-9}" text-anchor="middle">${f(mx)}</text>`}
+  else s+=`<text x="${(W+eixo)/2}" y="${(top+base)/2}" text-anchor="middle" style="font-size:14px">Nada nesse período ainda</text>`;
   area.style.width=W+'px';
   area.innerHTML=`<svg role="img" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${$('gTit').textContent}: ${ser.map(o=>NG[o]+', '+f(cols.reduce((a,c)=>a+c.v[o],0))).join('; ')}. Os totais também estão na tabela abaixo.">${s}<line class="mira" y1="${top}" y2="${base}" stroke="rgba(255,255,255,.4)" visibility="hidden"/></svg>`;
   if(W>disp)area.parentElement.scrollLeft=W;
