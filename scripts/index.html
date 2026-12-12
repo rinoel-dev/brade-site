@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Táticas e Scripts de Vendas | Rinoel Marinho</title>
-<meta name="description" content="Aprenda a falar de um jeito que faz o cliente querer comprar de você. Táticas persuasivas e scripts pra usar na sua próxima conversa de venda.">
+<meta name="description" content="Seu cliente não quer mais desconto. Quer um motivo pra dizer sim. Aprenda o que falar, pra quem e na hora certa.">
 <link rel="canonical" href="https://rinoel.com.br/scripts/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Táticas e Scripts de Vendas">
-<meta property="og:description" content="Aprenda a falar de um jeito que faz o cliente querer comprar de você.">
+<meta property="og:description" content="Seu cliente não quer mais desconto. Quer um motivo pra dizer sim.">
 <meta property="og:image" content="https://rinoel.com.br/scripts/img/og.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="../Imagens/favicon-32.png">
 <link rel="apple-touch-icon" href="../Imagens/apple-touch-icon.png">
@@ -16,292 +16,427 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/rinoel.webp">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* Paleta Brade: laranja, preto e neutro claro */
-:root{--laranja:#FF4A00;--laranja-esc:#CC3B00;--preto:#1E1A18;--preto2:#2A2523;--claro:#F4F4F4;--linha:#E0E0E0;--cinza:#4A4644;--fosco:rgba(255,255,255,.78);--fio:rgba(255,255,255,.16)}
-*,*::before,*::after{box-sizing:border-box}
+:root{--laranja:#FF4A00;--laranja2:#FF7A3D;--fundo:#171412;--carta:#221E1B;--texto:#fff;--fosco:rgba(255,255,255,.66);--fio:rgba(255,255,255,.12);--fio2:rgba(255,74,0,.42);--max:1080px}
+.claro{--fundo:#fff;--carta:#F5F5F5;--texto:#1E1A18;--fosco:rgba(30,26,24,.7);--fio:rgba(30,26,24,.14)}
+.claro.b{--fundo:#EFEFEF;--carta:#fff}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--preto);color:var(--preto);font:400 17px/1.62 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
-img,video,iframe{display:block;max-width:100%;border:0}img{height:auto}
+body{background:#171412;color:#fff;font:400 16px/1.62 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+ul{list-style:none}img,video,iframe{display:block;max-width:100%;border:0}img{height:auto}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
-section{padding:66px 18px;background:var(--claro)}
-.preto{background:var(--preto);color:#fff}
-.laranja{background:var(--laranja);color:#fff}
-.miolo{max-width:680px;margin:0 auto}.largo{max-width:1080px;margin:0 auto}
-h2{font-weight:900;font-size:clamp(31px,8.2vw,50px);line-height:1.08;letter-spacing:-.035em;text-align:center;text-wrap:balance}
-h3{font-weight:800;font-size:21px;line-height:1.25;letter-spacing:-.015em}
-h2 b{color:var(--laranja);font-weight:900}
-.apoio{text-align:center;margin:16px auto 0;max-width:34em;font-size:18px;line-height:1.55}
-.preto .apoio{color:var(--fosco)}
-.laranja .apoio{color:var(--preto);font-weight:600}
-.olho{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.olho::before{content:"";width:34px;height:4px;background:var(--laranja)}
+section{position:relative;overflow-x:hidden;overflow-x:clip;padding:clamp(62px,7.5vw,104px) 0;background:var(--fundo);color:var(--texto)}
+.w{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,40px)}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.015em}
+em{font-style:normal;color:var(--laranja)}
+p.t{color:var(--fosco);font-size:clamp(16px,1.3vw,17px)}p.t+p.t{margin-top:14px}
+b,strong{font-weight:700}
+p.t b{color:var(--texto)}
+.olho{display:inline-flex;align-items:center;gap:11px;font-size:12px;font-weight:700;letter-spacing:.17em;line-height:1.2;text-transform:uppercase;margin-bottom:15px;color:var(--fosco)}
+.olho::before,.c .olho::after{content:"";width:24px;height:2px;background:var(--laranja)}
+.c{text-align:center}.c p.t{max-width:620px;margin:14px auto 0}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:17px 34px;border-radius:99px;background:var(--laranja);color:#fff;font-weight:800;font-size:19px;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 16px 36px -14px rgba(255,74,0,.75),inset 0 1px 0 rgba(255,255,255,.25);transition:background-color .2s,transform .2s}
+.btn:hover{background:#E84300;transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:brilho 4.5s infinite}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
+@keyframes brilho{0%,68%{left:-60%}100%{left:135%}}
+.ac{margin-top:38px;display:flex;justify-content:center}
+.certo,.errado{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none}
+.certo{background:var(--laranja);color:#fff}.errado{border:1.5px solid var(--fio);color:var(--fosco)}
+.certo svg,.errado svg{width:12px;height:12px}
 
-.btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:460px;min-height:68px;margin:0 auto;padding:16px 26px;border-radius:99px;background:var(--laranja);color:#fff;font-weight:800;font-size:20px;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 14px 34px -12px rgba(255,74,0,.75);transition:background-color .15s ease}
-.btn:hover,.btn:active{background:var(--laranja-esc)}
+/* barra do topo */
+.barra{background:#171412;border-bottom:1px solid rgba(255,255,255,.09)}
+.barra .w{height:60px;display:flex;align-items:center;justify-content:space-between}
+.barra img{width:126px;height:31px;object-fit:cover;margin-left:-22px}
+.barra a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border:1px solid rgba(255,255,255,.22);border-radius:99px;transition:border-color .2s}
+.barra a:hover{border-color:var(--laranja)}
 
 /* topo */
-.topo{position:relative;padding:0 18px 46px;background:var(--preto);color:#fff;overflow:hidden}
-.topo__foto{position:absolute;inset:0 0 auto;height:390px}
-.topo__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.topo__foto::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(rgba(30,26,24,0) 42%,rgba(30,26,24,.82) 78%,var(--preto) 94%)}
-.topo__txt{position:relative;padding-top:252px}
-.nome{font-weight:900;text-transform:lowercase;letter-spacing:-.055em;line-height:.88;font-size:clamp(58px,17.4vw,118px);text-align:center}
-.nome small{display:block;font-size:.46em;letter-spacing:-.04em;line-height:1;color:var(--laranja);margin-top:.22em}
-h1{font-weight:700;font-size:clamp(21px,5.8vw,30px);line-height:1.28;letter-spacing:-.02em;text-align:center;text-wrap:balance;margin-top:24px}
-.ok{display:grid;gap:13px;margin:26px auto 30px;max-width:460px}
-.ok li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-weight:600;font-size:16px;line-height:1.45}
-.ok svg{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--laranja);color:#fff}
-@media(min-width:900px){
-  section{padding:96px 28px}
-  .topo{padding:0 28px}
-  .topo__foto{inset:0 0 0 44%;height:auto}
-  .topo__foto img{object-position:50% 34%}
-  .topo__foto::after{background:linear-gradient(to right,var(--preto) 2%,rgba(30,26,24,.3) 34%,rgba(30,26,24,0) 55%),linear-gradient(rgba(30,26,24,0) 72%,var(--preto) 97%)}
-  .topo__txt{max-width:1180px;min-height:800px;margin:0 auto;padding:56px 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-  .nome,h1{text-align:left}.nome{font-size:112px}h1{max-width:17em}
-  .ok{margin-left:0}.topo .btn{margin:0}
-}
+.topo{padding:clamp(26px,4.5vw,58px) 0 clamp(46px,5vw,66px);overflow:hidden}
+.topo::before{content:"";position:absolute;inset:0;background:url(img/rinoel-perfil.webp) 30% 20%/cover;opacity:.09;filter:grayscale(1)}
+.topo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 74% 42%,rgba(255,74,0,.22),transparent 70%),linear-gradient(transparent 60%,#171412)}
+.topo .w{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;grid-template-areas:"cab foto" "cta foto" "sub foto";column-gap:62px;align-items:center}
+.topo .cab{grid-area:cab;align-self:end}.topo .foto{grid-area:foto}.topo .cta{grid-area:cta;margin-top:28px}.topo .sub{grid-area:sub;align-self:start;margin-top:26px;padding-top:22px;border-top:1px solid var(--fio);max-width:500px}
+.nome{font-weight:900;text-transform:lowercase;font-size:clamp(50px,7.1vw,92px);line-height:.9;letter-spacing:-.055em}
+.nome small{display:block;font-size:.42em;letter-spacing:-.035em;line-height:1.1;margin-top:.2em;color:var(--laranja)}
+h1{font-size:clamp(24px,2.7vw,33px);line-height:1.22;margin-top:24px}
+h1 em{display:block}
+.foto{position:relative}
+.foto .q{border-radius:26px;overflow:hidden;box-shadow:0 44px 80px -34px #000,0 0 0 1px rgba(255,255,255,.1),0 0 100px -20px rgba(255,74,0,.55)}
+.foto .q img{width:100%;aspect-ratio:4/4.9;object-fit:cover;object-position:50% 42%}
+.ficha{position:absolute;background:rgba(23,20,18,.93);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 17px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.75);box-shadow:0 20px 40px -14px #000;animation:boia 6s ease-in-out infinite}
+.ficha strong{display:block;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#fff}
+.ficha.x{left:-20px;bottom:44px}.ficha.y{right:-16px;top:34px;animation-delay:-3s}
+@keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.selos{display:flex;gap:20px;flex-wrap:wrap;margin-top:17px;font-size:14px;color:var(--fosco)}
+.selos span{display:inline-flex;align-items:center;gap:7px}.selos svg{width:17px;height:17px;color:var(--laranja)}
 
-/* quem ensina */
-.mentor{display:grid;gap:26px}
-.mentor h2{text-align:left;font-size:clamp(42px,12vw,66px);margin-top:12px}
-.mentor>img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:26px}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
-.nums li{background:var(--preto);color:#fff;border-radius:20px;padding:20px 16px;font-size:15px;line-height:1.35}
-.nums li:first-child{background:var(--laranja);font-weight:600}
-.nums b{display:block;font-weight:900;font-size:clamp(28px,8vw,40px);line-height:1.1;letter-spacing:-.045em;margin-bottom:5px}
-@media(min-width:880px){.mentor{grid-template-columns:5fr 6fr;gap:22px 60px}.mentor>img{grid-row:1/3;height:100%;aspect-ratio:auto;min-height:600px}.mentor .cab{align-self:end}}
+/* faixa que corre */
+.corre{background:var(--laranja);color:#fff;padding:15px 0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.corre div{display:inline-flex;animation:corre 38s linear infinite}
+.corre span::after{content:"";display:inline-block;width:8px;height:8px;margin:0 20px;background:#171412;transform:rotate(45deg) translateY(-2px)}
+@keyframes corre{to{transform:translateX(-50%)}}
 
-/* dois vendedores */
-.dupla{display:grid;gap:10px;margin:34px 0 30px}
-.dupla li{border-radius:20px;overflow:hidden;background:#fff;color:var(--preto)}
-.dupla p{padding:15px 20px;line-height:1.4}
-.dupla p:first-child{color:var(--cinza)}
-.dupla p:last-child{background:var(--preto);color:#fff;font-weight:700}
-.virada{font-weight:900;font-size:clamp(25px,6.8vw,36px);line-height:1.18;letter-spacing:-.03em;text-align:center;text-wrap:balance}
-@media(min-width:760px){.dupla li{display:grid;grid-template-columns:1fr 1fr}.dupla p{padding:19px 24px}}
+/* conversa */
+.lado{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.dois{margin-top:28px;border:1px solid var(--fio);border-radius:20px;overflow:hidden}
+.dois>div{display:grid;grid-template-columns:24px 1fr;gap:15px;padding:21px 22px}
+.dois>div+div{background:#171412;color:#fff}
+.dois h3{margin-bottom:4px}.dois p{color:var(--fosco);font-size:15.5px;line-height:1.55}.dois>div+div p{color:rgba(255,255,255,.76)}
+.cel{background:radial-gradient(ellipse at 50% 0,rgba(255,74,0,.24),transparent 62%),#171412;color:#fff;border-radius:26px;padding:22px 20px 24px;box-shadow:0 40px 70px -38px rgba(30,26,24,.8)}
+.cel .h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cel .h i{font-style:normal;font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.13);transition:background-color .3s}
+.cel.boa .h i{background:var(--laranja)}
+.msgs{height:292px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:16px 0;overflow:hidden}
+.msgs p{align-self:flex-start;text-align:left;max-width:84%;padding:10px 15px;border-radius:17px 17px 17px 5px;background:#34302D;font-size:15px;line-height:1.42;animation:surge .4s cubic-bezier(.2,.8,.3,1) both}
+.msgs p.eu{align-self:flex-end;border-radius:17px 17px 5px 17px;background:#fff;color:#1E1A18;font-weight:500}
+.cel.boa .msgs p.eu{background:var(--laranja);color:#fff;font-weight:600}
+.msgs p.s{align-self:center;background:none;color:rgba(255,255,255,.62);font-size:13.5px;padding:3px}
+.msgs .pt{display:flex;gap:5px;align-self:flex-start;padding:14px 16px;border-radius:17px 17px 17px 5px;background:#34302D}
+.msgs .pt.eu{align-self:flex-end}.msgs .pt u{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);animation:ponto 1s infinite}
+.msgs .pt u:nth-child(2){animation-delay:.15s}.msgs .pt u:nth-child(3){animation-delay:.3s}
+@keyframes ponto{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes surge{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.medo{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.tubo{height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.tubo i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--laranja2),var(--laranja));transform:translateX(-72%);transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.frase{margin-top:clamp(46px,6vw,74px);padding:clamp(30px,4vw,44px) 0;border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);text-align:center;position:relative}
+.frase::before,.frase::after{content:"";position:absolute;left:50%;width:9px;height:9px;background:var(--laranja);transform:translate(-50%,-50%) rotate(45deg)}.frase::before{top:0}.frase::after{top:100%}
+.frase p{font-weight:800;font-size:clamp(20px,2.5vw,29px);line-height:1.32;letter-spacing:-.025em;max-width:780px;margin:0 auto;text-wrap:balance}
+.frase em{display:block}
 
-/* persuasão */
-.faixa{padding-top:0}
-.faixa__foto{margin:0 -18px;position:relative}
-.faixa__foto img{width:100%;height:clamp(270px,44vw,520px);object-fit:cover;object-position:50% 2%}
-.faixa__foto::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(rgba(30,26,24,0) 50%,var(--preto) 95%)}
-.faixa h2{margin-top:-34px;position:relative}
-.prosa{margin-top:28px}.prosa p+p{margin-top:18px}.prosa p{color:rgba(255,255,255,.88)}
-.prosa .destaque{margin:30px 0;padding:28px 24px;border-radius:22px;background:var(--laranja);color:#fff;font-weight:800;font-size:clamp(23px,6.2vw,31px);line-height:1.22;letter-spacing:-.025em}
+/* por dentro */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:26px}
+.grade span{background:var(--carta);border:1px solid var(--fio);border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.25}
+.grade small{display:block;font-size:12px;font-weight:800;color:#C23A00;margin-bottom:4px}
+.filme{position:relative;max-width:470px;margin:0 auto;width:100%}
+.filme::before{content:"";position:absolute;inset:8% 2%;background:var(--laranja);filter:blur(80px);opacity:.34}
+.tela{position:relative;border-radius:24px;background:#171412;padding:10px;box-shadow:0 40px 70px -30px rgba(30,26,24,.75)}
+.tela .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px;color:rgba(255,255,255,.72);font-size:13px;font-weight:600}
+.tela .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.tela .bar i:first-child{background:var(--laranja)}.tela .bar span{margin-left:8px}
+.rolo{height:clamp(400px,42vw,500px);overflow:hidden;border-radius:15px;background:#2A2523}
+.rolo img{width:100%;animation:rolar 46s cubic-bezier(.45,.05,.55,.95) infinite alternate;will-change:transform}
+@keyframes rolar{0%,4%{transform:none}97%,100%{transform:translateY(calc(-100% + var(--alt,460px)))}}
+.filme .ficha.x{left:-26px;bottom:52px}.filme .ficha.y{right:-26px;top:74px}
 
-/* benefícios */
-.ganhos{display:grid;gap:14px;margin:36px 0 34px}
-.ganhos li{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:24px 22px}
-.ganhos svg{width:48px;height:48px;padding:12px;border-radius:14px;background:var(--laranja);color:#fff;margin-bottom:15px}
-.ganhos p{margin-top:8px;color:var(--cinza)}
-@media(min-width:760px){.ganhos{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.ganhos{grid-template-columns:repeat(3,1fr)}}
+.aula{margin-top:clamp(64px,7vw,100px)}.aula .tela img{width:100%;border-radius:15px;background:#2A2523}
+.aula .ficha.y{top:52%;right:-26px}
 
-/* vídeos e fotos */
-.videos{display:grid;gap:26px 18px;margin-top:36px}
-.videos video,.videos iframe{width:100%;border-radius:20px;background:#000}
-.videos video{object-fit:cover}
+/* comparação */
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.col{border-radius:24px;padding:clamp(24px,3.4vw,38px);border:1px solid var(--fio);background:var(--carta)}
+.col.sim{border-color:var(--fio2);background:linear-gradient(160deg,rgba(255,74,0,.24),transparent 60%),var(--carta);box-shadow:0 34px 70px -36px rgba(255,74,0,.6)}
+.col h3{font-size:21px;font-weight:800}.col>p{font-size:15px;color:var(--fosco);margin:4px 0 22px}.col.sim>p{color:#FFB08C;font-weight:600}
+.col ul{display:grid;gap:14px}.col li{display:grid;grid-template-columns:22px 1fr;gap:13px;line-height:1.5}.col:not(.sim) li{color:var(--fosco)}.col.sim li{font-weight:500}
+
+/* resultados */
+.res{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;margin-top:40px}
+.res li{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--fio)}
+.res .n{font-weight:900;font-size:clamp(38px,4vw,50px);line-height:.95;letter-spacing:-.06em;color:var(--laranja)}
+.res h3{font-size:clamp(18px,1.7vw,21px);margin-bottom:6px}.res p{color:var(--fosco)}
+
+/* pense */
+.pense{overflow:hidden}
+.pense::before,.fim::before{content:"";position:absolute;inset:0;background:url(img/rinoel-perfil.webp) 50% 15%/cover;opacity:.8}
+.pense::after,.fim::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(23,20,18,.5),#171412 82%)}
+.pense .w,.fim .w{position:relative;z-index:1}
+.pense .g{font-weight:800;font-size:clamp(25px,3.6vw,42px);line-height:1.24;letter-spacing:-.035em;max-width:840px;margin:0 auto;text-wrap:balance}
+
+/* quem */
+.quem{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.ret{position:relative;border-radius:26px;overflow:hidden}
+.ret img{width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:50% 20%}
+.ret::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(23,20,18,.92))}
+.ret figcaption{position:absolute;left:22px;bottom:19px;z-index:1;color:#fff;font-weight:800;font-size:20px;line-height:1.3}
+.ret small{display:block;font-size:14px;font-weight:500;color:rgba(255,255,255,.8)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border:1px solid var(--fio);border-radius:20px;overflow:hidden;background:var(--carta)}
+.nums li{padding:19px 15px;font-size:14px;line-height:1.35;color:var(--fosco)}.nums li+li{border-left:1px solid var(--fio)}
+.nums b{display:block;font-weight:900;font-size:clamp(21px,2.1vw,26px);line-height:1.1;letter-spacing:-.05em;color:var(--laranja);margin-bottom:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fotos{display:grid;grid-template-columns:30fr 19fr 19fr 38fr;gap:12px;margin-top:clamp(40px,5vw,60px)}
+.fotos div{border-radius:20px;overflow:hidden;height:300px}.fotos img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.fotos div:hover img{transform:scale(1.05)}
+
+/* vídeos */
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;margin-top:38px}
+.videos .d{grid-column:span 2}.videos video,.videos iframe{width:100%;border-radius:20px;background:#000}.videos video{object-fit:cover}
 .v9{aspect-ratio:9/16}.v16{aspect-ratio:16/9}
-.videos figcaption{text-align:center;font-weight:700;padding-top:12px;line-height:1.35}
-.videos figcaption span{display:block;font-weight:400;font-size:15px;color:var(--fosco)}
-@media(max-width:699px){.videos .pe{width:min(100%,290px);margin:0 auto}}
-@media(min-width:700px){.videos{grid-template-columns:repeat(4,1fr)}.videos .deitado{grid-column:span 2}}
-.fotos{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:34px}
-.fotos img{width:100%;height:100%;object-fit:cover;border-radius:20px}
-.fotos .g{grid-column:1/-1;aspect-ratio:16/10}.fotos .p{aspect-ratio:4/5}
-@media(min-width:760px){.fotos{grid-template-columns:30fr 19fr 19fr 38fr}.fotos .g{grid-column:auto}.fotos img{height:340px;aspect-ratio:auto!important}}
+.videos figcaption{text-align:center;font-weight:700;padding-top:12px;line-height:1.35}.videos figcaption span{display:block;font-weight:400;font-size:15px;color:var(--fosco)}
 
-/* pra quem */
-.quem{display:grid;gap:14px}
-.quem>div{border-radius:26px;padding:30px 24px}
-.quem .sim{background:#fff;border:1px solid var(--linha)}.quem .nao{background:var(--preto);color:#fff}
-.quem h2{text-align:left;font-size:clamp(27px,7vw,34px)}
-.lista{display:grid;gap:14px;margin-top:20px}
-.lista li{display:grid;grid-template-columns:22px 1fr;gap:12px;line-height:1.5}
-.lista svg{width:21px;height:21px;margin-top:3px;color:var(--laranja)}
-@media(min-width:820px){.quem{grid-template-columns:1fr 1fr}.quem>div{padding:40px}}
-
-/* conta */
-.conta{margin-top:32px;background:var(--preto2);border:1px solid var(--fio);border-radius:26px;padding:26px 22px}
-.conta label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:600}
-.conta output{font-weight:800;white-space:nowrap}
-.conta input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0 0 12px;background:none;cursor:pointer}
-.conta input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:rgba(255,255,255,.22)}
-.conta input::-moz-range-track{height:8px;border-radius:9px;background:rgba(255,255,255,.22)}
-.conta input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--laranja);border:4px solid #fff}
-.conta input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--laranja);border:4px solid #fff}
-.conta .total{border-top:1px solid var(--fio);padding-top:20px;text-align:center}
-.conta .total output{display:block;font-weight:900;font-size:clamp(46px,14vw,72px);letter-spacing:-.055em;line-height:1.15;color:var(--laranja)}
-.mini{font-size:14px;line-height:1.5;text-align:center;color:var(--fosco)}
+/* frases */
+.pilha{display:grid;gap:14px}
+.fr{background:var(--carta);border:1px solid var(--fio);border-radius:20px;padding:19px 21px;box-shadow:0 24px 44px -26px #000;animation:boia 6s ease-in-out infinite}
+.fr:nth-child(2){margin-left:30px;border-color:var(--fio2);animation-delay:-2s}.fr:nth-child(3){margin-left:12px;animation-delay:-4s}
+.fr h3{font-size:16px;display:flex;align-items:center;gap:10px}.fr h3 i{font-style:normal;font-size:13px;font-weight:800;padding:4px 10px;border-radius:8px;background:rgba(255,74,0,.2);color:#FF9A6B}
+.fr p{margin-top:9px;color:var(--fosco);line-height:1.55}.fr mark{background:rgba(255,74,0,.22);color:#FFB08C;border-radius:6px;padding:1px 6px;font-weight:600}
+.nota{font-size:13px;color:var(--fosco);margin-top:16px}
 
 /* oferta */
-.caixa{max-width:540px;margin:32px auto 0;border-radius:30px;background:var(--preto);padding:30px 22px;box-shadow:0 34px 60px -30px rgba(30,26,24,.8)}
-.caixa .lista{margin:0;padding-bottom:26px;border-bottom:1px solid var(--fio)}
-.preco{text-align:center;margin:24px 0;color:var(--fosco)}
-.preco strong{display:block;font-weight:900;font-size:clamp(56px,17.5vw,82px);line-height:1.08;letter-spacing:-.06em;color:#fff;margin:2px 0 8px;white-space:nowrap}
-.caixa .mini{margin-top:16px}
+.of{background:radial-gradient(ellipse 80% 60% at 50% 0,rgba(255,74,0,.26),transparent 70%),#171412}
+.of .lado{grid-template-columns:1fr 1fr}
+.cx{position:relative;border-radius:30px;padding:2px;background:linear-gradient(140deg,#FFB08C,var(--laranja) 42%,#7A2400 78%,var(--laranja2));box-shadow:0 44px 90px -40px rgba(255,74,0,.8)}
+.cx>div{border-radius:28px;background:linear-gradient(#241F1C,#171412);padding:40px clamp(22px,3.4vw,38px) 30px}
+.cx .tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--laranja);color:#fff;border-radius:99px;font-weight:800;font-size:14px;padding:7px 18px}
+.cx ul{display:grid;gap:14px;padding-bottom:25px;border-bottom:1px solid var(--fio)}
+.cx li{display:grid;grid-template-columns:22px 1fr;gap:13px;line-height:1.48;color:rgba(255,255,255,.84)}.cx li b{color:#fff}
+.preco{text-align:center;padding-top:23px;color:var(--fosco)}
+.preco .v{font-weight:900;font-size:clamp(60px,7vw,78px);line-height:1.05;letter-spacing:-.06em;color:#fff;white-space:nowrap}
+.preco .v small{font-size:.36em;vertical-align:1.05em;margin-right:6px;letter-spacing:-.01em}
+.cx .btn{width:100%;margin-top:22px}.seg{display:flex;justify-content:center;gap:8px;align-items:center;font-size:14px;color:var(--fosco);margin-top:15px}.seg svg{width:16px;height:16px}
+.pas{display:grid;gap:12px;margin-top:30px}
+.pas li{display:grid;grid-template-columns:42px 1fr;gap:16px;align-items:center;border:1px solid var(--fio);border-radius:18px;background:var(--carta);padding:16px 18px;line-height:1.45;color:var(--fosco)}
+.pas li>i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--laranja);color:#fff}.pas b{color:#fff}
 
-/* perguntas */
-.faq{margin-top:32px}
-details{border-bottom:1px solid #CFCFCF}details:first-child{border-top:1px solid #CFCFCF}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font-weight:700;line-height:1.35}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;font-size:29px;font-weight:700;line-height:1;color:var(--laranja)}
-details[open] summary::after{content:"–"}
-details p{padding:0 34px 21px 0;color:var(--cinza)}
+.faq{max-width:760px;margin:36px auto 0}
+details{border-bottom:1px solid var(--fio)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;font-weight:700;font-size:17px;line-height:1.35;transition:color .2s}
+summary:hover{color:#C23A00}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--laranja);border-bottom:2.5px solid var(--laranja);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 40px 23px 0;color:var(--fosco)}details[open] p{animation:surge .35s both}
+.fim{overflow:hidden}.fim h2{font-size:clamp(32px,4.8vw,54px)}
+footer{border-top:1px solid rgba(255,255,255,.1);padding:30px 0;font-size:14px;color:rgba(255,255,255,.66)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px 40px;flex-wrap:wrap}footer img{width:126px;height:31px;object-fit:cover;margin-left:-22px}footer p{max-width:720px}
+.fixo{display:none}
 
-/* fim */
-.fim{padding:0 18px 60px;position:relative}
-.fim .foto{margin:0 -18px;position:relative}
-.fim .foto img{width:100%;height:clamp(330px,52vw,600px);object-fit:cover;object-position:50% 14%}
-.fim .foto::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(rgba(30,26,24,0) 45%,var(--preto) 95%)}
-.fim h2{position:relative;margin-top:-40px}
-.fim .btn{margin-top:30px}
-footer{background:var(--preto);color:var(--fosco);font-size:14px;text-align:center;padding:6px 22px 110px}
-footer img{width:150px;height:38px;object-fit:cover;margin:0 auto 14px}
-footer p{max-width:640px;margin:8px auto 0}
-.barra{position:fixed;inset:auto 0 0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--preto);border-top:1px solid var(--fio);transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility .2s}
-.barra.on{transform:none;visibility:visible}.barra .btn{min-height:54px;padding:10px;font-size:19px;box-shadow:none}
-@media(min-width:900px){.barra{display:none}footer{padding-bottom:50px}.faixa,.fim{padding-top:0}.faixa__foto{margin:0 -28px}.fim .foto{max-width:640px;margin:0 auto}.fim .foto img{height:640px}.fim .foto::after{background:linear-gradient(to right,var(--preto),rgba(30,26,24,0) 26%,rgba(30,26,24,0) 74%,var(--preto)),linear-gradient(rgba(30,26,24,0) 55%,var(--preto) 95%)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* entradas */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.e{transform:translateX(-38px)}.js .rv.d{transform:translateX(38px)}.js .rv.z{transform:scale(.94)}
+.js .rv.on{opacity:1;transform:none}
+.js .cs>*{opacity:0}.js .on .cs>*,.js .on.cs>*{animation:sobe .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*95ms + 150ms)}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js .topo .cab,.js .topo .foto,.js .topo .cta,.js .topo .sub{animation:sobe .9s cubic-bezier(.2,.7,.2,1) both}
+.js .topo .foto{animation-delay:.25s}.js .topo .cta{animation-delay:.45s}.js .topo .sub{animation-delay:.6s}
+
+@media(max-width:900px){
+  .topo .w{grid-template-columns:1fr;grid-template-areas:"cab" "foto" "cta" "sub"}
+  .topo .foto{margin:26px auto 0;max-width:420px;width:100%}.foto .q img{aspect-ratio:1/1;object-position:50% 36%}
+  .lado,.quem,.of .lado{grid-template-columns:1fr;gap:42px}
+  .comp,.res{grid-template-columns:1fr}
+  .cx{order:-1;margin-top:16px}
+  .ret{max-width:440px}
+  .fotos{grid-template-columns:1fr 1fr}.fotos div{height:215px}.fotos .g{grid-column:1/-1}
+  .videos{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .barra a{display:none}.barra .w{height:54px}
+  .nome{font-size:15.6vw}h1{margin-top:18px}
+  .btn{width:100%}
+  .topo .selos{justify-content:center}
+  .ficha{padding:10px 14px}.ficha strong{font-size:18px}
+  .ficha.x{left:-6px;bottom:20px}.ficha.y{right:-6px;top:20px}
+  .filme .ficha.x{left:-8px;bottom:34px}.filme .ficha.y{right:-8px;top:66px}.aula .ficha.y{right:-8px;top:auto;bottom:28px}
+  .grade{grid-template-columns:1fr 1fr}
+  .res li{grid-template-columns:60px 1fr;gap:12px;padding:23px 0}
+  .nums{grid-template-columns:1fr}.nums li{display:flex;align-items:center;gap:14px;font-size:15px}.nums li+li{border-left:0;border-top:1px solid var(--fio)}.nums b{margin:0;min-width:112px;font-size:25px}
+  .videos{grid-template-columns:1fr}.videos .d{grid-column:auto}.videos .pe{width:min(100%,290px);margin:0 auto}
+  .fr:nth-child(2){margin-left:16px}.fr:nth-child(3){margin-left:6px}
+  details p{padding-right:0}
+  footer{padding-bottom:104px}
+  .fixo{display:block;position:fixed;inset:auto 0 0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(23,20,18,.95);border-top:1px solid rgba(255,255,255,.12);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .fixo.on{transform:none;visibility:visible}.fixo .btn{min-height:54px;padding:12px;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .cs>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 
+<header class="barra"><div class="w"><img src="../elementos%20logo/logo-white.svg" width="1176" height="672" alt="Brade"><a href="#oferta">Quero vender mais</a></div></header>
+
 <!-- EMOÇÃO -->
 <section class="topo">
-  <div class="topo__foto"><img src="img/rinoel.webp" width="1100" height="1467" alt="Rinoel Marinho sorrindo ao pôr do sol" fetchpriority="high"></div>
-  <div class="topo__txt">
-    <p class="nome">táticas<br>e scripts<small>de vendas</small></p>
-    <h1>Aprenda a falar de um jeito que faz o cliente querer comprar de você</h1>
-    <ul class="ok" id="ok"></ul>
-    <a class="btn" href="#oferta">Quero vender mais</a>
-  </div>
-</section>
-
-<section>
-  <div class="largo mentor">
-    <div class="cab"><span class="olho">Quem vai te ensinar</span><h2>Rinoel Marinho</h2></div>
-    <img src="img/rinoel-marca.webp" width="891" height="1185" alt="Rinoel Marinho estendendo a mão, com fundo laranja">
-    <div>
-      <ul class="nums">
-        <li><b>R$ 15M+</b>total vendido</li>
-        <li><b>1.000+</b>vendas individuais</li>
-        <li><b>4.000+</b>vendas no time outbound</li>
-        <li><b>20</b>franquias gerenciadas (V4 Company)</li>
-      </ul>
-      <p>Ao aplicar meus conhecimentos em vendas, tive a oportunidade de trabalhar lado a lado com <strong>Flávio Augusto e Caio Carneiro</strong>. Minhas técnicas me levaram a ser gerente regional de 20 franquias da V4 Company e a liderar um time que fechou mais de 4.000 vendas somente por prospecção fria.</p>
+  <div class="w">
+    <div class="cab">
+      <p class="nome">táticas<br>e scripts<small>de vendas</small></p>
+      <h1>Seu cliente não quer mais desconto. <em>Quer um motivo pra dizer “sim”.</em></h1>
     </div>
-  </div>
-</section>
-
-<section class="laranja">
-  <div class="miolo">
-    <h2>Dois vendedores. O mesmo produto. O mesmo preço.</h2>
-    <p class="apoio">Um bate meta todo mês. O outro vive ouvindo “vou pensar”. O que muda de um pro outro?</p>
-    <ul class="dupla">
-      <li><p>Um explica o produto.</p><p>O outro desperta vontade.</p></li>
-      <li><p>Um fala com quem aparece.</p><p>O outro fala com quem decide.</p></li>
-      <li><p>Um liga uma vez e desiste.</p><p>O outro sabe quando ligar de novo.</p></li>
-      <li><p>Um torce pra ter resposta.</p><p>O outro conduz até ela.</p></li>
-      <li><p>Um dá desconto.</p><p>O outro faz o preço parecer justo.</p></li>
-    </ul>
-    <p class="virada">Não é dom. São as palavras que cada um usa.</p>
-  </div>
-</section>
-
-<section class="preto faixa">
-  <div class="faixa__foto"><img src="img/rinoel-perfil.webp" width="1250" height="700" loading="lazy" alt="Rinoel Marinho de perfil, em silhueta, sobre fundo laranja"></div>
-  <div class="miolo">
-    <h2>Persuasão se aprende</h2>
-    <div class="prosa">
-      <p>Você conhece o seu produto. Acredita nele. Sabe que ele resolve.</p>
-      <p>E mesmo assim, na hora de falar com o cliente… trava. Fala demais. Ou fala de menos. E quando percebe, a pessoa já esfriou.</p>
-      <p>Aí vem a parte que dói: ela compra de outro. Às vezes de alguém que entrega menos do que você e cobra mais caro.</p>
-      <p class="destaque">O cliente raramente compra do melhor. Ele compra de quem soube falar com ele.</p>
-      <p>Imagina o contrário. Você pega o telefone sabendo o que vai dizer. Faz uma pergunta e o cliente se abre. Fala do seu produto e ele se enxerga usando. Quando chega no valor, ele já quer.</p>
-      <p>Sem empurrar. Sem implorar. Sem parecer desesperado.</p>
-      <p>É isso que uma tática persuasiva faz: ela tira a venda da sorte e coloca na sua mão.</p>
+    <div class="foto">
+      <div class="q"><img src="img/rinoel.webp" width="1100" height="1467" alt="Rinoel Marinho sorrindo ao pôr do sol" fetchpriority="high"></div>
+      <div class="ficha y"><strong>R$ 15M+</strong>total vendido</div>
+      <div class="ficha x"><strong>4.000+</strong>vendas do time que liderei</div>
     </div>
+    <div class="cta">
+      <a class="btn" href="#oferta">Quero vender mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <div class="selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span></div>
+    </div>
+    <p class="t sub">Aprenda <b>o que falar, pra quem e na hora certa</b> com as técnicas que me levaram a trabalhar lado a lado com <b>Flávio Augusto e Caio Carneiro</b>.</p>
+  </div>
+</section>
+
+<div class="corre" aria-label="Serve pra quem vende imóveis, serviços, consultas, cursos, seguros, carros, projetos e mentorias"><div id="corre" aria-hidden="true"></div></div>
+
+<section class="claro">
+  <div class="w">
+    <div class="lado">
+      <div class="rv e">
+        <span class="olho">Onde tudo se decide</span>
+        <h2>Toda venda é uma <em>conversa</em></h2>
+        <p class="t" style="margin-top:15px">E toda conversa tem hora de perguntar, hora de calar, hora de insistir e hora de pedir a decisão. <b>Quem erra a hora perde o cliente</b>, mesmo tendo o melhor produto.</p>
+        <div class="dois">
+          <div><span class="errado" data-x></span><div><h3>Quem improvisa</h3><p>Responde no susto, entrega o preço cedo demais e torce. Cada conversa sai de um jeito e o resultado também.</p></div></div>
+          <div><span class="certo" data-ok></span><div><h3>Quem tem tática</h3><p>Sabe o que perguntar, o que responder e quando avançar. O cliente se sente seguro e a vontade de comprar cresce.</p></div></div>
+        </div>
+      </div>
+      <div class="rv d">
+        <div class="cel" id="cel" role="img" aria-label="Animação: no improviso a vontade de comprar cai; com tática, ela sobe">
+          <div class="h"><span>Cliente novo</span><i id="modo">No improviso</i></div>
+          <div class="msgs" id="msgs"></div>
+          <div class="medo"><span>Vontade de comprar</span><span id="pct">28%</span></div>
+          <div class="tubo"><i id="tubo"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="frase rv"><p>Você não precisa ter nascido com o dom da fala. <em>Precisa saber qual é a próxima frase.</em></p></div>
   </div>
 </section>
 
 <!-- LÓGICA -->
-<section>
-  <div class="largo">
-    <h2>O que muda na sua venda</h2>
-    <p class="apoio">Você vai saber pra quem ligar, quantas vezes insistir, com quem falar e o que dizer pra pessoa comprar.</p>
-    <ul class="ganhos" id="ganhos"></ul>
-    <a class="btn" href="#oferta">Quero vender mais</a>
+<section class="claro b">
+  <div class="w lado">
+    <div class="rv e">
+      <span class="olho">O material</span>
+      <h2>O que é o <em>Táticas e Scripts</em>?</h2>
+      <p class="t" style="margin-top:15px">É onde eu juntei <b>as táticas e as palavras que uso pra vender</b>, num lugar só. Você vai saber <b>pra quem ligar, quantas vezes ligar, com quem falar e o que dizer</b> pra pessoa querer comprar.</p>
+      <p class="t">É como ter do seu lado alguém que já passou por <b>milhares de vendas</b>, te soprando a próxima frase.</p>
+      <div class="grade cs"><span><small>1</small>Pra quem ligar</span><span><small>2</small>Quando insistir</span><span><small>3</small>Quem decide</span><span><small>4</small>Como gerar desejo</span><span><small>5</small>Como falar o preço</span><span><small>6</small>Como fechar</span></div>
+    </div>
+    <div class="filme rv d">
+      <div class="tela">
+        <div class="bar"><i></i><i></i><i></i><span>Por dentro do material</span></div>
+        <div class="rolo" id="rolo"><img src="img/por-dentro.webp" width="520" height="8206" loading="lazy" alt="Páginas do material passando na tela"></div>
+      </div>
+      <div class="ficha y"><strong>6 momentos</strong>da conversa de venda</div>
+      <div class="ficha x"><strong>R$ 15M+</strong>vendidos por quem ensina</div>
+    </div>
+  </div>
+  <div class="w lado aula">
+    <div class="filme rv e">
+      <div class="tela">
+        <div class="bar"><i></i><i></i><i></i><span>Por dentro da aula</span></div>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/aula-parada.webp"><img src="img/aula.webp" width="560" height="632" loading="lazy" alt="Rinoel Marinho dando aula, com o slide na tela"></picture>
+      </div>
+      <div class="ficha y"><strong>Passo a passo</strong>explicado na prática</div>
+    </div>
+    <div class="rv d">
+      <span class="olho">A aula</span>
+      <h2>Você não recebe e se vira. <em>Eu te mostro como usar.</em></h2>
+      <p class="t" style="margin-top:15px">Ler uma boa frase é uma coisa. <b>Saber a hora, o tom e o motivo de falar aquilo</b> é outra. Por isso eu abro o material na tela e explico <b>o que tá por trás de cada tática</b>.</p>
+      <p class="t">Você entende a lógica e <b>adapta pro que você vende</b>, em vez de repetir igual papagaio.</p>
+      <div class="ac" style="justify-content:flex-start;margin-top:28px"><a class="btn" href="#oferta">Quero vender mais</a></div>
+    </div>
   </div>
 </section>
 
-<section class="preto">
-  <div class="largo">
-    <h2>Quem aprendeu comigo conta</h2>
-    <p class="apoio">Terapeuta, advogado, gestor, supervisor. Profissões diferentes, a mesma dificuldade de vender.</p>
+<section>
+  <div class="w">
+    <div class="c rv"><span class="olho">A diferença na prática</span><h2>No improviso ou <em>com tática</em></h2></div>
+    <div class="comp">
+      <div class="col rv e"><h3>Vendendo no improviso</h3><p>Fala muito, convence pouco.</p><ul class="cs" id="nao"></ul></div>
+      <div class="col sim rv d"><h3>Vendendo com tática</h3><p>Fala menos, vende mais.</p><ul class="cs" id="sim"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="claro">
+  <div class="w">
+    <div class="c rv"><span class="olho">8 mudanças</span><h2>O que acontece quando você aprende a <em>persuadir</em></h2></div>
+    <ul class="res" id="res"></ul>
+    <div class="ac rv"><a class="btn" href="#oferta">Quero vender mais</a></div>
+  </div>
+</section>
+
+<section class="pense">
+  <div class="w c rv z"><span class="olho">Para e pensa</span>
+    <p class="g">Se você soubesse exatamente o que falar pra cada cliente, <em>quantas vendas a mais teria feito no mês passado?</em></p></div>
+</section>
+
+<section class="claro b">
+  <div class="w">
+    <div class="quem">
+      <figure class="ret rv e"><img src="img/rinoel-marca.webp" width="891" height="1185" loading="lazy" alt="Rinoel Marinho estendendo a mão"><figcaption>Rinoel Marinho<small>Fundador da Brade Consultoria Comercial</small></figcaption></figure>
+      <div class="rv d">
+        <span class="olho">Seu mentor</span>
+        <h2>Com quem você vai <em>aprender</em>?</h2>
+        <p class="t" style="margin-top:15px">Ao aplicar meus conhecimentos em vendas, tive a oportunidade de trabalhar lado a lado com <b>Flávio Augusto e Caio Carneiro</b>. Minhas técnicas me levaram a ser <b>gerente regional de 20 franquias da V4 Company</b> e a liderar um time que fechou mais de 4.000 vendas <b>somente por prospecção fria</b>.</p>
+        <p class="t">Não me apresento como professor de vendas. Sou um vendedor que decidiu mostrar <b>o que funciona de verdade</b>.</p>
+        <ul class="nums">
+          <li><b>R$ <span data-n="15">15</span>M+</b>total vendido</li>
+          <li><b><span data-n="1000">1.000</span>+</b>vendas individuais</li>
+          <li><b><span data-n="4000">4.000</span>+</b>vendas no time outbound</li>
+          <li><b><span data-n="20">20</span></b>franquias gerenciadas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fotos rv cs">
+      <div class="g"><img src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Grupo na entrada da Wiser Sales Conference"></div>
+      <div><img src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Dois homens abraçados sorrindo num evento"></div>
+      <div><img src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Time reunido no auditório"></div>
+      <div class="g"><img src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online do Rinoel com sete participantes"></div>
+    </div>
+    <div class="ac rv"><a class="btn" href="#oferta">Quero aprender com o Rinoel</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="c rv"><span class="olho">Quem já passou por aqui</span><h2>Ouve de quem <em>aprendeu comigo</em></h2></div>
     <div class="videos">
-      <figure class="deitado"><video class="v16" controls playsinline preload="none" poster="img/depo2.webp" src="../presentation/depo2.mp4"></video><figcaption>Elisângela Rodrigues</figcaption></figure>
-      <figure class="deitado"><iframe class="v16" src="https://www.youtube-nocookie.com/embed/i9MFJPwIuX4?rel=0" title="Depoimento de Alexandre Kzam" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Alexandre Kzam <span>Terapeuta</span></figcaption></figure>
-      <figure class="pe"><video class="v9" controls playsinline preload="none" poster="img/depo1.webp" src="../presentation/depo1.mp4"></video><figcaption>Felipe Galvão</figcaption></figure>
-      <figure class="pe"><iframe class="v9" src="https://www.youtube-nocookie.com/embed/e4uZkgXBqO8?rel=0" title="Depoimento de Henrique Alcântara" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Henrique Alcântara <span>Advogado</span></figcaption></figure>
-      <figure class="pe"><iframe class="v9" src="https://www.youtube-nocookie.com/embed/kfKYXrLNP-M?rel=0" title="Depoimento de Leonardo Duarte" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Leonardo Duarte <span>Gestor comercial</span></figcaption></figure>
-      <figure class="pe"><iframe class="v9" src="https://www.youtube-nocookie.com/embed/kZjoNLoIch4?rel=0" title="Depoimento de Orlando Ribeiro" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Orlando Ribeiro <span>Supervisor comercial</span></figcaption></figure>
-    </div>
-    <div class="fotos">
-      <img class="g" src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Grupo na entrada da Wiser Sales Conference, no Vibra São Paulo">
-      <img class="p" src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Dois homens abraçados sorrindo num evento">
-      <img class="p" src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Time reunido no auditório de um evento">
-      <img class="g" src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online do Rinoel com sete participantes">
+      <figure class="d rv"><video class="v16" controls playsinline preload="none" poster="img/depo2.webp" src="../presentation/depo2.mp4"></video><figcaption>Elisângela Rodrigues</figcaption></figure>
+      <figure class="d rv"><iframe class="v16" src="https://www.youtube-nocookie.com/embed/i9MFJPwIuX4?rel=0" title="Depoimento de Alexandre Kzam" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Alexandre Kzam <span>Terapeuta</span></figcaption></figure>
+      <figure class="pe rv"><video class="v9" controls playsinline preload="none" poster="img/depo1.webp" src="../presentation/depo1.mp4"></video><figcaption>Felipe Galvão</figcaption></figure>
+      <figure class="pe rv"><iframe class="v9" src="https://www.youtube-nocookie.com/embed/e4uZkgXBqO8?rel=0" title="Depoimento de Henrique Alcântara" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Henrique Alcântara <span>Advogado</span></figcaption></figure>
+      <figure class="pe rv"><iframe class="v9" src="https://www.youtube-nocookie.com/embed/kfKYXrLNP-M?rel=0" title="Depoimento de Leonardo Duarte" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Leonardo Duarte <span>Gestor comercial</span></figcaption></figure>
+      <figure class="pe rv"><iframe class="v9" src="https://www.youtube-nocookie.com/embed/kZjoNLoIch4?rel=0" title="Depoimento de Orlando Ribeiro" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Orlando Ribeiro <span>Supervisor comercial</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="largo quem">
-    <div class="sim"><h2>É pra você que…</h2><ul class="lista" id="sim"></ul></div>
-    <div class="nao"><h2>Não é pra você que…</h2><ul class="lista" id="nao"></ul></div>
-  </div>
-</section>
-
-<!-- MEDO -->
-<section class="preto">
-  <div class="miolo">
-    <h2>Enquanto você improvisa, alguém convence o seu cliente</h2>
-    <p class="apoio">Cada conversa mal conduzida é dinheiro que você já tinha trazido até a porta. Faz a conta do seu caso:</p>
-    <div class="conta">
-      <label for="leads">Pessoas que falam com você por mês <output id="oLeads" for="leads">100</output></label>
-      <input id="leads" type="range" min="20" max="1000" step="10" value="100">
-      <label for="ticket">Valor de uma venda sua <output id="oTicket" for="ticket">R$ 500</output></label>
-      <input id="ticket" type="range" min="50" max="10000" step="50" value="500">
-      <div class="total">Convencendo só 1 a mais a cada 100, por mês:
-        <output id="oTotal" for="leads ticket">R$ 500</output>
-        <p class="mini"><span id="oAno">R$ 6.000</span> em um ano. É uma simulação, não uma promessa.</p></div>
+<section style="padding-top:0">
+  <div class="w lado">
+    <div class="rv e"><div class="pilha">
+      <article class="fr"><h3><i>1</i>Pra abrir a conversa</h3><p>“<mark>[Nome]</mark>, antes de te mostrar qualquer coisa, posso te fazer duas perguntas?”</p></article>
+      <article class="fr"><h3><i>2</i>Pra despertar desejo</h3><p>“Imagina daqui a 30 dias, com <mark>[problema]</mark> resolvido. O que muda na sua rotina?”</p></article>
+      <article class="fr"><h3><i>3</i>Pra pedir a decisão</h3><p>“Pelo que você me contou, faz sentido começar por <mark>[opção]</mark>?”</p></article>
+    </div><p class="nota">Exemplos do estilo de frase que você vai aprender a usar.</p></div>
+    <div class="rv d">
+      <span class="olho">Scripts prontos</span>
+      <h2>As palavras já vêm <em>escritas pra você</em></h2>
+      <p class="t" style="margin-top:15px">Nada de decorar teoria e depois travar na frente do cliente. Você recebe <b>scripts de vendas reais</b>, com a ordem certa da conversa.</p>
+      <p class="t"><b>É trocar o que tá entre colchetes e usar no seu negócio.</b></p>
+      <div class="ac" style="justify-content:flex-start;margin-top:28px"><a class="btn" href="#oferta">Quero os scripts</a></div>
     </div>
   </div>
 </section>
 
 <!-- OFERTA -->
-<section class="laranja" id="oferta">
-  <h2>Táticas e Scripts de Vendas</h2>
-  <p class="apoio">Pra usar já na sua próxima conversa.</p>
-  <div class="caixa" data-oferta>
-    <ul class="lista" id="itens"></ul>
-    <p class="preco">Adquira agora por:<strong>R$ 84,56</strong>Pix, boleto ou até 12x no cartão (parcelado tem acréscimo)</p>
-    <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero vender mais</a>
-    <p class="mini">Pagamento único e seguro pela Kiwify. O acesso chega no seu e-mail.</p>
+<section class="of" id="oferta">
+  <div class="w lado">
+    <div class="rv e">
+      <span class="olho">Sua próxima venda começa aqui</span>
+      <h2>Tudo o que você leva <em>hoje</em></h2>
+      <p class="t" style="margin-top:15px">Um único pagamento. <b>Uma venda a mais já pode pagar o material inteiro.</b></p>
+      <ul class="pas cs"><li><i>1</i><span><b>Você garante o acesso</b><br>no Pix ou no cartão.</span></li><li><i>2</i><span><b>Recebe no seu e-mail</b><br>assim que o pagamento é aprovado.</span></li><li><i>3</i><span><b>Usa na próxima conversa</b><br>no WhatsApp, na ligação ou cara a cara.</span></li></ul>
+    </div>
+    <div class="cx rv z" data-oferta><span class="tag">Táticas e Scripts de Vendas</span><div>
+      <ul id="itens"></ul>
+      <div class="preco">Por apenas<div class="v"><small>R$</small>84,56</div>ou em até 12x no cartão (com acréscimo)</div>
+      <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero garantir meu acesso</a>
+      <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Kiwify</p>
+    </div></div>
   </div>
 </section>
 
-<section>
-  <div class="miolo">
-    <h2>Perguntas frequentes</h2>
-    <div class="faq">
-      <details><summary>Serve pro que eu vendo?</summary><p>Se você precisa conversar com alguém pra vender, serve. Produto, serviço, consulta, projeto: muda o que você oferece, mas quem decide continua sendo uma pessoa.</p></details>
-      <details><summary>Nunca vendi na vida. Consigo aplicar?</summary><p>Consegue. Você vai ter as palavras na mão, então não depende de experiência pra começar. Quanto mais usa, mais natural fica.</p></details>
+<section class="claro">
+  <div class="w">
+    <div class="c rv"><span class="olho">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <div class="faq rv">
+      <details><summary>Serve pro que eu vendo?</summary><p>Se você precisa conversar com alguém pra vender, serve. Produto, serviço, consulta ou projeto: muda o que você oferece, mas quem decide continua sendo uma pessoa.</p></details>
+      <details><summary>Nunca vendi na vida. Consigo aplicar?</summary><p>Consegue. As palavras já vêm na sua mão, então você não depende de experiência pra começar. Quanto mais usa, mais natural fica.</p></details>
       <details><summary>Não vou parecer que decorei um texto?</summary><p>Não. Quando você já sabe pra onde levar a conversa, sobra atenção pra ouvir o cliente. É isso que deixa a fala natural.</p></details>
       <details><summary>Persuadir não é manipular?</summary><p>Manipular é fazer a pessoa comprar o que não precisa. Persuadir é ajudar a pessoa a decidir por algo que resolve o problema dela.</p></details>
       <details><summary>Vendo pelo WhatsApp. Funciona?</summary><p>Funciona no WhatsApp, na ligação e cara a cara. A lógica da persuasão é a mesma.</p></details>
@@ -310,55 +445,88 @@ footer p{max-width:640px;margin:8px auto 0}
   </div>
 </section>
 
-<section class="preto fim">
-  <div class="foto"><img src="img/rinoel-marca.webp" width="891" height="1185" loading="lazy" alt="Rinoel Marinho estendendo a mão"></div>
-  <h2>O próximo “sim” começa na sua próxima frase</h2>
-  <p class="apoio">Vem aprender qual é.</p>
-  <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero vender mais</a>
+<section class="fim">
+  <div class="w c rv z"><span class="olho">Comece hoje</span><h2>O próximo “sim” começa na sua <em>próxima frase</em></h2><p class="t">Seu cliente já vai te chamar de qualquer jeito. A diferença é o que você vai falar.</p>
+    <div class="ac"><a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero vender mais</a></div></div>
 </section>
-<footer>
-  <img src="../elementos%20logo/logo-white.svg" width="1176" height="672" alt="Brade" loading="lazy">
-  <p>© 2026 Brade Consultoria Comercial</p>
-  <p>Os resultados citados variam de pessoa pra pessoa. Contamos as visitas de forma anônima, pra saber de qual link elas vieram. Este site não faz parte do Instagram nem da Meta.</p>
-</footer>
-<div class="barra" id="barra"><a class="btn" href="#oferta">Quero vender mais</a></div>
+<footer><div class="w"><img src="../elementos%20logo/logo-white.svg" width="1176" height="672" alt="Brade" loading="lazy"><p>© 2026 Brade Consultoria Comercial. Os resultados citados variam de pessoa pra pessoa. Contamos as visitas de forma anônima, pra saber de qual link elas vieram. Este site não faz parte do Instagram nem da Meta.</p></div></footer>
+<div class="fixo" id="fixo"><a class="btn" href="#oferta">Quero vender mais</a></div>
 
 <script src="config.js"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  var svg=function(d,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||3.2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
-  var OK=svg('<path d="M4 12.5 10 18 20 6"/>'),X=svg('<path d="M6 6 18 18M18 6 6 18"/>');
-  var lista=function(id,ic,itens){$(id).innerHTML=itens.map(function(t){return '<li>'+ic+'<span>'+t+'</span></li>'}).join('')};
-  lista('ok',OK,['Pra quem ligar e com quem falar','Quantas vezes insistir sem ser chato','O que dizer pra despertar desejo','Como conduzir a conversa até o “sim”']);
-  lista('sim',OK,['é bom no que faz, mas sente que não sabe vender','perde cliente pra concorrente pior que você','trava na hora de falar o preço','tem vergonha de insistir e acaba perdendo a venda','quer um time que fala bem, e não cada um do seu jeito']);
-  lista('nao',X,['procura dinheiro fácil sem falar com ninguém','quer enganar cliente pra bater meta','prefere continuar no improviso e contar com a sorte']);
-  lista('itens',OK,['Táticas pra saber quem chamar, quando chamar e quanto insistir','Scripts com o que falar pra abrir, conduzir e fechar a conversa','Técnicas de persuasão pra gerar confiança e desejo','Mensagens pra reacender o interesse de quem sumiu','Aula comigo, te mostrando como usar tudo isso']);
+  var $=function(i){return document.getElementById(i)},todos=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var svg=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'};
+  var OK=svg('M4 12.5 10 18 20 6'),X=svg('M6 6 18 18M18 6 6 18');
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  todos('[data-ok]').forEach(function(e){e.innerHTML=OK});todos('[data-x]').forEach(function(e){e.innerHTML=X});
+  var lista=function(id,c,ic,it){$(id).innerHTML=it.map(function(t){return '<li><span class="'+c+'">'+ic+'</span><span>'+t+'</span></li>'}).join('')};
+  lista('nao','errado',X,['Liga uma vez, ninguém atende e desiste.','Gasta o dia convencendo quem não decide.','Solta o preço e fica esperando a resposta.','Dá desconto por medo de perder o cliente.','Vive de mês bom e mês ruim.']);
+  lista('sim','certo',OK,['Sabe quantas vezes ligar e o que dizer em cada uma.','Descobre logo quem bate o martelo.','Fala o preço quando o cliente já quer comprar.','Defende o valor com tranquilidade.','Sabe o que fazer pra vender de novo amanhã.']);
+  lista('itens','certo',OK,['<b>Táticas</b> pra saber quem chamar, quando chamar e quanto insistir','<b>Scripts prontos</b> pra abrir, conduzir e fechar a conversa','<b>Técnicas de persuasão</b> pra gerar confiança e desejo','<b>Mensagens</b> pra reacender o interesse de quem sumiu','<b>Aula comigo</b>, te mostrando como usar tudo isso']);
+  $('res').innerHTML=[
+    ['Você fala com mais confiança','Saber o que dizer tira o medo. E cliente sente segurança de longe.'],
+    ['Você para de correr atrás de curioso','Seu tempo vai pra quem tem chance real de comprar.'],
+    ['Você conversa com quem decide','Nada de descobrir no fim que a palavra final era de outra pessoa.'],
+    ['Você insiste sem incomodar','Cada contato tem um motivo, então a pessoa responde em vez de te bloquear.'],
+    ['O cliente sente vontade de comprar','Ele se enxerga usando o que você vende, antes mesmo de saber o preço.'],
+    ['Você para de dar desconto à toa','Quem percebe valor não briga por centavo.'],
+    ['“Vou pensar” deixa de ser o fim','Você sabe como seguir a conversa sem parecer desesperado.'],
+    ['Seu time fala a mesma língua','Todo mundo conduz a venda do melhor jeito, não cada um do seu.']
+  ].map(function(r,i){return '<li class="rv"><span class="n">0'+(i+1)+'</span><div><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div></li>'}).join('');
+  var q=['Imóveis','Serviços','Consultas','Cursos','Seguros','Carros','Projetos','Mentorias','Estética','Energia solar','Consórcio','Moda'].map(function(t){return '<span>'+t+'</span>'}).join('');
+  $('corre').innerHTML=q+q;
 
-  var G=[
-    ['<path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8"/>','Você para de gastar energia com curioso','Sabe quem chamar primeiro e dedica o seu tempo a quem tem chance real de comprar.'],
-    ['<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7M15 18l2.5 2.5L22 15"/>','Você fala com quem decide','Chega de convencer a pessoa e descobrir no final que a palavra não era dela.'],
-    ['<path d="M5 3h4l2 5-2.5 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>','Você insiste e ainda é bem recebido','Sabe quantas vezes ligar, em que hora voltar e o que dizer pra pessoa querer responder.'],
-    ['<path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z"/>','Você cria desejo antes do preço','O cliente se imagina com o que você vende. E quem já quer discute menos o valor.'],
-    ['<path d="M12 2 4 5v6c0 5 3.500 9 8 11 4.500-2 8-6 8-11V5zM9 12l2 2 4-4"/>','Você segura o seu preço','Responde o “tá caro” com segurança, em vez de sair dando desconto por medo de perder.'],
-    ['<path d="M4 12h15M13 5l7 7-7 7"/>','Você leva a conversa até o “sim”','Sabe a hora de perguntar, a hora de calar e a hora de pedir a decisão.']
-  ];
-  $('ganhos').innerHTML=G.map(function(g){return '<li>'+svg(g[0],2.2)+'<h3>'+g[1]+'</h3><p>'+g[2]+'</p></li>'}).join('');
-
-  var brl=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
-  function conta(){
-    var l=+$('leads').value,t=+$('ticket').value,m=l/100*t;
-    $('oLeads').textContent=l.toLocaleString('pt-BR');$('oTicket').textContent=brl(t);
-    $('oTotal').textContent=brl(m);$('oAno').textContent=brl(m*12);
+  // Entradas ao rolar
+  todos('.cs').forEach(function(p){[].forEach.call(p.children,function(c,i){c.style.setProperty('--i',i)})});
+  var rv=todos('.rv'),temIO='IntersectionObserver' in window;
+  if(!temIO||calmo)rv.forEach(function(e){e.classList.add('on')});
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(e){io.observe(e)});
   }
-  $('leads').oninput=$('ticket').oninput=conta;conta();
+  // Números que contam
+  if(temIO&&!calmo){
+    var ion=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;ion.unobserve(e.target);
+      var el=e.target,fim=+el.dataset.n,t0=Date.now();
+      (function passo(){var k=Math.min(1,(Date.now()-t0)/1700);el.textContent=Math.round(fim*(1-Math.pow(1-k,3))).toLocaleString('pt-BR');if(k<1)setTimeout(passo,20)})();
+    })},{threshold:.6});
+    todos('[data-n]').forEach(function(e){ion.observe(e)});
+  }
+  // A "filmagem": altura da janela pra animação parar no fim certo
+  var rolo=$('rolo'),medir=function(){rolo.style.setProperty('--alt',rolo.clientHeight+'px')};medir();addEventListener('resize',medir);
 
-  var vs=document.querySelectorAll('video');
-  vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
+  // Conversa animada
+  var CENAS=[
+    {boa:false,modo:'No improviso',f:[['cl','Oi, quanto custa?',34],['eu','R$ 900. Quer fechar?',24],['cl','Hum… vou pensar',12],['s','Visto por último ontem',6]]},
+    {boa:true,modo:'Com tática',f:[['cl','Oi, quanto custa?',34],['eu','Já te falo! Me conta: o que você quer resolver?',48],['cl','Tô perdendo muito tempo com isso',62],['eu','E se tivesse resolvido até sexta?',80],['cl','Nossa, seria ótimo. Como eu faço?',96]]}
+  ];
+  var cel=$('cel'),msgs=$('msgs'),vez=0;
+  function nivel(p){$('pct').textContent=p+'%';$('tubo').style.transform='translateX(-'+(100-p)+'%)'}
+  function abre(c){cel.classList.toggle('boa',c.boa);$('modo').textContent=c.modo;msgs.textContent='';nivel(28)}
+  function fala(m){var p=document.createElement('p');p.className=m[0];p.textContent=m[1];msgs.appendChild(p);nivel(m[2])}
+  function roda(){
+    var c=CENAS[vez%2];vez++;abre(c);var t=500;
+    c.f.forEach(function(m){
+      if(m[0]!=='s')setTimeout(function(){var d=document.createElement('div');d.className='pt '+m[0];d.innerHTML='<u></u><u></u><u></u>';msgs.appendChild(d)},t);
+      t+=m[0]==='s'?300:950;
+      setTimeout(function(){var d=msgs.querySelector('.pt');if(d)d.remove();fala(m)},t);
+      t+=900;
+    });
+    setTimeout(roda,t+2600);
+  }
+  if(calmo||!temIO){abre(CENAS[1]);CENAS[1].f.forEach(fala)}
+  else{var ioc=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioc.disconnect();roda()}},{threshold:.3});ioc.observe(cel)}
 
-  var topo=document.querySelector('.topo'),of=$('oferta');
-  function rolar(){$('barra').classList.toggle('on',topo.getBoundingClientRect().bottom<0&&of.getBoundingClientRect().top>innerHeight*.8)}
-  addEventListener('scroll',rolar,{passive:true});rolar();
+  var vs=todos('video');vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
+
+  // Botão fixo no celular
+  if(temIO){
+    var alvo=[document.querySelector('.topo'),$('oferta'),document.querySelector('.fim')],vis=new Map();
+    var iof=new IntersectionObserver(function(es){es.forEach(function(e){vis.set(e.target,e.isIntersecting)});$('fixo').classList.toggle('on',!Array.from(vis.values()).some(Boolean))});
+    alvo.forEach(function(e){iof.observe(e)});
+  }
 })();
 </script>
 <script src="rastreio.js"></script>
