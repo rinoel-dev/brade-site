@@ -31,7 +31,8 @@
   var ignorar = ler('tsv_eu') === '1' || navigator.webdriver && !window.TSV_TESTE;
 
   // Origem: vale o último link com marcação. Quem volta sem marcação mantém a origem anterior.
-  var limpa = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); };
+  // Tira acento antes de limpar: "Vitória" vira "vitoria", igual ao que o painel faz com a venda.
+  var limpa = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); };
   var origem = ORIGENS[limpa(q.get('utm_medium'))] || ORIGENS[limpa(q.get('utm_source'))], conteudo = limpa(q.get('utm_content'));
   if (origem) gravar('tsv_origem', JSON.stringify({ o: origem, c: conteudo }));
   else {

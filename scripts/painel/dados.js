@@ -36,7 +36,7 @@
     var v = t.src || t.utm_medium, c = t.utm_content;
     if (!v && link) { try { var q = new URL(link).searchParams; v = q.get('src') || q.get('utm_medium'); c = c || q.get('utm_content'); } catch (e) {} }
     v = String(v || '').toLowerCase();
-    return { o: ORDEM.indexOf(v) >= 0 ? v : 'outros', c: String(c || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) };
+    return { o: ORDEM.indexOf(v) >= 0 ? v : 'outros', c: String(c || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) };
   }
   // Código irreversível da pessoa: serve só pra não contar a mesma duas vezes.
   async function codigo(email) {
@@ -108,7 +108,7 @@
       });
     });
     // Conteúdo (?v=): chave "canal~nome"
-    var video = function (o, c) { var k = o + '~' + c; return videos[k] || (videos[k] = { nome: c, origem: o, visitantes: 0, checkout: 0, vendas: 0, valor: 0 }); };
+    var video = function (o, c) { var k = o + '~' + c; return videos[k] || (videos[k] = { nome: c, origem: o, visitantes: 0, checkout: 0, pessoas: new Set(), preencheu: 0, vendas: 0, valor: 0, aguardando: 0 }); };
     faixa(ini, fim).forEach(function (d) {
       var dd = (tsv.conteudo || {})[d] || {};
       Object.keys(dd).forEach(function (k) {
@@ -126,19 +126,20 @@
     };
     lista.forEach(function (v) {
       var o = por[v.o] ? v.o : 'outros';
-      if (dentro(v.t) || v.s === 'paid' && dentro(v.a || v.t)) pessoa(v.p, o, v.id);
+      if (dentro(v.t) || v.s === 'paid' && dentro(v.a || v.t)) { pessoa(v.p, o, v.id); if (v.c) video(o, v.c).pessoas.add(v.p || v.id); }
       if (v.s === 'paid') {
         var d = dentro(v.a || v.t); if (!d) return;
         por[o].vendas++; por[o].valor += v.v; por[o].liquido += v.l;
         dia(d)[o].vendas++; dia(d)[o].valor += v.v;
         if (v.c) { var q = video(o, v.c); q.vendas++; q.valor += v.v; }
       } else if (dentro(v.t)) {
-        if (v.s === 'waiting_payment' && !compraram.has(v.p)) por[o].aguardando++;
+        if (v.s === 'waiting_payment' && !compraram.has(v.p)) { por[o].aguardando++; if (v.c) video(o, v.c).aguardando++; }
         if (v.s === 'refused') por[o].recusadas++;
         if (v.s === 'refunded' || v.s === 'chargedback') por[o].reembolsos++;
       }
     });
-    Object.keys(tsv.carrinhos || {}).forEach(function (k) { var c = tsv.carrinhos[k]; if (dentro(c.t)) pessoa(c.p, por[c.o] ? c.o : 'outros', k); });
+    Object.keys(tsv.carrinhos || {}).forEach(function (k) { var c = tsv.carrinhos[k]; if (dentro(c.t)) { var oc = por[c.o] ? c.o : 'outros'; pessoa(c.p, oc, k); if (c.c) video(oc, c.c).pessoas.add(c.p || k); } });
+    Object.keys(videos).forEach(function (k) { videos[k].preencheu = videos[k].pessoas.size; delete videos[k].pessoas; });
     var total = vazio();
     ORDEM.forEach(function (o) {
       por[o].preencheu = por[o].pessoas.size;
@@ -168,7 +169,7 @@
           else if (r < conv + .06) tsv.vendas[id] = Object.assign(v, { s: 'waiting_payment', a: 0, m: 'pix' });
           else if (r < conv + .09) tsv.vendas[id] = Object.assign(v, { s: 'refused', a: 0, m: 'credit_card' });
           else if (r < conv + .1) tsv.vendas[id] = Object.assign(v, { s: 'refunded' });
-          else if (r < conv + .24) tsv.carrinhos[id] = { o: x[0], c: '', t: t, p: id, u: t };
+          else if (r < conv + .24) tsv.carrinhos[id] = { o: x[0], c: v.c, t: t, p: id, u: t };
         }
       });
     });

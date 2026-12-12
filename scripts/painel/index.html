@@ -104,6 +104,9 @@ tr.tot td{font-weight:800}
 .porta h1{font-size:44px;margin-bottom:16px}.porta p{margin-bottom:24px;color:var(--txt);font-size:17px}
 .porta .btn{margin:12px 0 0}
 .cols{display:grid;gap:0 56px}@media(min-width:940px){.cols{grid-template-columns:1fr 1fr}}
+#vid td small{font-size:12px;color:var(--txt);font-weight:500}
+#vid .canal{text-align:left;color:var(--txt);font-size:13px}
+#vid td b{font-weight:800}
 </style>
 </head>
 <body>
@@ -145,16 +148,19 @@ tr.tot td{font-weight:800}
       <div class="rol" tabindex="0"><table id="tab"></table></div>
     </section>
 
-    <div class="cols">
-      <section><div class="cab"><h2>Por vídeo, story ou anúncio</h2></div><div class="rol"><table id="vid"></table></div></section>
-      <section><div class="cab"><h2>Últimos pedidos</h2></div><div class="rol" tabindex="0"><table class="esq" id="ped"></table></div></section>
-    </div>
+    <section>
+      <div class="cab"><div><h2>Por palavra-chave</h2><p class="sub">Cada vídeo, story ou anúncio pela palavra que vai no link: quem viu a página, quem foi pro checkout e quem comprou.</p></div>
+        <div class="ctrl"><div class="seg" id="ordem" role="group" aria-label="Ordenar por"></div></div></div>
+      <div class="chips" id="canais" role="group" aria-label="Filtrar por canal"></div>
+      <div class="rol" tabindex="0"><table id="vid"></table></div>
+    </section>
+    <section><div class="cab"><h2>Últimos pedidos</h2></div><div class="rol" tabindex="0"><table class="esq" id="ped"></table></div></section>
     <p class="sub">“Preencheram” é quem deixou os dados no checkout: comprou, gerou Pix ou boleto, teve o cartão recusado ou abandonou. Visitantes contam uma vez por aparelho por dia. A venda entra no dia em que o pagamento foi aprovado.</p>
   </main>
 </div>
 
 <script src="../config.js"></script>
-<script src="dados.js"></script>
+<script src="dados.js?2"></script>
 <script type="module">
 const C=window.TSV,P=window.Painel,$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!q.has('real'),demo=q.has('demo');
@@ -166,7 +172,7 @@ const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
-const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,5))};
+const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,5)),canal:'todos',ordem:'vendas'};
 let dados={},estranhos=0;
 
 function grupo(id,ops,chave){
@@ -179,6 +185,8 @@ const marcarPer=grupo('periodo',[['hoje','Hoje'],['ontem','Ontem'],['7','7 dias'
 grupo('metrica',[['vendas','Vendas'],['valor','Faturamento'],['visitantes','Visitantes']],'metrica');
 grupo('passo',[['dia','Por dia'],['semana','Por semana']],'passo');
 grupo('modo',[['sep','Barras separadas'],['juntos','Barras juntas'],['linhas','Linhas sobrepostas']],'modo');
+grupo('ordem',[['vendas','Mais vendas'],['conv','Maior conversão'],['visitantes','Mais visitantes']],'ordem');
+$('canais').onclick=e=>{const b=e.target.closest('button');if(!b)return;E.canal=b.dataset.v;palavras()};
 $('chips').innerHTML=GRUPOS.map(o=>`<button type="button" data-v="${o}" style="--c:${COR[o]}" aria-pressed="${E.ver.has(o)}">${NG[o]}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.v;if(E.ver.has(o)){if(E.ver.size===1)return;E.ver.delete(o)}else E.ver.add(o);b.setAttribute('aria-pressed',E.ver.has(o));grafico()};
 
@@ -243,8 +251,20 @@ function funis(){
 function tabela(){
   const l=(n,x,o)=>`<tr class="${!o?'tot':x.views||x.vendas||x.preencheu?'':'zero'}"><td>${o?`<i class="dot" style="--c:${cor(o)}"></i>`:''}${n}</td><td>${num(x.visitantes)}</td><td>${num(x.oferta)}</td><td>${num(x.checkout)}</td><td>${num(x.preencheu)}</td><td>${num(x.vendas)}</td><td>${pct(x.vendas,x.visitantes)}</td><td>${brl(x.valor)}</td></tr>`;
   $('tab').innerHTML='<thead><tr><th>Origem</th><th>Visitantes</th><th>Viram a oferta</th><th>Checkout</th><th>Preencheram</th><th>Compraram</th><th>Conversão</th><th>Faturamento</th></tr></thead><tbody>'+P.ORDEM.map(o=>l(P.NOMES[o],R.por[o],o)).join('')+l('Total',R.total)+'</tbody>';
-  $('vid').innerHTML=R.videos.length?'<thead><tr><th>Nome no link</th><th>Visitantes</th><th>Checkout</th><th>Vendas</th><th>Conversão</th></tr></thead><tbody>'+R.videos.slice(0,12).map(v=>`<tr><td><i class="dot" style="--c:${cor(v.origem)}"></i>${esc(v.nome)}</td><td>${num(v.visitantes)}</td><td>${num(v.checkout)}</td><td>${num(v.vendas)}</td><td>${pct(v.vendas,v.visitantes)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="vazio" style="white-space:normal">Nada por aqui ainda. Coloque ?v=nome no fim do link pra separar cada vídeo, story ou anúncio.</td></tr></tbody>';
-  $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
+  palavras();
+  $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}${v.c?' · <b>'+esc(v.c)+'</b>':''}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
+}
+// Tabela por palavra-chave: todas as palavras do período, com filtro por canal.
+function palavras(){
+  const tem=P.ORDEM.filter(o=>R.videos.some(v=>v.origem===o));
+  if(E.canal!=='todos'&&!tem.includes(E.canal))E.canal='todos';
+  $('canais').innerHTML=R.videos.length?[['todos','Todos os canais',COR.demais],...tem.map(o=>[o,P.NOMES[o],cor(o)])].map(c=>`<button type="button" data-v="${c[0]}" style="--c:${c[2]}" aria-pressed="${E.canal===c[0]}">${c[1]}</button>`).join(''):'';
+  const conv=v=>v.visitantes?v.vendas/v.visitantes:v.vendas?1:0;
+  const lista=R.videos.filter(v=>E.canal==='todos'||v.origem===E.canal).sort(E.ordem==='conv'?(a,b)=>conv(b)-conv(a)||b.vendas-a.vendas:E.ordem==='visitantes'?(a,b)=>b.visitantes-a.visitantes||b.vendas-a.vendas:(a,b)=>b.vendas-a.vendas||b.valor-a.valor||b.visitantes-a.visitantes);
+  if(!lista.length){$('vid').innerHTML='<tbody><tr><td class="vazio" style="white-space:normal">Nenhuma palavra-chave nesse período. Coloque ?v=palavra no fim do link de cada vídeo, story ou anúncio (o ManyChat já faz isso no comentário do reels).</td></tr></tbody>';return}
+  const t=lista.reduce((a,v)=>{['visitantes','checkout','preencheu','vendas','valor','aguardando'].forEach(k=>a[k]+=v[k]);return a},{visitantes:0,checkout:0,preencheu:0,vendas:0,valor:0,aguardando:0});
+  const l=(v,tot)=>`<tr class="${tot?'tot':v.visitantes||v.vendas||v.preencheu?'':'zero'}"><td>${tot?'Total':`<i class="dot" style="--c:${cor(v.origem)}"></i>${esc(v.nome)}`}</td><td class="canal">${tot?'':esc(P.NOMES[v.origem]||'')}</td><td>${num(v.visitantes)}</td><td>${num(v.checkout)}</td><td>${pct(v.checkout,v.visitantes)}</td><td>${num(v.preencheu)}</td><td>${num(v.vendas)}${v.aguardando?`<small> +${num(v.aguardando)} aguardando</small>`:''}</td><td>${pct(v.vendas,v.checkout)}</td><td><b>${pct(v.vendas,v.visitantes)}</b></td><td>${brl(v.valor)}</td></tr>`;
+  $('vid').innerHTML='<thead><tr><th>Palavra-chave</th><th class="canal">Canal</th><th>Visitantes</th><th>Foram pro checkout</th><th>% de quem viu</th><th>Preencheram</th><th>Compraram</th><th>% do checkout</th><th>Visita → venda</th><th>Faturamento</th></tr></thead><tbody>'+lista.map(v=>l(v)).join('')+(lista.length>1?l(t,true):'')+'</tbody>';
 }
 function grafico(){
   const m=E.metrica,f=m==='valor'?brl:num,cols=[],ver=GRUPOS.filter(o=>E.ver.has(o)),juntos=E.modo!=='sep';
