@@ -83,7 +83,7 @@
 
   document.querySelectorAll('a[data-checkout]').forEach(function (a) {
     a.href = pay.toString();
-    a.addEventListener('click', function () { umaVez('oferta'); umaVez('checkout'); });
+    a.addEventListener('click', function () { umaVez('oferta'); umaVez('checkout'); if (window.fbq) fbq('track', 'InitiateCheckout', { value: C.preco, currency: 'BRL' }); });
   });
 
   var oferta = document.querySelector('[data-oferta]');
