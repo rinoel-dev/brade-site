@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel de vendas | Táticas e Scripts</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../Imagens/favicon-32.png">
+<link rel="apple-touch-icon" href="../../Imagens/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF4A00;--orange-dim:#CC3B00;--orange-light:#FF7033;--charcoal:#1E1A18;--mid:#2E2825;--soft:#3D3632;--line:rgba(255,255,255,.14);--txt:rgba(255,255,255,.76);
+--reels:#F04500;--bio:#B58A1F;--seguidores:#1B98AA;--outros:#8A7F76}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--charcoal);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--orange-light);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+header{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:24px 0}
+h1{font-weight:900;font-size:30px;letter-spacing:-.035em;text-transform:lowercase;line-height:1.1}
+h2{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.sub{color:var(--txt);font-size:14px}
+button,.btn{font:700 15px/1.2 Montserrat,sans-serif;color:#fff;background:none;border:1px solid var(--line);padding:0 15px;min-height:44px;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;text-decoration:none}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:#fff;color:var(--charcoal);border-color:#fff}
+.cta{background:var(--orange);border-color:var(--orange);font-size:19px;font-weight:800;min-height:58px;padding:0 26px}
+.cta:hover{background:var(--orange-dim)}
+.seg{display:flex;flex-wrap:wrap;gap:0}.seg button+button{margin-left:-1px}
+.aviso{padding:14px 18px;background:var(--mid);border-left:8px solid var(--orange);margin-bottom:22px}
+.origens{display:grid;gap:2px;grid-template-columns:1fr}
+.origens>div{background:var(--mid);padding:22px 20px;border-top:8px solid var(--c)}
+.origens b{display:block;font-weight:900;font-size:64px;line-height:1;letter-spacing:-.05em;margin:10px 0 4px}
+.origens p{color:var(--txt)}
+@media(min-width:760px){.origens{grid-template-columns:repeat(3,1fr)}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:8px 0 46px}
+.kpis li{padding:20px 12px 18px 0}
+.kpis b{display:block;font-weight:800;font-size:25px;letter-spacing:-.03em;line-height:1.25}
+.kpis span{color:var(--txt);font-size:14px}
+.kpis small{display:block;font-size:13px;color:var(--txt)}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(6,1fr)}}
+section{margin-bottom:54px}
+.cab{display:flex;flex-wrap:wrap;gap:14px 20px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--txt);margin-bottom:8px}
+.leg i,.dot{display:inline-block;width:11px;height:11px;background:var(--c);margin-right:7px}
+#graf{position:relative;height:290px}
+#graf svg{display:block;width:100%;height:100%}
+#graf text{fill:rgba(255,255,255,.7);font:500 12px Montserrat,sans-serif}
+#graf .cap{fill:#fff;font-weight:700}
+#dica{position:absolute;pointer-events:none;background:#fff;color:var(--charcoal);padding:11px 13px;font-size:13px;line-height:1.55;min-width:170px;z-index:3}
+#dica b{display:block;font-weight:800}
+#dica div{display:flex;justify-content:space-between;gap:16px}
+.funil li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:11px 0}
+.funil b{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.funil .bar{grid-column:1/-1;height:22px;background:var(--mid)}
+.funil .bar i{display:block;height:100%;background:var(--orange);border-radius:0 4px 4px 0;min-width:2px}
+.funil small{grid-column:1/-1;color:var(--txt);font-size:13px}
+.rol{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px 12px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--txt);white-space:normal;vertical-align:bottom;line-height:1.3}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{font-weight:800}
+.esq th,.esq td{text-align:left}
+.vazio{color:var(--txt);padding:22px 0}
+.porta{max-width:560px;margin:14vh auto 0}
+.porta h1{font-size:44px;margin-bottom:16px}.porta p{margin-bottom:24px;color:var(--txt);font-size:17px}
+.porta .btn{margin:12px 0 0}
+.cols{display:grid;gap:0 56px}@media(min-width:940px){.cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="porta" id="porta" hidden>
+    <h1>painel de vendas</h1>
+    <p id="portaTxt"></p>
+    <button class="cta" id="entrar" hidden>Entrar com Google</button>
+    <div><a class="btn" href="?demo">Ver com dados de exemplo</a></div>
+  </div>
+
+  <main id="app" hidden>
+    <header>
+      <div><h1>painel de vendas</h1><p class="sub" id="sub"></p></div>
+      <div class="ctrl"><div class="seg" id="periodo" role="group" aria-label="Período"></div><button id="sair" hidden>Sair</button></div>
+    </header>
+    <p class="aviso" id="aviso" hidden></p>
+
+    <div class="origens" id="origens"></div>
+    <ul class="kpis" id="kpis"></ul>
+
+    <section>
+      <div class="cab"><h2 id="gTit"></h2><div class="ctrl"><div class="seg" id="metrica" role="group" aria-label="Métrica"></div><div class="seg" id="passo" role="group" aria-label="Agrupar por"></div></div></div>
+      <div class="leg" id="leg"></div>
+      <div id="graf"><svg role="img"></svg><div id="dica" hidden></div></div>
+    </section>
+
+    <section>
+      <div class="cab"><h2>Da visita até a compra</h2><div class="seg" id="fOrig" role="group" aria-label="Origem do funil"></div></div>
+      <ol class="funil" id="funil"></ol>
+    </section>
+
+    <section>
+      <div class="cab"><h2>Comparação entre os links</h2></div>
+      <div class="rol" tabindex="0"><table id="tab"></table></div>
+    </section>
+
+    <div class="cols">
+      <section><div class="cab"><h2>Vendas por vídeo</h2></div><div class="rol"><table id="vid"></table></div></section>
+      <section><div class="cab"><h2>Últimos pedidos</h2></div><div class="rol" tabindex="0"><table class="esq" id="ped"></table></div></section>
+    </div>
+    <p class="sub">“Preencheram” é quem deixou os dados no checkout: comprou, gerou Pix ou boleto, teve o cartão recusado ou abandonou. Visitantes contam uma vez por aparelho por dia. A venda entra no dia em que o pagamento foi aprovado.</p>
+  </main>
+</div>
+
+<script src="../config.js"></script>
+<script src="dados.js"></script>
+<script type="module">
+const C=window.TSV,P=window.Painel,$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!q.has('real'),demo=q.has('demo');
+const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',outros:'var(--outros)'};
+const num=v=>v.toLocaleString('pt-BR'),brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
+const dm=d=>d.slice(8)+'/'+d.slice(5,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
+const E={dias:30,metrica:'vendas',passo:'dia',orig:'total'};
+let dados={},estranhos=0;
+
+function grupo(id,ops,chave){
+  $(id).innerHTML=ops.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
+  const marcar=()=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==E[chave]));
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;E[chave]=chave==='dias'?+b.dataset.v:b.dataset.v;marcar();pintar()};
+  marcar();
+}
+grupo('periodo',[[1,'Hoje'],[7,'7 dias'],[30,'30 dias'],[90,'90 dias']],'dias');
+grupo('metrica',[['vendas','Vendas'],['valor','Faturamento'],['visitantes','Visitantes']],'metrica');
+grupo('passo',[['dia','Por dia'],['semana','Por semana']],'passo');
+grupo('fOrig',[['total','Todos'],['reels','Reels'],['bio','Bio'],['seguidores','Seguidores']],'orig');
+
+let R;
+function pintar(){
+  const hoje=P.diaSP(Date.now()),ini=P.somaDias(hoje,1-E.dias);
+  R=P.calcular(dados,ini,hoje);
+  const A=P.calcular(dados,P.somaDias(ini,-E.dias),P.somaDias(ini,-1)).total,T=R.total;
+  $('sub').textContent=E.dias===1?'Hoje, '+dm(hoje):`De ${dm(ini)} a ${dm(hoje)}`;
+  $('origens').innerHTML=['reels','bio','seguidores'].map(o=>{const x=R.por[o];return `<div style="--c:${COR[o]}">${P.NOMES[o]}<b>${num(x.vendas)}</b><p>${x.vendas===1?'venda':'vendas'} de ${num(x.visitantes)} ${x.visitantes===1?'visitante':'visitantes'} (${pct(x.vendas,x.visitantes)})</p></div>`}).join('');
+  const antes=E.dias===1?'ontem':`${E.dias} dias antes`;
+  $('kpis').innerHTML=[
+    ['Vendas no total',num(T.vendas),`${antes}: ${num(A.vendas)}`],
+    ['Faturamento',brl(T.valor),`${antes}: ${brl(A.valor)}`],
+    ['Líquido pra você',brl(T.liquido),'depois das taxas'],
+    ['Visita vira venda',pct(T.vendas,T.visitantes),`${antes}: ${pct(A.vendas,A.visitantes)}`],
+    ['Aguardando pagamento',num(T.aguardando),'Pix ou boleto gerado'],
+    ['Reembolsos',num(T.reembolsos),`${num(T.recusadas)} com cartão recusado`]
+  ].map(k=>`<li><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></li>`).join('');
+  funil();tabela();grafico();
+}
+function funil(){
+  const x=E.orig==='total'?R.total:R.por[E.orig];
+  const f=[['Visitaram a página',x.visitantes],['Viram a oferta',x.oferta],['Foram pro checkout',x.checkout],['Preencheram os dados',x.preencheu],['Compraram',x.vendas]];
+  const topo=Math.max(1,...f.map(i=>i[1]));
+  $('funil').innerHTML=f.map((i,n)=>`<li><span>${i[0]}</span><b>${num(i[1])}</b><div class="bar"><i style="width:${i[1]/topo*100}%"></i></div>${n?`<small>${pct(i[1],f[n-1][1])} de quem tava na etapa anterior</small>`:`<small>${num(x.views)} visualizações no total</small>`}</li>`).join('');
+}
+function tabela(){
+  const l=(n,x,o)=>`<tr${o?'':' class="tot"'}><td>${o?`<i class="dot" style="--c:${COR[o]}"></i>`:''}${n}</td><td>${num(x.visitantes)}</td><td>${num(x.oferta)}</td><td>${num(x.checkout)}</td><td>${num(x.preencheu)}</td><td>${num(x.vendas)}</td><td>${pct(x.vendas,x.visitantes)}</td><td>${brl(x.valor)}</td></tr>`;
+  $('tab').innerHTML='<thead><tr><th>Origem</th><th>Visitantes</th><th>Viram a oferta</th><th>Checkout</th><th>Preencheram</th><th>Compraram</th><th>Conversão</th><th>Faturamento</th></tr></thead><tbody>'+P.ORDEM.map(o=>l(P.NOMES[o],R.por[o],o)).join('')+l('Total',R.total)+'</tbody>';
+  $('vid').innerHTML=R.videos.length?'<thead><tr><th>Vídeo</th><th>Vendas</th><th>Faturamento</th></tr></thead><tbody>'+R.videos.slice(0,12).map(v=>`<tr><td>${esc(v.nome)}</td><td>${num(v.vendas)}</td><td>${brl(v.valor)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="vazio" style="white-space:normal">Nenhuma venda com o vídeo identificado. Use o link com ?v=palavra.</td></tr></tbody>';
+  $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
+}
+function grafico(){
+  const m=E.metrica,f=m==='valor'?brl:num,cols=[];
+  Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{},t:0});P.ORDEM.forEach(o=>{const n=R.dias[d][o][m];c.v[o]=(c.v[o]||0)+n;c.t+=n})});
+  $('gTit').textContent={vendas:'Vendas',valor:'Faturamento',visitantes:'Visitantes'}[m]+(E.passo==='dia'?' por dia':' por semana');
+  const ativos=P.ORDEM.filter(o=>o!=='outros'||cols.some(c=>c.v.outros));
+  $('leg').innerHTML=ativos.map(o=>`<span style="--c:${COR[o]}"><i></i>${P.NOMES[o]}</span>`).join('');
+  const svg=$('graf').firstElementChild,W=$('graf').clientWidth,H=290,eixo=m==='valor'?66:42,top=24,base=H-28;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label',$('gTit').textContent+'. Os mesmos números estão nas tabelas abaixo.');
+  const max=Math.max(...cols.map(c=>c.t),0),esc10=m==='valor'?100:1,bruto=(max/esc10||4)/4,p10=10**Math.floor(Math.log10(Math.max(bruto,1)));
+  const passo=Math.max(1,[1,2,5,10].map(x=>x*p10).find(x=>x>=bruto))*esc10,teto=Math.max(passo*Math.ceil(max/passo),passo*4);
+  const y=v=>base-(base-top)*v/teto,larg=(W-eixo)/cols.length,w=Math.min(24,Math.max(2,larg*.66));
+  let s='';
+  for(let v=0;v<=teto;v+=passo)s+=`<line x1="${eixo}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?.1:.3})"/><text x="${eixo-10}" y="${y(v)+4}" text-anchor="end">${m==='valor'?'R$ '+num(v/100):num(v)}</text>`;
+  const cada=Math.ceil(cols.length/Math.max(1,Math.floor((W-eixo)/58))),pico=cols.findIndex(c=>c.t===max);
+  cols.forEach((c,i)=>{
+    const cx=eixo+larg*(i+.5);let ac=0;const segs=P.ORDEM.filter(o=>c.v[o]);
+    segs.forEach((o,n)=>{const y0=y(ac),y1=y(ac+=c.v[o]),ult=n===segs.length-1,h=Math.max(1,y0-y1-(n?2:0)),r=ult?Math.min(4,w/2,h):0,yb=y1+h;
+      s+=`<path fill="${COR[o]}" d="M${cx-w/2} ${yb}V${y1+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V${yb}z"/>`});
+    if(i%cada===0)s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${dm(c.k)}</text>`;
+    if(max&&i===pico)s+=`<text class="cap" x="${Math.min(W-30,Math.max(eixo+30,cx))}" y="${y(c.t)-8}" text-anchor="middle">${f(c.t)}</text>`;
+  });
+  svg.innerHTML=s;
+  const dica=$('dica'),sair=()=>{dica.hidden=true};
+  $('graf').onpointermove=$('graf').onpointerdown=e=>{
+    const x=e.clientX-$('graf').getBoundingClientRect().left,i=Math.floor((x-eixo)/larg),c=cols[i];if(!c)return sair();
+    dica.innerHTML=`<b>${E.passo==='dia'?dm(c.k):'Semana de '+dm(c.k)}</b>`+ativos.map(o=>`<div><span><i class="dot" style="--c:${COR[o]}"></i>${P.NOMES[o]}</span><b>${f(c.v[o]||0)}</b></div>`).join('')+`<div><span>Total</span><b>${f(c.t)}</b></div>`;
+    dica.hidden=false;const l=eixo+larg*(i+.5)+16;dica.style.top='10px';dica.style.left=(l+dica.offsetWidth>W?Math.max(0,l-dica.offsetWidth-32):l)+'px';
+  };
+  $('graf').onpointerleave=sair;
+}
+const tam=new ResizeObserver(()=>{if(R)grafico()});tam.observe($('graf'));
+
+function abrir(){ $('porta').hidden=true;$('app').hidden=false }
+function porta(txt,botao){ $('app').hidden=true;$('porta').hidden=false;$('portaTxt').textContent=txt;$('entrar').hidden=!botao }
+function avisar(t){ $('aviso').hidden=!t;$('aviso').textContent=t||'' }
+
+async function receber(tsv,gravar){
+  dados=tsv||{};
+  const r=await P.processar(dados,C.produto);estranhos=r.estranhos;
+  abrir();pintar();
+  avisar(estranhos?`${estranhos} aviso(s) da Kiwify chegaram num formato que o painel não reconhece. Eles continuam guardados e não entraram nos números.`:'');
+  if(Object.keys(r.gravar).length)try{await gravar(r.gravar)}catch(e){avisar('Não consegui organizar os avisos novos da Kiwify. Confira as regras do Firebase.')}
+}
+
+if(demo){
+  dados=P.exemplo(C.preco);abrir();pintar();
+  avisar('Dados de exemplo, inventados só pra mostrar como o painel funciona. Nenhum destes números é real.');
+}else if(local){
+  const ler=async()=>receber(await (await fetch(C.db+'/tsv.json')).json(),async g=>{await fetch(C.db+'/tsv.json',{method:'PATCH',body:JSON.stringify(g)});await ler()});
+  ler();setInterval(ler,5000);
+}else if(!C.firebase.apiKey){
+  porta('O painel ainda não foi conectado ao banco de dados. Falta a configuração do Firebase.');
+}else{
+  porta('Carregando…');
+  try{
+    const v='https://www.gstatic.com/firebasejs/12.0.0/';
+    const [{initializeApp},A,D]=await Promise.all([import(v+'firebase-app.js'),import(v+'firebase-auth.js'),import(v+'firebase-database.js')]);
+    const app=initializeApp(C.firebase),auth=A.getAuth(app),ref=D.ref(D.getDatabase(app),'tsv');
+    let parar;
+    $('entrar').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>porta('O login não completou ('+e.code+'). Tenta de novo.',true));
+    $('sair').onclick=()=>A.signOut(auth);$('sair').hidden=false;
+    A.onAuthStateChanged(auth,u=>{
+      if(parar){parar();parar=null}
+      if(!u)return porta('Entra com a conta Google autorizada pra ver os números.',true);
+      parar=D.onValue(ref,s=>receber(s.val(),g=>D.update(ref,g)),()=>porta('Essa conta não tem acesso a este painel. Entra com a conta autorizada.',true));
+    });
+  }catch(e){porta('Não consegui carregar o painel. Confere a internet e atualiza a página.')}
+}
+</script>
+</body>
+</html>

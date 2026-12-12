@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Táticas e Scripts de Vendas | Brade</title>
+<meta name="description" content="Os scripts e as táticas pra você saber o que falar em cada etapa da venda, do primeiro contato ao fechamento. Método PDF: Pergunta, Demonstra e Fecha.">
+<link rel="canonical" href="https://rinoel.com.br/scripts/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="“Vou pensar.” E o cliente sumiu.">
+<meta property="og:description" content="Os scripts e as táticas pra você saber o que falar em cada etapa da venda.">
+<meta property="og:image" content="https://rinoel.com.br/scripts/img/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../Imagens/favicon-32.png">
+<link rel="apple-touch-icon" href="../Imagens/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/rinoel.webp">
+<style>
+/* Tokens do Brade Design System */
+:root{
+  --orange:#FF4A00;--orange-dim:#CC3B00;--orange-light:#FF7033;--orange-pale:#FFD0B8;
+  --taupe:#7A6A5A;--taupe-dark:#62554A;--taupe-light:#A89880;
+  --charcoal:#1E1A18;--charcoal-mid:#2E2825;--charcoal-soft:#3D3632;
+  --cream:#F0EDE8;--cream-dim:#DDD8D0;--paper:#FAF9F5;
+  --line-dark:rgba(255,255,255,.14);--line-light:rgba(30,26,24,.16);
+  --txt-dark:rgba(255,255,255,.78);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--charcoal);color:#fff;font:400 17px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+img,video,iframe{max-width:100%;display:block;border:0}
+img{height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+.cream{background:var(--cream);color:var(--charcoal)}
+.orange{background:var(--orange)}
+.mid{background:var(--charcoal-mid)}
+
+h1,h2{font-weight:900;letter-spacing:-.035em;line-height:1.04;text-transform:lowercase;text-wrap:balance}
+h1{font-size:clamp(38px,11.4vw,82px)}
+h2{font-size:clamp(34px,7.2vw,60px);max-width:18ch}
+h3{font-weight:800;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.label{display:block;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-light);margin-bottom:16px}
+.cream .label{color:var(--orange-dim)}
+.lead{font-size:clamp(18px,2.4vw,21px);line-height:1.55;max-width:60ch;color:var(--txt-dark)}
+.cream .lead{color:var(--charcoal)}
+.texto{max-width:62ch}
+.texto p+p{margin-top:18px}
+.punch{font-weight:800;font-size:clamp(22px,3.6vw,30px);line-height:1.25;letter-spacing:-.02em}
+strong{font-weight:700}
+.topo{margin-bottom:38px}
+.topo h2+p{margin-top:18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:64px;padding:18px 30px;background:var(--orange);color:#fff;font-weight:800;font-size:20px;line-height:1.15;text-decoration:none;text-align:center;transition:background-color .15s ease}
+.btn:hover,.btn:active{background:var(--orange-dim)}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{padding:0;position:relative;background:var(--charcoal)}
+.hero .wrap{position:relative;z-index:2;min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:space-between;padding-top:26px;padding-bottom:40px}
+.logo{width:124px;height:30px;object-fit:cover;object-position:50% 50%;margin-left:-22px}
+.hero__foto{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:56% 30%}
+.hero__foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,26,24,.28) 0,rgba(30,26,24,0) 22%,rgba(30,26,24,.15) 38%,rgba(30,26,24,.9) 66%,var(--charcoal) 92%)}
+.hero__txt{padding-top:39svh}
+.hero__txt .lead{margin:20px 0 28px;max-width:44ch;color:#fff}
+.hero__txt .label{color:#fff}
+@media(min-width:900px){
+  .hero__foto{left:44%}
+  .hero__foto img{object-position:50% 26%}
+  .hero__foto::after{background:linear-gradient(to right,var(--charcoal) 0,rgba(30,26,24,.35) 26%,rgba(30,26,24,0) 48%)}
+  .hero .wrap{min-height:min(100svh,820px)}
+  .hero__txt{padding:60px 0;margin:auto 0;max-width:640px}
+  .hero__txt .lead{max-width:36ch}
+}
+
+/* ---------- conversas ---------- */
+.chats{display:grid;gap:22px;margin-top:8px}
+.chat{background:var(--paper);border:1px solid var(--line-light);display:flex;flex-direction:column}
+.chat header{padding:14px 18px;font-weight:800;font-size:15px;background:var(--cream-dim);color:var(--charcoal)}
+.chat--sim header{background:var(--orange);color:#fff;font-size:19px}
+.chat--nao header{font-size:19px}
+.chat ol{padding:20px 16px 22px;display:grid;gap:10px;align-content:start;flex:1}
+.chat li{max-width:86%;justify-self:start;padding:11px 14px;font-size:16px;line-height:1.45;background:#fff;border:1px solid var(--line-light)}
+.chat li.eu{justify-self:end;background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.chat li.nota{max-width:none;justify-self:center;background:none;border:0;padding:4px 0;font-size:14px;font-weight:600;color:var(--taupe-dark);text-align:center}
+.chat footer{padding:16px 18px;border-top:1px solid var(--line-light);font-weight:700}
+.mini{font-size:14px;line-height:1.5;color:var(--taupe-dark)}
+@media(min-width:820px){.chats{grid-template-columns:1fr 1fr}}
+
+/* ---------- história ---------- */
+.duo{display:grid;gap:38px}
+@media(min-width:880px){.duo{grid-template-columns:1fr 1fr;gap:64px;align-items:center}.duo--foto{grid-template-columns:5fr 6fr}}
+.duo img{width:100%}
+
+/* ---------- pdf ---------- */
+.pdf{display:grid}
+.pdf li{padding:30px 26px 34px;background:var(--orange)}
+.pdf li:nth-child(2){background:var(--charcoal)}
+.pdf li:nth-child(3){background:var(--taupe-dark)}
+.pdf b{display:block;font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.05em;color:#fff}
+.pdf li:nth-child(2) b{color:var(--orange)}
+.pdf h3{color:#fff;font-size:26px;font-weight:900;margin:16px 0 8px;text-transform:lowercase}
+.pdf p{color:#fff;font-weight:500}
+@media(min-width:820px){.pdf{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- dentro ---------- */
+.parte{display:grid;gap:20px;padding:36px 0;border-top:1px solid var(--line-dark)}
+.parte h3{font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.03em;text-transform:lowercase;line-height:1.05}
+.parte>div>p{color:var(--txt-dark);margin-top:12px;max-width:40ch}
+.parte ul{display:grid;gap:12px}
+.parte ul li{padding-left:26px;position:relative;color:var(--txt-dark)}
+.parte ul li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;background:var(--orange)}
+.parte ul strong{color:#fff}
+@media(min-width:880px){.parte{grid-template-columns:5fr 7fr;gap:56px;padding:48px 0}}
+.paginas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 22px 18px;margin:14px -22px 0;scrollbar-color:var(--orange) transparent}
+.paginas figure{flex:0 0 min(62vw,262px);scroll-snap-align:center}
+.paginas figcaption{font-size:14px;margin-top:10px;color:var(--txt-dark)}
+.paginas img{width:100%;aspect-ratio:827/1170;object-fit:cover;object-position:top}
+
+/* ---------- escolha ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chips button{font:600 16px/1.2 Montserrat,sans-serif;color:var(--charcoal);background:var(--paper);border:1px solid var(--taupe-light);padding:13px 16px;min-height:46px;cursor:pointer;border-radius:0}
+.chips button:hover{border-color:var(--charcoal)}
+.chips button[aria-pressed=true]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.resposta{background:var(--charcoal);color:#fff;padding:28px 26px;border-left:8px solid var(--orange);min-height:212px}
+.resposta h3{font-size:clamp(26px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.resposta p{color:var(--txt-dark);max-width:60ch}
+
+/* ---------- amostra ---------- */
+.orange .label{color:#fff}
+.orange .lead,.orange .texto p:not(.punch){color:#fff;font-weight:500}
+.frase{background:var(--charcoal);padding:30px 26px;font-weight:800;font-size:clamp(25px,5.4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:28px 0}
+.frase em{font-style:normal;color:var(--orange-light)}
+
+/* ---------- depoimentos ---------- */
+.videos{display:grid;gap:30px 20px;grid-template-columns:1fr}
+.videos figcaption{padding-top:12px;font-weight:800}
+.videos figcaption span{display:block;font-weight:500;font-size:15px;color:var(--taupe-dark)}
+.videos video,.videos iframe{width:100%;background:var(--charcoal)}
+.v9{aspect-ratio:9/16}.v16{aspect-ratio:16/9}
+.videos video{object-fit:cover}
+@media(max-width:699px){.videos figure:not(.largo){width:min(100%,330px);margin:0 auto}}
+@media(min-width:700px){.videos{grid-template-columns:repeat(4,1fr)}.videos .largo{grid-column:span 2;order:-1}}
+
+/* ---------- autoridade ---------- */
+.nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-dark);margin:34px 0}
+.nums li{padding:20px 14px 20px 0;border-bottom:1px solid var(--line-dark);font-size:15px;line-height:1.4;color:var(--txt-dark)}
+.nums b{display:block;font-weight:900;font-size:clamp(28px,6vw,44px);letter-spacing:-.04em;line-height:1.1;color:#fff;margin-bottom:4px}
+.fotos{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:46px}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos .f1{grid-column:1/-1}
+.fotos .f2 img,.fotos .f3 img{aspect-ratio:4/5}
+.fotos .f4{grid-column:1/-1;order:4}
+.fotos .f3{order:3}.fotos .f3 img{object-position:50% 40%}
+@media(min-width:820px){.fotos{grid-template-columns:repeat(12,1fr)}.fotos .f1{grid-column:span 8}.fotos .f2{grid-column:span 4}.fotos .f3{grid-column:span 4;order:5}.fotos .f4{grid-column:span 8;order:4}.fotos .f1 img,.fotos .f2 img,.fotos .f3 img,.fotos .f4 img{aspect-ratio:auto;height:440px}.fotos .f3 img{object-position:50% 62%}}
+
+/* ---------- pra quem ---------- */
+.quem{display:grid;gap:34px}
+.quem h3{font-size:24px;font-weight:900;margin-bottom:8px}
+.quem li{padding:14px 0;border-bottom:1px solid var(--line-light)}
+@media(min-width:820px){.quem{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* ---------- conta ---------- */
+.conta{background:var(--charcoal);border:1px solid var(--line-dark);padding:26px 22px;margin-top:34px}
+.conta label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600}
+.conta output{font-weight:900;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
+.conta input{width:100%;height:44px;margin:2px 0 16px;accent-color:var(--orange);cursor:pointer}
+.conta .total{border-top:1px solid var(--line-dark);padding-top:20px}
+.conta .total output{display:block;font-size:clamp(44px,12vw,84px);line-height:1.05;letter-spacing:-.05em;margin:6px 0 10px}
+.conta .mini{color:var(--txt-dark)}
+
+/* ---------- oferta ---------- */
+.oferta{display:grid;background:var(--paper);color:var(--charcoal);border:1px solid var(--line-light)}
+.oferta__itens{padding:30px 24px}
+.oferta__itens li{display:grid;grid-template-columns:1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-light);line-height:1.45}
+.oferta__itens li strong{display:block}
+.oferta__itens li span{font-size:15px;color:var(--taupe-dark)}
+.oferta__itens svg{width:24px;height:24px;color:var(--orange-dim)}
+.oferta__preco{background:var(--charcoal);color:#fff;padding:34px 24px;display:flex;flex-direction:column;justify-content:center}
+.preco{font-weight:900;font-size:clamp(64px,18vw,104px);line-height:1;letter-spacing:-.06em;margin:6px 0 12px;white-space:nowrap}
+.preco small{font-size:.34em;letter-spacing:-.02em;vertical-align:.95em;margin-right:.18em}
+.preco sup{margin-left:.12em;font-size:.42em;letter-spacing:-.03em;vertical-align:.86em;line-height:0}
+.oferta__preco p{color:var(--txt-dark)}
+.oferta__preco .btn{width:100%;margin:24px 0 18px;min-height:72px}
+.oferta__preco .seg{font-size:15px}
+@media(min-width:900px){.oferta{grid-template-columns:7fr 6fr}.oferta__itens{padding:42px 40px}.oferta__preco{padding:42px 40px}.preco{font-size:100px}}
+.garantia{margin-top:26px;padding:26px 24px;border-left:8px solid var(--orange);background:var(--cream-dim)}
+.garantia h3{margin-bottom:8px}
+
+/* ---------- faq ---------- */
+details{border-bottom:1px solid var(--line-dark)}
+details:first-of-type{border-top:1px solid var(--line-dark)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:21px 0;font-weight:700;font-size:18px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;font-size:30px;line-height:1;color:var(--orange-light);flex:none}
+details[open] summary::after{content:"–"}
+details p{padding:0 40px 24px 0;color:var(--txt-dark);max-width:66ch}
+
+.final h2{max-width:15ch;margin-bottom:24px}
+.final .btn{background:var(--charcoal);margin-top:32px}
+.final .btn:hover,.final .btn:active{background:#000}
+footer.pe{padding:38px 0 110px;font-size:14px;line-height:1.6;color:var(--txt-dark)}
+footer.pe .logo{margin-bottom:16px}
+footer.pe p+p{margin-top:8px}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--charcoal);border-top:1px solid var(--line-dark);transform:translateY(110%);visibility:hidden;transition:transform .15s ease,visibility .15s}
+.barra.on{transform:none;visibility:visible}
+.barra .btn{width:100%;min-height:54px;padding:12px;font-size:19px}
+@media(min-width:900px){section{padding:104px 0}.barra{display:none}footer.pe{padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ EMOÇÃO ============ -->
+<section class="hero">
+  <div class="hero__foto"><img src="img/rinoel.webp" width="1100" height="1467" alt="Rinoel Marinho sorrindo, de óculos com lente laranja, com o mar e a cidade ao fundo" fetchpriority="high"></div>
+  <div class="wrap">
+    <img class="logo" src="../elementos%20logo/logo-white.svg" alt="Brade">
+    <div class="hero__txt">
+      <span class="label">Táticas e scripts de vendas</span>
+      <h1>“vou&nbsp;pensar.”<br>e o cliente sumiu.</h1>
+      <p class="lead">Você atendeu bem, explicou tudo, passou o preço… e ele nunca mais respondeu. Existe uma frase que evita isso. E ela vem <strong>antes</strong> do preço.</p>
+      <a class="btn" href="#oferta">Quero os scripts</a>
+    </div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="topo">
+      <h2>você conhece essa conversa</h2>
+      <p class="lead">Mesmo cliente. Mesma pergunta. Duas conversas diferentes.</p>
+    </div>
+    <div class="chats">
+      <article class="chat chat--nao">
+        <header>No improviso</header>
+        <ol>
+          <li>Oi, quanto custa?</li>
+          <li class="eu">Bom dia! Fica R$ 2.400</li>
+          <li>Ah tá… vou pensar e te falo</li>
+          <li class="eu">Claro, fico à disposição!</li>
+          <li class="nota">3 dias depois</li>
+          <li class="eu">E aí, decidiu?</li>
+          <li class="nota">Visualizada. Sem resposta.</li>
+        </ol>
+        <footer>A venda morreu na segunda mensagem.</footer>
+      </article>
+      <article class="chat chat--sim">
+        <header>Com o script</header>
+        <ol>
+          <li>Oi, quanto custa?</li>
+          <li class="nota">Você liga na hora</li>
+          <li class="eu">O que te fez procurar a gente?</li>
+          <li class="nota">Ele conta o problema dele</li>
+          <li class="eu">Eu vou te explicar tudo, só que antes eu queria fazer um combinado. Se no final você não gostar, posso contar com a sua sinceridade pro “não”?</li>
+          <li>Pode, claro</li>
+          <li class="eu">E se gostar, posso contar com a sua sinceridade pro “sim”?</li>
+          <li>Pode sim</li>
+        </ol>
+        <footer>Agora “vou pensar” perdeu a força. Vocês combinaram.</footer>
+      </article>
+    </div>
+    <p class="mini" style="margin-top:16px">Conversa ilustrativa. As falas do script foram adaptadas do material.</p>
+    <div class="texto" style="margin-top:44px">
+      <p class="punch">Percebeu onde tava o erro?</p>
+      <p style="margin-top:14px">Quase todo mundo acha que perdeu pro preço. Só que o preço chegou cedo demais, num cliente que ainda não tinha falado o que queria e nem tinha combinado de decidir.</p>
+      <p>O nome disso é <strong>pergunta de acordo</strong>. E é só uma das peças que tão dentro do material.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duo duo--foto">
+    <img src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Dois homens abraçados sorrindo num evento, com painel laranja ao fundo">
+    <div class="texto">
+      <h2>eu nunca improvisei uma venda</h2>
+      <p class="lead" style="margin-top:26px">Um evento com 1.500 pessoas. No palco, Thiago Nigro, Lázaro do Carmo e Dener Lippert.</p>
+      <p>A minha missão? Ligar pra quem já tinha comprado a cadeira mais barata e vender a área VIP.</p>
+      <p>Imagina o cenário: a pessoa já pagou, já tá feliz, e aí toca o telefone com alguém querendo vender mais.</p>
+      <p>O que eu fiz antes de ligar? Sentei e escrevi. Cada pergunta. Cada frase. A hora certa de falar o valor.</p>
+      <p>Terminei como o vendedor top 1.</p>
+      <p>Depois usei a mesma lógica pra vender mais de <strong>R$ 10 milhões em curso de inglês</strong>, pelo telefone. E vi um time vender de R$ 800 mil a R$ 1 milhão por mês seguindo um script assim.</p>
+      <p class="punch" style="margin-top:28px">Quem vende muito não nasceu com o dom da fala. Sabe qual é a próxima frase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LÓGICA ============ -->
+<section class="cream">
+  <div class="wrap">
+    <div class="topo">
+      <h2>três passos. nessa ordem. nunca invertido.</h2>
+      <p class="lead">Eu chamo de método PDF. A maioria começa pelo D, pula pro preço e se pergunta por que o cliente sumiu.</p>
+    </div>
+    <ul class="pdf">
+      <li><b>P</b><h3>pergunta</h3><p>Primeiro você descobre o que a pessoa quer, o que incomoda e se ela decide hoje.</p></li>
+      <li><b>D</b><h3>demonstra</h3><p>Aí você mostra o produto pelo desejo dela, e não pela lista de características.</p></li>
+      <li><b>F</b><h3>fecha</h3><p>Só então você fala de valor, com ancoragem e com o combinado já feito.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="topo">
+      <h2>o que você recebe</h2>
+      <p class="lead">Um material de 46 páginas pra deixar aberto do lado enquanto você atende, e a aula em que eu explico tudo, slide por slide.</p>
+    </div>
+
+    <div class="parte">
+      <div><h3>táticas</h3><p>As regras de operação. O que fazer em cada uma das 9 etapas, do lead que chega ao lead perdido.</p></div>
+      <ul>
+        <li><strong>48 táticas</strong> na ordem em que o lead anda pelo funil</li>
+        <li><strong>A cadência de 13 tentativas em 3 dias</strong>, com a hora de ligar e a hora de mandar mensagem</li>
+        <li><strong>12 mensagens de follow-up prontas</strong> pra quem sumiu ontem e pra quem sumiu faz meses</li>
+        <li><strong>3 lembretes</strong> pro cliente não te dar bolo na reunião</li>
+        <li><strong>O jeito de sair com 20 a 25 indicações</strong> de um cliente só</li>
+      </ul>
+    </div>
+
+    <div class="parte">
+      <div><h3>scripts</h3><p>As palavras da conversa. Quatro scripts usados em vendas de verdade, do “oi” ao fechamento.</p></div>
+      <ul>
+        <li><strong>PDF:</strong> o script da área VIP, com a gravação real de uma ligação pra você ouvir</li>
+        <li><strong>PDF decisivo:</strong> o do curso de inglês, pra fechar na mesma ligação</li>
+        <li><strong>Marcação + PDF:</strong> a estrutura usada em serviços de R$ 40 mil a R$ 120 mil ou mais</li>
+        <li><strong>Marcação + PDF decisivo:</strong> o de um serviço de R$ 30 mil, vendido numa reunião só</li>
+        <li><strong>O fechamento em 3 valores</strong>, que eu chamo de segredo dentro do material</li>
+      </ul>
+    </div>
+
+    <div class="parte">
+      <div><h3>métricas</h3><p>Os números que mostram em qual etapa você tá perdendo venda.</p></div>
+      <ul>
+        <li><strong>7 métricas</strong> com a conta pronta e a referência de mercado</li>
+        <li><strong>As colunas da planilha</strong> pra você começar hoje, mesmo sem CRM</li>
+        <li><strong>A revisão de sexta:</strong> 20 minutos pra escolher o que melhorar na semana seguinte</li>
+      </ul>
+    </div>
+
+    <div class="paginas" tabindex="0" aria-label="Páginas do material">
+      <figure><img src="img/pagina-01.webp" width="620" height="877" loading="lazy" alt="Capa do material Táticas e Scripts de Vendas"><figcaption>A capa</figcaption></figure>
+      <figure><img src="img/pagina-08.webp" width="620" height="877" loading="lazy" alt="Página com a cadência de tentativas de contato"><figcaption>A cadência de 3 dias</figcaption></figure>
+      <figure><img src="img/pagina-13.webp" width="620" height="877" loading="lazy" alt="Página com mensagens de follow-up"><figcaption>O follow-up</figcaption></figure>
+      <figure><img src="img/pagina-27.webp" width="620" height="877" loading="lazy" alt="Página com o script do PDF decisivo"><figcaption>Um dos scripts</figcaption></figure>
+      <figure><img src="img/pagina-44.webp" width="620" height="877" loading="lazy" alt="Página com a tabela de métricas"><figcaption>As métricas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="topo">
+      <h2>qual script serve pro que você vende?</h2>
+      <p class="lead">Vender roupa é uma conversa. Vender apartamento é outra. Toca no que mais parece com o seu caso:</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="resposta" id="resposta" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="orange">
+  <div class="wrap">
+    <span class="label">Leva essa de graça</span>
+    <h2>usa hoje, antes de comprar qualquer coisa</h2>
+    <p class="frase">“<em>[Cliente]</em>, você desistiu de <em>[produto]</em>?”</p>
+    <div class="texto">
+      <p>Pega aquele cliente que sumiu e manda só isso. Troca o “e aí, decidiu?” por essa pergunta.</p>
+      <p>Por que funciona? Porque ninguém gosta de admitir que perdeu alguma coisa. A tendência é a pessoa responder: “não, não desisti”.</p>
+      <p class="punch">E a conversa voltou. Essa é 1 das 12.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="topo">
+      <h2>quem já aprendeu a vender comigo</h2>
+      <p class="lead">Aperta o play e ouve da boca deles.</p>
+    </div>
+    <div class="videos">
+      <figure><video class="v9" controls playsinline preload="none" poster="img/depo1.webp" src="../presentation/depo1.mp4"></video><figcaption>Felipe Galvão</figcaption></figure>
+      <figure class="largo"><video class="v16" controls playsinline preload="none" poster="img/depo2.webp" src="../presentation/depo2.mp4"></video><figcaption>Elisângela Rodrigues</figcaption></figure>
+      <figure class="largo"><iframe class="v16" src="https://www.youtube-nocookie.com/embed/i9MFJPwIuX4?rel=0" title="Depoimento de Alexandre Kzam" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Alexandre Kzam <span>Terapeuta</span></figcaption></figure>
+      <figure><iframe class="v9" src="https://www.youtube-nocookie.com/embed/e4uZkgXBqO8?rel=0" title="Depoimento de Henrique Alcântara" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Henrique Alcântara <span>Advogado</span></figcaption></figure>
+      <figure><iframe class="v9" src="https://www.youtube-nocookie.com/embed/kfKYXrLNP-M?rel=0" title="Depoimento de Leonardo Duarte" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Leonardo Duarte <span>Gestor comercial</span></figcaption></figure>
+      <figure><iframe class="v9" src="https://www.youtube-nocookie.com/embed/kZjoNLoIch4?rel=0" title="Depoimento de Orlando Ribeiro" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><figcaption>Orlando Ribeiro <span>Supervisor comercial</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>quem escreveu isso vendeu de verdade</h2>
+    <ul class="nums">
+      <li><b>R$ 20 mi+</b>em resultados com o método PDF</li>
+      <li><b>1.000+</b>vendas individuais</li>
+      <li><b>4.000+</b>vendas de um time que eu liderei, só por prospecção fria</li>
+      <li><b>20</b>franquias da V4 Company como gerente regional</li>
+    </ul>
+    <div class="texto">
+      <p class="lead">Eu sou Rinoel Marinho, de Belém do Pará. Tive a oportunidade de trabalhar lado a lado com Flávio Augusto e Caio Carneiro.</p>
+      <p>E não me apresento como professor de vendas, porque nunca fui. Sou um vendedor que decidiu mostrar o que usou na trincheira.</p>
+    </div>
+    <div class="fotos">
+      <figure class="f1"><img src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Grupo de vendedores na entrada da Wiser Sales Conference, no Vibra São Paulo"></figure>
+      <figure class="f2"><img src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Time reunido dentro do auditório do evento"></figure>
+      <figure class="f4"><img src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online com Rinoel Marinho e sete participantes em videochamada"></figure>
+      <figure class="f3"><img src="img/rinoel.webp" width="1100" height="1467" loading="lazy" alt="Rinoel Marinho"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="topo"><h2>sendo sincero com você</h2></div>
+    <div class="quem">
+      <div>
+        <h3>É pra você se…</h3>
+        <ul>
+          <li>Você vende pelo WhatsApp, pelo Instagram, por ligação ou cara a cara</li>
+          <li>O cliente some depois que você passa o preço</li>
+          <li>Você trava quando escuta “tá caro” ou “vou pensar”</li>
+          <li>Você é bom no que faz, mas nunca te ensinaram a vender</li>
+          <li>Você tem um time e cada um fala de um jeito</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Não é pra você se…</h3>
+        <ul>
+          <li>Você quer uma frase mágica que vende sozinha</li>
+          <li>Você não tá disposto a ligar pra ninguém</li>
+          <li>Você acha que script substitui volume. Não substitui. Quem liga mais, vende mais.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEDO ============ -->
+<section class="mid">
+  <div class="wrap duo">
+    <div class="texto">
+      <h2>quanto custa mais um mês no improviso?</h2>
+      <p class="lead" style="margin-top:24px">Eu podia colocar aqui um reloginho dizendo que faltam 14 minutos. Só que seria mentira.</p>
+      <p>No próprio material eu ensino: só fale em prazo se for verdade.</p>
+      <p>Então a urgência real é essa: um lead interessado espera uns 15 minutos. Passou disso, a chance de virar venda despenca. E tem lead seu esfriando agora, enquanto você lê.</p>
+      <p>Faz a conta do seu caso:</p>
+    </div>
+    <div class="conta">
+      <label for="leads">Pessoas que te chamam por mês <output id="oLeads" for="leads">100</output></label>
+      <input id="leads" type="range" min="20" max="1000" step="10" value="100">
+      <label for="ticket">Valor de uma venda sua <output id="oTicket" for="ticket">R$ 500</output></label>
+      <input id="ticket" type="range" min="50" max="10000" step="50" value="500">
+      <div class="total">
+        Fechando só 1 pessoa a mais a cada 100:
+        <output id="oTotal" for="leads ticket">R$ 500</output>
+        <p class="mini"><span id="oAno">R$ 6.000</span> em um ano. É uma simulação, não uma promessa: o resultado depende do seu volume e da sua execução.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cream" id="oferta">
+  <div class="wrap">
+    <div class="topo">
+      <h2>táticas e scripts de vendas</h2>
+      <p class="lead">Tudo que você viu aqui, pra usar no próximo cliente que te chamar.</p>
+    </div>
+    <div class="oferta" data-oferta>
+      <ul class="oferta__itens" id="itens"></ul>
+      <div class="oferta__preco">
+        <p>Seu acesso por</p>
+        <div class="preco" aria-label="84 reais e 56 centavos"><small>R$</small>84<sup>,56</sup></div>
+        <p>Pagamento único. No Pix, no boleto ou em até 12x no cartão (parcelado tem acréscimo).</p>
+        <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero os scripts</a>
+        <p class="seg">Pagamento seguro pela Kiwify. O acesso chega no seu e-mail.</p>
+      </div>
+    </div>
+    <div class="garantia">
+      <h3>7 dias pra testar no seu cliente</h3>
+      <p>Compra, abre, usa. Se achar que não é pra você, pede o reembolso em até 7 dias e recebe 100% do valor de volta.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="topo"><h2>ficou alguma dúvida?</h2></div>
+    <details><summary>Serve pro que eu vendo?</summary><p>Se você conversa com o cliente antes de receber, serve. O que muda é o tipo de script. Por isso são quatro, com o guia de quando usar cada um: de loja de roupa a imóvel, de clínica a venda pra empresa.</p></details>
+    <details><summary>Nunca vendi na vida. Vou entender?</summary><p>Vai. As táticas seguem a ordem do funil e os scripts vêm escritos, fala por fala. O que tá entre colchetes, você troca pelo seu caso.</p></details>
+    <details><summary>Script não deixa a conversa robótica?</summary><p>Só se você ler igual robô. O script te dá a ordem e a próxima pergunta. Como você não precisa pensar no que dizer, sobra cabeça pra ouvir o cliente.</p></details>
+    <details><summary>Meu cliente só quer conversar por mensagem. E aí?</summary><p>Tem tática e frase pronta pra levar a conversa pra ligação sem forçar, e tem as mensagens de follow-up pra quem não atende.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Assim que o pagamento é aprovado, você recebe um e-mail da Kiwify com o acesso à área de membros. No Pix costuma ser na hora. No boleto, depois da compensação.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias pra pedir o reembolso e receber todo o valor de volta.</p></details>
+  </div>
+</section>
+
+<section class="orange final">
+  <div class="wrap">
+    <h2>o próximo cliente vai te chamar. você vai falar o quê?</h2>
+    <div class="texto"><p class="lead">Dá pra responder “fica R$ 2.400” e torcer. Ou dá pra saber a próxima frase.</p></div>
+    <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero os scripts</a>
+  </div>
+</section>
+
+<footer class="pe">
+  <div class="wrap">
+    <img class="logo" src="../elementos%20logo/logo-white.svg" alt="Brade" loading="lazy">
+    <p>© 2026 Brade Consultoria Comercial. Todos os direitos reservados.</p>
+    <p>Os resultados citados são de vendas feitas com o método e variam de pessoa pra pessoa. Contamos as visitas desta página de forma anônima, pra saber de qual link elas vieram. Este site não faz parte do Instagram nem da Meta.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra"><a class="btn" href="#oferta">Quero os scripts</a></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+
+  // Tipos de script e onde usar: direto do guia de escolha do material.
+  var TIPOS={
+    1:['PDF','A decisão sai em minutos, com o cliente na sua frente ou já interessado. Você pergunta, demonstra e fecha na mesma conversa.'],
+    2:['PDF decisivo','Dá pra entender e decidir numa ligação só. Aqui entra a pergunta de acordo: vocês combinam a decisão antes da explicação.'],
+    3:['Marcação + PDF','O cliente não decide no primeiro contato: o valor é maior, tem financiamento ou tem mais gente na decisão. Você marca, apresenta e sai com o próximo passo agendado.'],
+    4:['Marcação + PDF decisivo','Precisa de uma conversa com calma pra ser entendido, mas a pessoa consegue decidir na reunião. Você marca, faz a pergunta de acordo e termina com pagamento ou sinal.']
+  };
+  var CASOS=[['Loja física',1],['Ingresso ou evento',1],['Produto barato no WhatsApp',1],['Curso online',2],['Consórcio',2],['Proteção veicular',2],['Plano de academia',2],['Imóveis',3],['Carros',3],['Energia solar',3],['Móveis planejados',3],['Venda pra empresas',3],['Clínica ou estética',4],['Odontologia',4],['Terapia ou nutrição',4],['Mentoria',4],['Agência ou tráfego',4],['Advocacia ou contabilidade',4]];
+  function escolher(i){
+    var c=CASOS[i],t=TIPOS[c[1]],r=$('resposta');
+    r.innerHTML='<span class="label"></span><h3></h3><p></p>';
+    r.querySelector('.label').textContent=c[0]+' · Tipo '+c[1];
+    r.querySelector('.label').style.color='var(--orange-light)';
+    r.querySelector('h3').textContent=t[0];
+    r.querySelector('p').textContent=t[1];
+    [].forEach.call($('chips').children,function(b,n){b.setAttribute('aria-pressed',n===i)});
+  }
+  CASOS.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.type='button';b.textContent=c[0];b.onclick=function(){
+      escolher(i);
+      var r=$('resposta').getBoundingClientRect();
+      if(r.bottom>innerHeight-80)$('resposta').scrollIntoView({block:'center'});
+    };
+    $('chips').appendChild(b);
+  });
+  escolher(0);
+
+  var OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5 10 18 20 6"/></svg>';
+  $('itens').innerHTML=[
+    ['Material completo em PDF','46 páginas, pra consultar enquanto atende'],
+    ['A aula com o Rinoel','o material explicado, slide por slide'],
+    ['48 táticas nas 9 etapas do funil','do primeiro contato à indicação'],
+    ['4 scripts reais, fala por fala','e o guia de qual usar no seu produto'],
+    ['Gravação real de uma ligação','pra ouvir o script acontecendo'],
+    ['12 mensagens de follow-up','pra trazer de volta quem sumiu'],
+    ['Tabela de métricas e revisão semanal','pra saber onde você perde venda']
+  ].map(function(i){return '<li><div><strong>'+i[0]+'</strong><span>'+i[1]+'</span></div>'+OK+'</li>'}).join('');
+
+  var brl=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
+  function conta(){
+    var l=+$('leads').value,t=+$('ticket').value,m=l/100*t;
+    $('oLeads').textContent=l.toLocaleString('pt-BR');
+    $('oTicket').textContent=brl(t);$('oTotal').textContent=brl(m);$('oAno').textContent=brl(m*12);
+  }
+  $('leads').oninput=$('ticket').oninput=conta;conta();
+
+  // Um vídeo por vez
+  var vs=document.querySelectorAll('video');
+  vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
+
+  // Barra fixa no celular: aparece depois do topo e some a partir da oferta
+  var barra=$('barra'),hero=document.querySelector('.hero'),of=$('oferta');
+  function rolar(){
+    var on=hero.getBoundingClientRect().bottom<0&&of.getBoundingClientRect().top>innerHeight*.8;
+    barra.classList.toggle('on',on);
+  }
+  addEventListener('scroll',rolar,{passive:true});rolar();
+})();
+</script>
+<script src="rastreio.js"></script>
+</body>
+</html>
