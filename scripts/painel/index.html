@@ -302,6 +302,8 @@ function porta(txt,botao){ $('app').hidden=true;$('porta').hidden=false;$('porta
 function avisar(t){ $('aviso').hidden=!t;$('aviso').textContent=t||'' }
 
 async function receber(tsv,gravar){
+  // Quem abre o painel logado é da casa: as visitas deste navegador à página deixam de contar.
+  try{localStorage.setItem('tsv_eu','1')}catch(e){}
   dados=tsv||{};
   const r=await P.processar(dados,C.produto);estranhos=r.estranhos;
   abrir();pintar();
