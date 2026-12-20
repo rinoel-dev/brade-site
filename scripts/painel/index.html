@@ -137,7 +137,10 @@ tr.tot td{font-weight:800}
 
     <section>
       <div class="cab"><h2 id="gTit"></h2><div class="ctrl"><div class="seg" id="metrica" role="group" aria-label="Métrica"></div><div class="seg" id="passo" role="group" aria-label="Agrupar por"></div></div></div>
-      <div class="cab"><div class="ctrl"><div class="seg" id="modo" role="group" aria-label="Como mostrar"></div></div></div>
+      <div class="cab"><div class="ctrl"><div class="seg" id="modo" role="group" aria-label="Como mostrar"></div></div>
+        <div class="ctrl"><div class="data" id="gData"><button type="button" id="gAbre" aria-expanded="false" aria-controls="gCal"><span id="gTxt">Mesmo período do topo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg></button><div class="cal" id="gCal" role="dialog" aria-label="Escolher as datas do gráfico" hidden></div></div>
+          <button type="button" id="gVolta" hidden>Voltar ao período do topo</button></div></div>
+      <p class="sub" id="gSub" style="margin:-6px 0 14px"></p>
       <div class="chips" id="chips" role="group" aria-label="Origens no gráfico"></div>
       <div class="grafs" id="grafs"></div>
       <div id="dica" hidden></div>
@@ -172,7 +175,7 @@ const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
-const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,6)),canal:'todos',ordem:'vendas'};
+const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,6)),canal:'todos',ordem:'vendas',gIni:'',gFim:''};
 let dados={},estranhos=0;
 
 function grupo(id,ops,chave){
@@ -198,26 +201,35 @@ function datas(){
   if(E.per==='ontem'){const o=P.somaDias(h,-1);return [o,o]}
   return [P.somaDias(h,1-E.per),h];
 }
-let mesCal='',parcial=false;
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-function calendario(foco){
-  const h=P.diaSP(Date.now()),[a,b]=datas(),[y,m]=mesCal.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),v=new Date(Date.UTC(y,m-1,1)).getUTCDay();
-  let g=['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(v);
-  for(let i=1;i<=n;i++){const d=mesCal+'-'+String(i).padStart(2,'0');g+=`<button type="button" data-d="${d}" aria-label="${i} de ${MES[m-1]} de ${y}" class="${d===a||d===b?'ponta':d>a&&d<b?'meio':''}${d===h?' hj':''}"${d>h?' disabled':''}${d>=a&&d<=b?' aria-pressed="true"':''}>${i}</button>`}
-  $('cal').innerHTML=`<div class="mes"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><span>${MES[m-1]} de ${y}</span><button type="button" data-m="1" aria-label="Próximo mês"${mesCal>=h.slice(0,7)?' disabled style="visibility:hidden"':''}>›</button></div><div class="gr">${g}</div><p>${parcial?'Mostrando só esse dia. Pra ver um período, toque no último dia dele.':'Toque num dia. Pra ver um período, toque no primeiro e depois no último.'}</p><button type="button" class="ok">Pronto</button>`;
-  if(foco)$('cal').querySelector(foco)?.focus();
+// Calendário reaproveitado: o do topo e o do gráfico usam o mesmo código.
+function criarCal({abre,caixa,area,get,set}){
+  let mesCal='',parcial=false,ini='';
+  function desenha(foco){
+    const h=P.diaSP(Date.now()),[a,b]=get(),[y,m]=mesCal.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),v=new Date(Date.UTC(y,m-1,1)).getUTCDay();
+    let g=['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(v);
+    for(let i=1;i<=n;i++){const d=mesCal+'-'+String(i).padStart(2,'0');g+=`<button type="button" data-d="${d}" aria-label="${i} de ${MES[m-1]} de ${y}" class="${d===a||d===b?'ponta':d>a&&d<b?'meio':''}${d===h?' hj':''}"${d>h?' disabled':''}${d>=a&&d<=b?' aria-pressed="true"':''}>${i}</button>`}
+    $(caixa).innerHTML=`<div class="mes"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><span>${MES[m-1]} de ${y}</span><button type="button" data-m="1" aria-label="Próximo mês"${mesCal>=h.slice(0,7)?' disabled style="visibility:hidden"':''}>›</button></div><div class="gr">${g}</div><p>${parcial?'Mostrando só esse dia. Pra ver um período, toque no último dia dele.':'Toque num dia. Pra ver um período, toque no primeiro e depois no último.'}</p><button type="button" class="ok">Pronto</button>`;
+    if(foco)$(caixa).querySelector(foco)?.focus();
+  }
+  function fechar(volta){$(caixa).hidden=true;parcial=false;$(abre).setAttribute('aria-expanded','false');if(volta)$(abre).focus()}
+  $(abre).onclick=()=>{if(!$(caixa).hidden)return fechar();mesCal=get()[1].slice(0,7);$(caixa).hidden=false;$(abre).setAttribute('aria-expanded','true');desenha()};
+  $(caixa).onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.m){const [y,m]=mesCal.split('-').map(Number);mesCal=new Date(Date.UTC(y,m-1+ +b.dataset.m,1)).toISOString().slice(0,7);return desenha(`[data-m="${b.dataset.m}"]`)}
+    const d=b.dataset.d;if(!d)return fechar(true);
+    if(parcial&&d!==ini){const [x,y]=[ini,d].sort();set(x,y);return fechar(true)}
+    ini=d;parcial=true;set(d,d);desenha(`[data-d="${d}"]`);
+  };
+  document.addEventListener('pointerdown',e=>{if(!$(caixa).hidden&&!$(area).contains(e.target))fechar()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$(caixa).hidden)fechar(true)});
 }
-function fecharCal(volta){ $('cal').hidden=true;parcial=false;$('abreCal').setAttribute('aria-expanded','false');if(volta)$('abreCal').focus() }
-$('abreCal').onclick=()=>{if(!$('cal').hidden)return fecharCal();mesCal=datas()[1].slice(0,7);$('cal').hidden=false;$('abreCal').setAttribute('aria-expanded','true');calendario()};
-$('cal').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.m){const [y,m]=mesCal.split('-').map(Number);mesCal=new Date(Date.UTC(y,m-1+ +b.dataset.m,1)).toISOString().slice(0,7);return calendario(`[data-m="${b.dataset.m}"]`)}
-  const d=b.dataset.d;if(!d)return fecharCal(true);
-  if(parcial&&d!==E.ini){[E.ini,E.fim]=[E.ini,d].sort();marcarPer();pintar();return fecharCal(true)}
-  E.per='cal';E.ini=E.fim=d;parcial=true;marcarPer();pintar();calendario(`[data-d="${d}"]`);
-};
-document.addEventListener('pointerdown',e=>{if(!$('cal').hidden&&!$('data').contains(e.target))fecharCal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cal').hidden)fecharCal(true)});
+criarCal({abre:'abreCal',caixa:'cal',area:'data',get:datas,set:(a,b)=>{E.per='cal';E.ini=a;E.fim=b;marcarPer();pintar()}});
+// Gráfico: segue o período do topo até você escolher datas próprias pra ele.
+const faixaTxt=(a,b)=>{const h=P.diaSP(Date.now()),f=d=>d.slice(0,4)===h.slice(0,4)?dm(d):dm(d)+'/'+d.slice(0,4);return a===b?f(a):`${f(a)} a ${f(b)}`};
+const gDatas=()=>E.gIni?[E.gIni,E.gFim]:datas();
+criarCal({abre:'gAbre',caixa:'gCal',area:'gData',get:gDatas,set:(a,b)=>{E.gIni=a;E.gFim=b;grafico()}});
+$('gVolta').onclick=()=>{E.gIni=E.gFim='';grafico();$('gAbre').focus()};
 
 let R;
 function pintar(){
@@ -267,8 +279,11 @@ function palavras(){
   $('vid').innerHTML='<thead><tr><th>Palavra-chave</th><th class="canal">Canal</th><th>Visitantes</th><th>Foram pro checkout</th><th>% de quem viu</th><th>Preencheram</th><th>Compraram</th><th>% do checkout</th><th>Visita → venda</th><th>Faturamento</th></tr></thead><tbody>'+lista.map(v=>l(v)).join('')+(lista.length>1?l(t,true):'')+'</tbody>';
 }
 function grafico(){
+  const [gi,gf]=gDatas(),G=E.gIni?P.calcular(dados,gi,gf):R,proprio=!!E.gIni;
+  $('gTxt').textContent=proprio?faixaTxt(gi,gf):'Mesmo período do topo';$('gAbre').setAttribute('aria-pressed',proprio);$('gVolta').hidden=!proprio;
+  $('gSub').textContent=proprio?'O gráfico está com datas próprias. Os números do topo e das tabelas continuam no período do topo.':'';
   const m=E.metrica,f=m==='valor'?brl:num,cols=[],ver=GRUPOS.filter(o=>E.ver.has(o)),juntos=E.modo!=='sep';
-  Object.keys(R.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{}});P.ORDEM.forEach(o=>{const g=grupoDe(o);c.v[g]=(c.v[g]||0)+R.dias[d][o][m]})});
+  Object.keys(G.dias).sort().forEach(d=>{const k=E.passo==='dia'?d:P.semanaDe(d);let c=cols.at(-1);if(!c||c.k!==k)cols.push(c={k,v:{}});P.ORDEM.forEach(o=>{const g=grupoDe(o);c.v[g]=(c.v[g]||0)+G.dias[d][o][m]})});
   $('gTit').textContent={vendas:'Vendas',valor:'Faturamento',visitantes:'Visitantes'}[m]+(E.passo==='dia'?' por dia':' por semana')+', por origem';
   // Mesma escala em todos, pra dar pra comparar um com o outro.
   const max=Math.max(0,...cols.flatMap(c=>ver.map(o=>c.v[o]))),un=m==='valor'?100:1,bruto=(max/un||4)/4,p10=10**Math.floor(Math.log10(Math.max(bruto,1)));
