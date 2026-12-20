@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--orange:#FF4A00;--orange-dim:#CC3B00;--orange-light:#FF7033;--charcoal:#1E1A18;--mid:#2E2825;--soft:#3D3632;--line:rgba(255,255,255,.14);--txt:rgba(255,255,255,.76);
---reels:#F04500;--bio:#2E9BD6;--seguidores:#2F9E57;--stories:#7C5CE0;--direct:#E0559F;--outros:#8A7F76}
+--reels:#F04500;--bio:#2E9BD6;--seguidores:#2F9E57;--stories:#7C5CE0;--direct:#E0559F;--tiktok:#25C2C9;--outros:#8A7F76}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--charcoal);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
@@ -75,7 +75,7 @@ section{margin-bottom:54px}
 .cal .ok{width:100%;background:var(--charcoal);color:#fff}.cal .ok:hover{background:var(--soft)!important}
 @media(max-width:700px){#modo{display:flex;width:100%}#modo button{flex:1;padding:6px 8px;font-size:14px;justify-content:center;text-align:center}.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
 /* funis */
-.funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}}
+.funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}#funis>article:last-child:nth-child(odd){grid-column:1/-1}}
 .fu{background:var(--mid);padding:20px 22px 22px}
 .fu h3{margin:0 0 16px;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center}
 .fu .et{display:grid;grid-template-columns:repeat(3,1fr) 104px;column-gap:4px;grid-template-rows:auto 118px auto}
@@ -160,19 +160,19 @@ tr.tot td{font-weight:800}
 </div>
 
 <script src="../config.js"></script>
-<script src="dados.js?2"></script>
+<script src="dados.js?3"></script>
 <script type="module">
 const C=window.TSV,P=window.Painel,$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!q.has('real'),demo=q.has('demo');
-const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',stories:'var(--stories)',direct:'var(--direct)',demais:'var(--outros)'},cor=o=>COR[o]||COR.demais;
+const COR={reels:'var(--reels)',bio:'var(--bio)',seguidores:'var(--seguidores)',stories:'var(--stories)',direct:'var(--direct)',tiktok:'var(--tiktok)',demais:'var(--outros)'},cor=o=>COR[o]||COR.demais;
 // No gráfico, os canais menores viram uma cor só; a tabela mostra cada um.
-const GRUPOS=['reels','bio','seguidores','stories','direct','demais'],grupoDe=o=>COR[o]?o:'demais',NG={...P.NOMES,demais:'Demais canais'};
+const GRUPOS=['reels','bio','seguidores','stories','direct','tiktok','demais'],grupoDe=o=>COR[o]?o:'demais',NG={...P.NOMES,demais:'Demais canais'};
 const num=v=>v.toLocaleString('pt-BR'),brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
-const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,5)),canal:'todos',ordem:'vendas'};
+const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,6)),canal:'todos',ordem:'vendas'};
 let dados={},estranhos=0;
 
 function grupo(id,ops,chave){
@@ -244,7 +244,7 @@ function funis(){
     <div class="f f2">${num(x.checkout)}</div><div class="rot sobe" style="grid-column:2/4"><strong>Foram pro checkout</strong><b>${pct(x.checkout,x.visitantes)}</b> de quem viu</div>
     <div class="f f3">${num(x.vendas)}</div><div class="rot" style="grid-column:3/5"><strong>Compraram</strong><b>${pct(x.vendas,x.checkout)}</b> do checkout</div>
     <div class="los"><b>${pct(x.vendas,x.visitantes)}</b>visita<br>→ venda</div></div></article>`;
-  const fixos=GRUPOS.slice(0,5);
+  const fixos=GRUPOS.slice(0,6);
   $('funis').innerHTML=fixos.map(o=>um(P.NOMES[o],R.por[o],COR[o])).join('')+um('Todos os canais somados',R.total,COR.demais);
   $('funisMais').innerHTML=P.ORDEM.filter(o=>!fixos.includes(o)).map(o=>um(P.NOMES[o],R.por[o],COR.demais)).join('');
 }

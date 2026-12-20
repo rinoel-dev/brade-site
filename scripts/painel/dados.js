@@ -1,6 +1,6 @@
 /* Regras de negócio do painel: lê os avisos da Kiwify, guarda só o necessário e calcula os números. */
 (function (raiz) {
-  var ORDEM = ['reels', 'bio', 'seguidores', 'stories', 'direct', 'anuncios', 'whatsapp', 'youtube', 'tiktok', 'google', 'instagram', 'outros'];
+  var ORDEM = ['reels', 'bio', 'seguidores', 'stories', 'direct', 'tiktok', 'anuncios', 'whatsapp', 'youtube', 'google', 'instagram', 'outros'];
   var NOMES = { reels: 'Comentário no reels', bio: 'Link da bio', seguidores: 'Novos seguidores', stories: 'Stories', direct: 'Direct', anuncios: 'Anúncios', whatsapp: 'WhatsApp', youtube: 'YouTube', tiktok: 'TikTok', google: 'Google', instagram: 'Instagram (sem link marcado)', outros: 'Sem origem' };
   var PUSH = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
 
@@ -156,7 +156,7 @@
     faixa(somaDias(hoje, -59), hoje).forEach(function (d, i) {
       var pico = i % 13 === 5 ? 3.2 : 1;
       tsv.contagem[d] = {}; tsv.conteudo[d] = {};
-      [['reels', 95, .019], ['bio', 42, .034], ['seguidores', 24, .02], ['stories', 18, .03], ['direct', 9, .05], ['anuncios', 30, .012], ['whatsapp', 6, .04], ['youtube', 5, .02], ['instagram', 8, .015], ['outros', 5, .01]].forEach(function (x) {
+      [['reels', 95, .019], ['bio', 42, .034], ['seguidores', 24, .02], ['stories', 18, .03], ['direct', 9, .05], ['anuncios', 30, .012], ['whatsapp', 6, .04], ['youtube', 5, .02], ['tiktok', 20, .022], ['instagram', 8, .015], ['outros', 5, .01]].forEach(function (x) {
         var vis = Math.round(x[1] * (.6 + rnd() * .8) * (x[0] === 'reels' ? pico : 1) * (.7 + i / 100));
         var of = Math.round(vis * (.34 + rnd() * .1)), ck = Math.round(of * (.26 + rnd() * .12));
         tsv.contagem[d][x[0]] = { views: Math.round(vis * 1.3), visitantes: vis, oferta: of, checkout: ck };
