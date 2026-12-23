@@ -83,7 +83,7 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .corre span::after{content:"";display:inline-block;width:8px;height:8px;margin:0 20px;background:#171412;transform:rotate(45deg) translateY(-2px)}
 @keyframes corre{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
-/* conversa */
+/* conversa (ligação) */
 .lado{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .dois{margin-top:28px;border:1px solid var(--fio);border-radius:20px;overflow:hidden}
 .dois>div{display:grid;grid-template-columns:24px 1fr;gap:15px;padding:21px 22px}
@@ -91,17 +91,33 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .dois h3{margin-bottom:4px}.dois p{color:var(--fosco);font-size:15.5px;line-height:1.55}.dois>div+div p{color:rgba(255,255,255,.76)}
 .cel{background:radial-gradient(ellipse at 50% 0,rgba(255,74,0,.24),transparent 62%),#171412;color:#fff;border-radius:26px;padding:22px 20px 24px;box-shadow:0 40px 70px -38px rgba(30,26,24,.8)}
 .cel .h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.12)}
-.cel .h i{font-style:normal;font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.13);transition:background-color .3s}
+.cel .h i{font-style:normal;white-space:nowrap;font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.13);transition:background-color .3s}
 .cel.boa .h i{background:var(--laranja)}
-.msgs{height:292px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:16px 0;overflow:hidden}
-.msgs p{align-self:flex-start;text-align:left;max-width:84%;padding:10px 15px;border-radius:17px 17px 17px 5px;background:#34302D;font-size:15px;line-height:1.42;animation:surge .4s cubic-bezier(.2,.8,.3,1) both}
-.msgs p.eu{align-self:flex-end;border-radius:17px 17px 5px 17px;background:#fff;color:#1E1A18;font-weight:500}
-.cel.boa .msgs p.eu{background:var(--laranja);color:#fff;font-weight:600}
-.msgs p.s{align-self:center;background:none;color:rgba(255,255,255,.62);font-size:13.5px;padding:3px}
-.msgs .pt{display:flex;gap:5px;align-self:flex-start;padding:14px 16px;border-radius:17px 17px 17px 5px;background:#34302D}
-.msgs .pt.eu{align-self:flex-end}.msgs .pt u{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);animation:ponto 1s infinite}
-.msgs .pt u:nth-child(2){animation-delay:.15s}.msgs .pt u:nth-child(3){animation-delay:.3s}
-@keyframes ponto{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cel .h small{display:block;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums;margin-top:2px}
+.lig{padding:26px 0 24px;text-align:center}
+.par{display:grid;grid-template-columns:84px 1fr 84px;align-items:start;gap:10px}
+.pes{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.72);transition:color .3s}
+.pes i{position:relative;display:grid;place-items:center;width:68px;height:68px;margin:0 auto 9px;border-radius:50%;background:#34302D;color:#fff;transition:background-color .3s,color .3s}
+.pes svg{width:30px;height:30px}
+.pes i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0}
+.cel[data-q=cl] .pes.cl,.cel[data-q=eu] .pes.eu{color:#fff}
+.cel[data-q=cl] .pes.cl i,.cel[data-q=eu] .pes.eu i{background:#fff;color:#1E1A18}
+.cel.boa[data-q=eu] .pes.eu i{background:var(--laranja);color:#fff}
+.cel.boa .pes.eu i::after{border-color:var(--laranja)}
+.cel[data-q=cl] .pes.cl i::after,.cel[data-q=eu] .pes.eu i::after,.cel[data-q=toca] .pes.cl i::after{animation:anel 1.3s ease-out infinite}
+@keyframes anel{from{opacity:.8;transform:none}to{opacity:0;transform:scale(1.42)}}
+.onda{height:68px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.onda u{width:4px;height:46px;border-radius:4px;background:rgba(255,255,255,.34);transform:scaleY(.09);transition:transform .3s,background-color .3s}
+.cel[data-q=cl] .onda u,.cel[data-q=eu] .onda u{background:#fff;transform:scaleY(var(--a));animation:voz .62s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.17s)}
+.cel.boa[data-q=eu] .onda u{background:var(--laranja)}
+@keyframes voz{from{transform:scaleY(.14)}to{transform:scaleY(var(--a))}}
+.dito{height:112px;margin-top:16px;display:grid;place-items:center;font-weight:700;font-size:20px;line-height:1.36;letter-spacing:-.015em;text-wrap:balance}
+.dito span{animation:ouve .25s both;animation-delay:calc(var(--i)*.13s)}
+@keyframes ouve{from{opacity:0}}
+.tecla{display:flex;justify-content:center;gap:20px}
+.tecla i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:opacity .3s}
+.tecla svg{width:21px;height:21px}.tecla .fim-lig{background:#D92D20}.tecla .fim-lig svg{width:25px;height:25px;transform:rotate(135deg)}
+.cel[data-q=fim] .tecla{opacity:.4}
 @keyframes surge{from{opacity:0;transform:translateY(12px) scale(.96)}}
 .medo{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
 .tubo{height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
@@ -304,9 +320,21 @@ fbq('init','443849876254772');fbq('track','PageView');
         </div>
       </div>
       <div class="rv d">
-        <div class="cel" id="cel" role="img" aria-label="Animação: no improviso a vontade de comprar cai; com tática, ela sobe">
-          <div class="h"><span>Cliente novo</span><i id="modo">No improviso</i></div>
-          <div class="msgs" id="msgs"></div>
+        <div class="cel" id="cel" data-q="toca" role="img" aria-label="Animação de uma ligação de vendas: no improviso a vontade de comprar cai; com tática, ela sobe">
+          <div class="h"><span>Ligação de venda<small id="estado">Chamando…</small></span><i id="modo">No improviso</i></div>
+          <div class="lig">
+            <div class="par">
+              <div class="pes eu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M20 17v1a3 3 0 0 1-3 3h-4"/><rect x="2.5" y="13" width="4.5" height="6.5" rx="2"/><rect x="17" y="13" width="4.5" height="6.5" rx="2"/></svg></i>Você</div>
+              <div class="onda" id="onda"></div>
+              <div class="pes cl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></i>Cliente</div>
+            </div>
+            <div class="dito"><p id="dito"></p></div>
+            <div class="tecla">
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></i>
+              <i class="fim-lig"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg></i>
+            </div>
+          </div>
           <div class="medo"><span>Vontade de comprar</span><span id="pct">28%</span></div>
           <div class="tubo"><i id="tubo"></i></div>
         </div>
@@ -518,26 +546,34 @@ fbq('init','443849876254772');fbq('track','PageView');
   // A "filmagem": altura da janela pra animação parar no fim certo
   var rolo=$('rolo'),medir=function(){rolo.style.setProperty('--alt',rolo.clientHeight+'px')};medir();addEventListener('resize',medir);
 
-  // Conversa animada
+  // Ligação animada
   var CENAS=[
-    {boa:false,modo:'No improviso',f:[['cl','Oi, quanto custa?',34],['eu','R$ 900. Quer fechar?',24],['cl','Hum… vou pensar',12],['s','Visto por último ontem',6]]},
-    {boa:true,modo:'Com tática',f:[['cl','Oi, quanto custa?',34],['eu','Já te falo! Me conta: o que você quer resolver?',48],['cl','Tô perdendo muito tempo com isso',62],['eu','E se tivesse resolvido até sexta?',80],['cl','Nossa, seria ótimo. Como eu faço?',96]]}
+    {boa:false,modo:'No improviso',fim:'Cliente desligou',f:[['cl','Alô, eu queria saber quanto custa.',34],['eu','É R$ 900. Quer fechar?',24],['cl','Hum… vou pensar e te ligo.',12]]},
+    {boa:true,modo:'Com tática',fim:'Venda fechada',f:[['cl','Alô, eu queria saber quanto custa.',34],['eu','Já te falo! Me conta: o que você quer resolver?',48],['cl','Tô perdendo muito tempo com isso.',62],['eu','E se tivesse resolvido até sexta?',80],['cl','Nossa, seria ótimo. Como eu faço?',96]]}
   ];
-  var cel=$('cel'),msgs=$('msgs'),vez=0;
+  var cel=$('cel'),dito=$('dito'),vez=0,relogio;
+  $('onda').innerHTML=[.3,.55,.8,.45,1,.65,.9,.5,.75,.4,.6,.3].map(function(a,i){return '<u style="--i:'+(i*5%12)+';--a:'+a+'"></u>'}).join('');
   function nivel(p){$('pct').textContent=p+'%';$('tubo').style.transform='translateX(-'+(100-p)+'%)'}
-  function abre(c){cel.classList.toggle('boa',c.boa);$('modo').textContent=c.modo;msgs.textContent='';nivel(28)}
-  function fala(m){var p=document.createElement('p');p.className=m[0];p.textContent=m[1];msgs.appendChild(p);nivel(m[2])}
+  function quem(q){cel.dataset.q=q}
+  function diz(t){dito.textContent='';t.split(' ').forEach(function(w,i){var s=document.createElement('span');s.style.setProperty('--i',i);s.textContent=w;dito.appendChild(s);dito.appendChild(document.createTextNode(' '))})}
+  function atende(){
+    var t0=Date.now();
+    var mostra=function(){var s=Math.floor((Date.now()-t0)/1000);$('estado').textContent='Em ligação 00:'+('0'+s).slice(-2)};
+    mostra();relogio=setInterval(mostra,250);
+  }
   function roda(){
-    var c=CENAS[vez%2];vez++;abre(c);var t=500;
+    var c=CENAS[vez%2];vez++;
+    clearInterval(relogio);cel.classList.toggle('boa',c.boa);$('modo').textContent=c.modo;$('estado').textContent='Chamando…';dito.textContent='';nivel(28);quem('toca');
+    var t=1700;setTimeout(atende,t);t+=300;
     c.f.forEach(function(m){
-      if(m[0]!=='s')setTimeout(function(){var d=document.createElement('div');d.className='pt '+m[0];d.innerHTML='<u></u><u></u><u></u>';msgs.appendChild(d)},t);
-      t+=m[0]==='s'?300:950;
-      setTimeout(function(){var d=msgs.querySelector('.pt');if(d)d.remove();fala(m)},t);
-      t+=900;
+      var fala=m[1].split(' ').length*130+500;
+      setTimeout(function(){quem(m[0]);diz(m[1]);nivel(m[2])},t);
+      t+=fala;setTimeout(function(){quem('')},t);t+=1150;
     });
+    setTimeout(function(){clearInterval(relogio);quem('fim');$('estado').textContent='Ligação encerrada';diz(c.fim)},t);
     setTimeout(roda,t+2600);
   }
-  if(calmo||!temIO){abre(CENAS[1]);CENAS[1].f.forEach(fala)}
+  if(!temIO)roda();
   else{var ioc=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioc.disconnect();roda()}},{threshold:.3});ioc.observe(cel)}
 
   var vs=todos('video');vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
