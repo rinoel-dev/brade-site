@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E1A18">
+<!-- Sem modo "app web" de propósito: no iPhone o login do Google costuma falhar nele. O ícone abre no navegador. -->
+<meta name="apple-mobile-web-app-title" content="Painel">
+<title>Painel | Táticas e Scripts</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../Imagens/favicon-32.png">
+<link rel="apple-touch-icon" href="../Imagens/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF4A00;--orange-light:#FF7033;--charcoal:#1E1A18;--mid:#2E2825;--line:rgba(255,255,255,.14);--txt:rgba(255,255,255,.76);
+--reels:#F04500;--bio:#2E9BD6;--seguidores:#2F9E57;--stories:#7C5CE0;--direct:#E0559F;--tiktok:#25C2C9;--outros:#8A7F76}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--charcoal);-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:500 15px/1.45 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--orange-light);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 0 10px}
+h1{font-weight:900;font-size:28px;letter-spacing:-.035em;text-transform:lowercase;line-height:1.1}
+.sub{color:var(--txt);font-size:14px}
+button,.btn{font:700 15px/1.2 Montserrat,sans-serif;color:#fff;background:none;border:1px solid var(--line);min-height:46px;padding:0 15px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#periodo{position:sticky;top:0;z-index:5;display:flex;background:var(--charcoal);margin:0 -16px 8px;padding:8px 16px}
+#periodo button{flex:1 1 auto;padding:0 4px;font-size:14px;white-space:nowrap}
+#periodo button+button{margin-left:-1px}
+#periodo button[aria-pressed=true]{background:#fff;color:var(--charcoal);border-color:#fff}
+.aviso{padding:12px 16px;background:var(--mid);border-left:8px solid var(--orange);margin:0 0 14px;font-size:14px}
+.funis{display:grid;gap:12px}
+.fu{background:var(--mid);padding:16px 14px}
+.fu h2{margin:0 0 12px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25;display:flex;align-items:center;gap:9px}
+.dot{flex:none;width:11px;height:11px;background:var(--c)}
+.et{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3px}
+.f{height:92px;display:grid;place-items:center;font-weight:800;font-size:25px;letter-spacing:-.03em;background:color-mix(in srgb,var(--c) 66%,#1E1A18)}
+.f1{clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
+.f2{background:var(--c);clip-path:polygon(0 12%,100% 24%,100% 76%,0 88%)}
+.f3{clip-path:polygon(0 24%,100% 36%,100% 64%,0 76%)}
+.rot{padding:8px 2px 0 0;font-size:13px;line-height:1.35;color:var(--txt)}
+.rot strong{display:block;color:#fff;font-weight:700}
+.rot b{color:#fff;font-weight:800}
+.pe{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--txt)}
+.pe b{color:#fff;font-weight:800}
+summary{cursor:pointer;font-weight:700;min-height:56px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-size:22px;width:24px;color:var(--orange-light)}details[open] summary::before{content:"–"}
+footer{display:flex;gap:10px;margin-top:20px}footer>*{flex:1}
+.porta{padding-top:18vh}.porta h1{font-size:40px;margin-bottom:14px}.porta p{color:var(--txt);font-size:17px;margin-bottom:22px}
+.porta .cta{width:100%;background:var(--orange);border-color:var(--orange);font-size:18px;font-weight:800;min-height:58px}
+.porta .dica{font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="porta" id="porta" hidden>
+    <h1>painel</h1>
+    <p id="portaTxt" role="status"></p>
+    <button type="button" class="cta" id="entrar" hidden>Entrar com Google</button>
+    <p class="dica" id="dicaApp" hidden>Se o login não completar, apague este ícone e adicione de novo pelo Safari com a opção “Abrir como App da Web” desligada.</p>
+  </div>
+  <main id="app" hidden>
+    <header><h1>painel</h1><p class="sub" id="sub"></p></header>
+    <div id="periodo" role="group" aria-label="Período"></div>
+    <p class="aviso" id="aviso" hidden></p>
+    <div class="funis" id="funis"></div>
+    <details><summary>Outros canais</summary><div class="funis" id="funisMais"></div></details>
+    <footer><a class="btn" href="../scripts/painel/">Painel completo</a><button type="button" id="sair" hidden>Sair</button></footer>
+  </main>
+</div>
+
+<!-- Os cálculos são os mesmos do painel do computador (scripts/painel/dados.js), então os números sempre batem. -->
+<script src="../scripts/config.js"></script>
+<script src="../scripts/painel/dados.js?3"></script>
+<script type="module">
+const C=window.TSV,P=window.Painel,$=i=>document.getElementById(i),demo=new URLSearchParams(location.search).has('demo');
+const FIXOS=['reels','bio','seguidores','stories','direct','tiktok'];
+const num=v=>v.toLocaleString('pt-BR'),brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
+const dm=d=>d.slice(8)+'/'+d.slice(5,7);
+const PER=[['hoje','Hoje'],['ontem','Ontem'],['7','7 dias'],['30','30 dias'],['90','90 dias']];
+let per='30',dados=null;
+try{const g=localStorage.getItem('painel_per');if(PER.some(p=>p[0]===g))per=g}catch(e){}
+
+function datas(){
+  const h=P.diaSP(Date.now());
+  if(per==='hoje')return [h,h];
+  if(per==='ontem'){const o=P.somaDias(h,-1);return [o,o]}
+  return [P.somaDias(h,1-per),h];
+}
+$('periodo').innerHTML=PER.map(p=>`<button type="button" data-v="${p[0]}">${p[1]}</button>`).join('');
+$('periodo').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.v;try{localStorage.setItem('painel_per',per)}catch(e){}pintar()};
+
+function funil(nome,x,c,total){
+  return `<article class="fu" style="--c:${c}"><h2><i class="dot"></i>${nome}</h2><div class="et">
+    <div class="f f1">${num(x.visitantes)}</div><div class="f f2">${num(x.checkout)}</div><div class="f f3">${num(x.vendas)}</div>
+    <div class="rot"><strong>Viram a página</strong></div>
+    <div class="rot"><strong>Checkout</strong><b>${pct(x.checkout,x.visitantes)}</b> de quem viu</div>
+    <div class="rot"><strong>Compraram</strong><b>${pct(x.vendas,x.checkout)}</b> do checkout</div></div>
+    <div class="pe"><span>Visita → venda <b>${pct(x.vendas,x.visitantes)}</b></span>${total?`<span>Faturou <b>${brl(x.valor)}</b></span>`:''}</div></article>`;
+}
+function pintar(){
+  if(!dados)return;
+  const [ini,fim]=datas(),R=P.calcular(dados,ini,fim);
+  [...$('periodo').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===per));
+  $('sub').textContent=ini===fim?dm(ini):dm(ini)+' a '+dm(fim);
+  $('funis').innerHTML=funil('Todos os canais somados',R.total,'var(--outros)',true)+FIXOS.map(o=>funil(P.NOMES[o],R.por[o],`var(--${o})`)).join('');
+  $('funisMais').innerHTML=P.ORDEM.filter(o=>!FIXOS.includes(o)).map(o=>funil(P.NOMES[o],R.por[o],'var(--outros)')).join('');
+}
+// Voltou pro painel depois de um tempo: refaz as datas (pode ter virado o dia).
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
+
+const avisar=t=>{$('aviso').hidden=!t;$('aviso').textContent=t||''};
+function porta(txt,botao){$('app').hidden=true;$('porta').hidden=false;$('portaTxt').textContent=txt;$('entrar').hidden=!botao;$('dicaApp').hidden=!(botao&&navigator.standalone)}
+function abrir(){$('porta').hidden=true;$('app').hidden=false;pintar()}
+
+async function receber(tsv,gravar){
+  // Quem abre o painel logado é da casa: as visitas deste navegador à página deixam de contar.
+  try{localStorage.setItem('tsv_eu','1')}catch(e){}
+  dados=tsv||{};
+  const r=await P.processar(dados,C.produto);
+  abrir();
+  avisar(r.estranhos?`${r.estranhos} aviso(s) da Kiwify chegaram num formato que o painel não reconhece e não entraram nos números.`:'');
+  if(Object.keys(r.gravar).length)try{await gravar(r.gravar)}catch(e){avisar('Não consegui organizar os avisos novos da Kiwify.')}
+}
+
+if(demo){
+  dados=P.exemplo(C.preco);abrir();avisar('Dados de exemplo. Nenhum destes números é real.');
+}else{
+  porta('Carregando…');
+  try{
+    const v='https://www.gstatic.com/firebasejs/12.0.0/';
+    const [{initializeApp},A,D]=await Promise.all([import(v+'firebase-app.js'),import(v+'firebase-auth.js'),import(v+'firebase-database.js')]);
+    const app=initializeApp(C.firebase),auth=A.getAuth(app),ref=D.ref(D.getDatabase(app),'tsv');
+    let parar;
+    $('entrar').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>porta('O login não completou ('+e.code+'). Tenta de novo.',true));
+    $('sair').onclick=()=>A.signOut(auth);$('sair').hidden=false;
+    A.onAuthStateChanged(auth,u=>{
+      if(parar){parar();parar=null}
+      if(!u){dados=null;return porta('Entra com a mesma conta Google que você usa no computador.',true)}
+      parar=D.onValue(ref,s=>receber(s.val(),g=>D.update(ref,g)),()=>porta('Essa conta não tem acesso ao painel. Entra com a mesma conta que você usa no computador.',true));
+    });
+  }catch(e){porta('Não consegui carregar o painel. Confere a internet e atualiza a página.')}
+}
+</script>
+</body>
+</html>
