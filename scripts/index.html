@@ -214,13 +214,11 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .exame{border:1px solid var(--fio2);border-radius:26px;background:var(--carta);padding:22px 20px 24px;box-shadow:0 34px 70px -36px rgba(255,74,0,.6)}
 .exame .h{display:flex;align-items:center;gap:13px;font-weight:800;font-size:17px;line-height:1.3}.exame .h img{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:50% 8%;border:2px solid var(--laranja)}
 .exame .h small{display:block;font-size:13.5px;font-weight:500;color:var(--fosco)}
-.exame .ond{position:relative;height:84px;margin:20px 0 18px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
-.exame .ond u{width:4px;height:100%;border-radius:4px;background:rgba(255,255,255,.26);transform:scaleY(var(--a))}
-.exame .ond::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;border-left:3px solid var(--laranja);background:linear-gradient(90deg,rgba(255,74,0,.34),transparent 13%);animation:varre 12s linear infinite}
-@keyframes varre{from{transform:none}to{transform:translateX(100%)}}
-.exame li{display:grid;grid-template-columns:70px 1fr;gap:13px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid transparent;font-size:15px;line-height:1.42;color:rgba(255,255,255,.74);animation:acende 12s linear infinite;animation-delay:calc(var(--k)*3s)}
+.cena{position:relative;margin:18px 0 9px;border-radius:15px;overflow:hidden;background:#171412}.cena video{width:100%;height:auto;aspect-ratio:720/646}
+.quem-e{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 16px;font-size:13px;font-weight:700;text-align:center;color:var(--fosco)}.quem-e span+span{color:#FF9A6B}
+.exame li{display:grid;grid-template-columns:70px 1fr;gap:13px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid transparent;font-size:15px;line-height:1.42;color:rgba(255,255,255,.74);animation:acende 12s linear infinite;animation-delay:calc(var(--k)*4s)}
 .exame ul{display:grid;gap:9px}.exame li b{color:#fff}.exame li i{font-style:normal;font-size:12px;font-weight:800;text-align:center;padding:6px 0;border-radius:8px;background:rgba(255,74,0,.22);color:#FFB08C}
-@keyframes acende{0%{background:rgba(255,255,255,.06);border-color:transparent}3%,22%{background:rgba(255,74,0,.24);border-color:rgba(255,74,0,.7)}27%,100%{background:rgba(255,255,255,.06);border-color:transparent}}
+@keyframes acende{0%{background:rgba(255,255,255,.06);border-color:transparent}3%,30%{background:rgba(255,74,0,.24);border-color:rgba(255,74,0,.7)}35%,100%{background:rgba(255,255,255,.06);border-color:transparent}}
 .num .rolo img{animation-duration:26s}.filme.num .ficha.y{top:-34px;right:-14px}.filme.num .ficha.x{bottom:-30px;left:-14px}.bonus>div:last-child{position:relative;z-index:1}
 @media(max-width:640px){.filme.num{margin:26px auto}.filme.num .ficha.y{top:-40px;right:-6px}.filme.num .ficha.x{bottom:-36px;left:-6px}}
 
@@ -244,7 +242,7 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .cxa .esc::after{background:radial-gradient(circle at 80% 8%,rgba(255,74,0,.75),transparent 62%)}.cxa .esc{background:#171412}
 .cxa .esc2{background:#171412}.cxa .esc2::after{background:linear-gradient(transparent 40%,#171412 74%)}.cxa .cor::after{background:linear-gradient(150deg,transparent 45%,rgba(110,30,0,.6))}
 .cxa .ic{position:absolute;z-index:2;top:11px;right:11px;width:34px;height:34px;border-radius:10px;background:var(--laranja);color:#fff;display:grid;place-items:center}.cxa .ic svg{width:19px;height:19px}
-.cxa .cor .ic{background:#171412}
+.cxa .pnl::after{background:linear-gradient(rgba(255,74,0,.12),transparent 30%,rgba(23,20,18,.96) 74%)}
 .cxa .des{position:absolute;z-index:1;left:0;right:0;top:27%;margin:auto;width:66%;color:#fff}
 .cxa .tt{position:absolute;z-index:2;left:13px;right:8px;bottom:14px;text-align:left;font-weight:900;font-size:22px;line-height:.92;letter-spacing:-.055em;color:#fff}
 .cxa .tt small{display:block;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px;color:rgba(255,255,255,.85)}
@@ -331,7 +329,6 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .cs>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}
   /* movimentos leves continuam, a pedido do dono da página */
-  .exame .ond::after{display:none}
   .corre div.vai{animation:corre 50s linear infinite!important}.avisos li{animation:avisa 10s ease infinite!important;animation-delay:calc((var(--i) - 5)*2s)!important}
 }
 </style>
@@ -470,33 +467,6 @@ fbq('init','443849876254772');fbq('track','PageView');
     <p class="g">Se você soubesse exatamente o que falar pra cada cliente, <em>quantas vendas a mais teria feito no mês passado?</em></p></div>
 </section>
 
-<section class="claro b">
-  <div class="w">
-    <div class="quem">
-      <figure class="ret rv e"><img src="img/rinoel-marca.webp" width="891" height="1185" loading="lazy" alt="Rinoel Marinho estendendo a mão"><figcaption>Rinoel Marinho<small>Fundador da Brade Consultoria Comercial</small></figcaption></figure>
-      <div class="rv d">
-        <span class="olho">Seu mentor</span>
-        <h2>Com quem você vai <em>aprender</em>?</h2>
-        <p class="t" style="margin-top:15px">Ao aplicar meus conhecimentos em vendas, tive a oportunidade de trabalhar lado a lado com <b>Flávio Augusto e Caio Carneiro</b>. Minhas técnicas me levaram a ser <b>gerente regional de 20 franquias da V4 Company</b> e a liderar um time que fechou mais de 4.000 vendas <b>somente por prospecção fria</b>.</p>
-        <p class="t">Não me apresento como professor de vendas. Sou um vendedor que decidiu mostrar <b>o que funciona de verdade</b>.</p>
-        <ul class="nums">
-          <li><b>R$ <span data-n="20">20</span>M+</b>total vendido</li>
-          <li><b><span data-n="1000">1.000</span>+</b>vendas individuais</li>
-          <li><b><span data-n="4000">4.000</span>+</b>vendas no time outbound</li>
-          <li><b><span data-n="20">20</span></b>franquias gerenciadas</li>
-        </ul>
-      </div>
-    </div>
-    <div class="fotos rv cs">
-      <div class="g"><img src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Grupo na entrada da Wiser Sales Conference"></div>
-      <div><img src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Dois homens abraçados sorrindo num evento"></div>
-      <div><img src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Time reunido no auditório"></div>
-      <div class="g"><img src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online do Rinoel com sete participantes"></div>
-    </div>
-    <div class="ac rv"><a class="btn" href="#oferta">Quero aprender com o Rinoel</a></div>
-  </div>
-</section>
-
 <section>
   <div class="w">
     <div class="c rv"><span class="olho">Quem já passou por aqui</span><h2>Ouve de quem <em>aprendeu comigo</em></h2></div>
@@ -583,25 +553,52 @@ fbq('init','443849876254772');fbq('track','PageView');
   <div class="w lado">
     <div class="rv e">
       <span class="selo-b">Bônus</span>
-      <h2>Raio-X da Venda: <em>eu pauso, volto e te mostro o que ninguém percebe</em></h2>
-      <p class="t" style="margin-top:15px">São <b>2 horas de análise avançada de uma venda real</b>. Eu abro a conversa e explico o motivo de cada pergunta, de cada pausa e de cada resposta.</p>
+      <h2>Raio-X da Venda: <em>eu pauso, volto e mostro o que ninguém percebe</em></h2>
+      <p class="t" style="margin-top:15px">É uma aula gravada, com <b>mais de 2 horas de análise avançada de uma venda real</b>. Eu abro a conversa e explico o motivo de cada pergunta, de cada pausa e de cada resposta.</p>
       <p class="t">Quem só assiste vê uma conversa. <b>Quem entende a jogada consegue repetir.</b></p>
       <p class="t">Você entra nesse pack sabendo o que falar e sai sabendo <b>pensar como um vendedor avançado</b>.</p>
       <div class="ac" style="justify-content:flex-start;margin-top:28px"><a class="btn" href="#oferta">Quero o pack com o bônus</a></div>
     </div>
     <div class="rv d">
       <div class="exame">
-        <div class="h"><img src="img/rinoel-marca.webp" width="891" height="1185" loading="lazy" alt=""><span>Raio-X da Venda<small>Rinoel analisando cada momento</small></span></div>
-        <div class="ond" id="ond" aria-hidden="true"></div>
+        <div class="h"><img src="img/rinoel-marca.webp" width="891" height="1185" loading="lazy" alt=""><span>Raio-X da Venda<small>Uma venda real, pausada e explicada</small></span></div>
+        <div class="cena"><video id="cena" src="img/raio-x-aula.mp4" poster="img/raio-x-aula.webp" width="720" height="646" muted loop playsinline preload="none" aria-label="Cena da aula: os slides da venda, o vendedor e o Rinoel explicando"></video></div><p class="quem-e"><span>O vendedor</span><span>Eu, analisando</span></p>
         <ul>
-          <li style="--k:0"><i>Início</i><span><b>Por que essa abertura funciona</b> e onde a maioria perde o cliente</span></li>
-          <li style="--k:1"><i>Pergunta</i><span><b>O que a resposta do cliente revela</b> sobre o que ele quer</span></li>
-          <li style="--k:2"><i>Preço</i><span><b>O que foi feito antes</b> pra ele não assustar</span></li>
-          <li style="--k:3"><i>Decisão</i><span><b>A frase que conduz pro sim</b>, sem pressão</span></li>
+          <li style="--k:0"><i>Pergunta</i><span><b>O que a resposta do cliente revela</b> sobre o que ele quer</span></li>
+          <li style="--k:1"><i>Preço</i><span><b>O que foi feito antes</b> pra ele não assustar</span></li>
+          <li style="--k:2"><i>Decisão</i><span><b>A frase que conduz pro sim</b>, sem pressão</span></li>
         </ul>
       </div>
-      <p class="nota">Imagem ilustrativa da análise.</p>
+      <p class="nota">Cenas reais da aula que você vai assistir.</p>
     </div>
+  </div>
+</section>
+
+<!-- QUEM ENSINA -->
+<section class="claro b">
+  <div class="w">
+    <div class="quem">
+      <figure class="ret rv e"><img src="img/rinoel-marca.webp" width="891" height="1185" loading="lazy" alt="Rinoel Marinho estendendo a mão"><figcaption>Rinoel Marinho<small>Fundador da Brade Consultoria Comercial</small></figcaption></figure>
+      <div class="rv d">
+        <span class="olho">Seu mentor</span>
+        <h2>Com quem você vai <em>aprender</em>?</h2>
+        <p class="t" style="margin-top:15px">Ao aplicar meus conhecimentos em vendas, tive a oportunidade de trabalhar lado a lado com <b>Flávio Augusto e Caio Carneiro</b>. Minhas técnicas me levaram a ser <b>gerente regional de 20 franquias da V4 Company</b> e a liderar um time que fechou mais de 4.000 vendas <b>somente por prospecção fria</b>.</p>
+        <p class="t">Não me apresento como professor de vendas. Sou um vendedor que decidiu mostrar <b>o que funciona de verdade</b>.</p>
+        <ul class="nums">
+          <li><b>R$ <span data-n="20">20</span>M+</b>total vendido</li>
+          <li><b><span data-n="1000">1.000</span>+</b>vendas individuais</li>
+          <li><b><span data-n="4000">4.000</span>+</b>vendas no time outbound</li>
+          <li><b><span data-n="20">20</span></b>franquias gerenciadas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fotos rv cs">
+      <div class="g"><img src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Grupo na entrada da Wiser Sales Conference"></div>
+      <div><img src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Dois homens abraçados sorrindo num evento"></div>
+      <div><img src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Time reunido no auditório"></div>
+      <div class="g"><img src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online do Rinoel com sete participantes"></div>
+    </div>
+    <div class="ac rv"><a class="btn" href="#oferta">Quero aprender com o Rinoel</a></div>
   </div>
 </section>
 
@@ -615,17 +612,17 @@ fbq('init','443849876254772');fbq('track','PageView');
       <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>follow-up</span></div><div class="fr3 "><img src="img/rinoel.webp" alt="" loading="lazy" style="object-position:50% 30%"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.7A8 8 0 1 1 21 12z"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>follow<br>-up</p></div></div></div><h3>Mensagens de Follow-up</h3><p>O que mandar pra quem visualizou, sumiu ou disse que ia pensar.</p></li>
       <li class="novo"><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>sem corte</span></div><div class="fr3 "><img src="img/vendas-capa.webp" alt="" loading="lazy" style="object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>vendas<br>sem corte</p></div></div></div><h3>Vendas Sem Corte</h3><p>Mais de 7 horas de ligações reais, com cliente de verdade, pra você ver como acontece.</p></li>
       <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>aula</span></div><div class="fr3 esc2"><img src="img/aula-capa.webp" alt="" loading="lazy" style="height:76%;object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>aula de<br>30 min</p></div></div></div><h3>Aula com o Rinoel</h3><p>Eu abro o material na tela e explico por que cada frase funciona.</p></li>
-      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>números</span></div><div class="fr3 cor"><svg class="des" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 55V38M29 55V28M50 55V33M71 55V16M92 55V5"/></svg><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>números<br>secretos</p></div></div></div><h3>Meus Números Secretos</h3><p>As referências que eu uso, pra você comparar com os seus e achar onde tá perdendo venda.</p></li>
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>números</span></div><div class="fr3 pnl"><img src="img/numeros-capa.webp" alt="" loading="lazy" style="object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>números<br>secretos</p></div></div></div><h3>Meus Números Secretos</h3><p>As referências que eu uso, pra você comparar com os seus e achar onde tá perdendo venda.</p></li>
     </ul>
     <div class="bonus rv"><span class="tag">Bônus do pack</span>
-      <div class="cxa" aria-hidden="true"><div><div class="ld3"><span>raio-x</span></div><div class="fr3 esc"><svg class="des" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="26" r="22"/><path d="M60 42l16 16M32 26h5l4-9 6 18 4-9h5"/></svg><p class="tt" style="margin:0"><small>Rinoel Marinho</small>raio-x<br>da venda</p></div></div></div>
-      <div><h3>Raio-X da Venda</h3><p class="d"><b>2 horas de análise avançada</b> de uma venda real. Eu paro em cada momento e explico por que aquilo funciona, pra você fazer igual na sua próxima conversa.</p></div>
+      <div class="cxa" aria-hidden="true"><div><div class="ld3"><span>raio-x</span></div><div class="fr3 esc2"><img src="img/raio-x-capa.webp" alt="" loading="lazy" style="height:76%;object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>raio-x<br>da venda</p></div></div></div>
+      <div><h3>Raio-X da Venda</h3><p class="d">Aula gravada com <b>mais de 2 horas de análise avançada</b> de uma venda real. Você entende por que cada momento funciona e faz igual na sua próxima conversa.</p></div>
     </div>
     <div class="cx soma rv z" data-oferta><span class="tag">O pack completo</span><div class="dv">
       <div><p class="tit">Você leva tudo isso:</p><ul id="itens"></ul></div>
       <div>
         <div class="preco">Tudo isso por<div class="v"><small>12x de</small><span>R$&nbsp;8,75</span></div><span class="av">ou R$&nbsp;84,56 à vista</span>
-          <p class="conta">No cartão, são <b>R$&nbsp;1,25 por mês em cada um dos 7</b>. Uma venda a mais já pode pagar o pack inteiro.</p></div>
+          <p class="conta"><b>O que são R$&nbsp;8,75</b> pra você ter a chance de fazer <b>2 ou 3 vendas a mais no mês?</b></p></div>
         <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero o pack completo</a>
         <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Kiwify</p>
       </div>
@@ -638,7 +635,7 @@ fbq('init','443849876254772');fbq('track','PageView');
   <div class="w">
     <div class="c rv"><span class="olho">Dúvidas</span><h2>Perguntas frequentes</h2></div>
     <div class="faq rv">
-      <details><summary>O que eu recebo, exatamente?</summary><p>Seis produtos: táticas, scripts pra copiar e colar, mensagens de follow-up, mais de 7 horas de vendas reais sem corte, uma aula de 30 minutos comigo e os meus números secretos. E um bônus: 2 horas de análise avançada de uma venda real. Tudo num pagamento só.</p></details>
+      <details><summary>O que eu recebo, exatamente?</summary><p>Seis produtos: táticas, scripts pra copiar e colar, mensagens de follow-up, mais de 7 horas de vendas reais sem corte, uma aula de 30 minutos comigo e os meus números secretos. E um bônus: uma aula gravada com mais de 2 horas de análise avançada de uma venda real. Tudo num pagamento só.</p></details>
       <details><summary>Já vi pack de script mais barato. Qual a diferença?</summary><p>A maioria te entrega um arquivo com frases. Aqui você recebe as frases, entende por que elas funcionam na aula vê mais de 7 horas de venda acontecendo e ainda acompanha a análise de uma delas.</p></details>
       <details><summary>Serve pro que eu vendo?</summary><p>Se você precisa conversar com alguém pra vender, serve. Produto, serviço, consulta ou projeto: muda o que você oferece, mas quem decide continua sendo uma pessoa.</p></details>
       <details><summary>Nunca vendi na vida. Consigo aplicar?</summary><p>Consegue. As palavras já vêm na sua mão, então você não depende de experiência pra começar. Quanto mais usa, mais natural fica.</p></details>
@@ -668,9 +665,8 @@ fbq('init','443849876254772');fbq('track','PageView');
   var lista=function(id,c,ic,it){$(id).innerHTML=it.map(function(t){return '<li><span class="'+c+'">'+ic+'</span><span>'+t+'</span></li>'}).join('')};
   lista('nao','errado',X,['Liga uma vez, ninguém atende e desiste.','Gasta o dia convencendo quem não decide.','Solta o preço e fica esperando a resposta.','Dá desconto por medo de perder o cliente.','Vive de mês bom e mês ruim.']);
   lista('sim','certo',OK,['Sabe quantas vezes ligar e o que dizer em cada uma.','Descobre logo quem bate o martelo.','Fala o preço quando o cliente já quer comprar.','Defende o valor com tranquilidade.','Sabe o que fazer pra vender de novo amanhã.']);
-  lista('itens','certo',OK,['<b>Táticas</b> de Vendas','<b>Scripts</b> Copia e Cola','Mensagens de <b>Follow-up</b>','<b>Vendas Sem Corte</b>, mais de 7 horas','<b>Aula de 30 minutos</b> comigo','Meus <b>Números Secretos</b>','<b>Bônus:</b> Raio-X da Venda, 2 horas']);
+  lista('itens','certo',OK,['<b>Táticas</b> de Vendas','<b>Scripts</b> Copia e Cola','Mensagens de <b>Follow-up</b>','<b>Vendas Sem Corte</b>, mais de 7 horas','<b>Aula de 30 minutos</b> comigo','Meus <b>Números Secretos</b>','<b>Bônus:</b> Raio-X da Venda, mais de 2 horas']);
   $('fx').innerHTML=[.3,.5,.8,.4,.65,1,.55,.35,.7,.9,.45,.6,.3,.75,.95,.5,.35,.8,.6,.4,.7,.3].map(function(a,i){return '<u style="--i:'+i+';--a:'+a+'"></u>'}).join('');
-  $('ond').innerHTML=[.2,.45,.7,.35,.55,.9,.6,.3,.5,.75,.4,.25,.65,1,.7,.45,.3,.6,.85,.5,.35,.7,.95,.55,.3,.5,.8,.4,.25,.45].map(function(a){return '<u style="--a:'+a+'"></u>'}).join('');
   $('res').innerHTML=[
     ['Você fala com mais confiança','Saber o que dizer tira o medo. E cliente sente segurança de longe.'],
     ['Você para de correr atrás de curioso','Seu tempo vai pra quem tem chance real de comprar.'],
@@ -734,7 +730,9 @@ fbq('init','443849876254772');fbq('track','PageView');
   if(!temIO)roda();
   else{var ioc=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioc.disconnect();roda()}},{threshold:.3});ioc.observe(cel)}
 
-  var vs=todos('video');vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
+  var cena=$('cena'),toca=function(){var p=cena.play();if(p&&p.catch)p.catch(function(){})};
+  if(!temIO)toca();else new IntersectionObserver(function(es){es[0].isIntersecting?toca():cena.pause()},{threshold:.2}).observe(cena);
+  var vs=todos('video[controls]');vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
 
   // Botão fixo no celular
   if(temIO){
