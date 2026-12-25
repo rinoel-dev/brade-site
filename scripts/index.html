@@ -191,9 +191,49 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .fr p{margin-top:9px;color:var(--fosco);line-height:1.55}.fr mark{background:rgba(255,74,0,.22);color:#FFB08C;border-radius:6px;padding:1px 6px;font-weight:600}
 .nota{font-size:13px;color:var(--fosco);margin-top:16px}
 
+/* vendas gravadas */
+.play{background:radial-gradient(ellipse at 50% 0,rgba(255,74,0,.24),transparent 62%),#171412;color:#fff;border-radius:26px;padding:22px 20px 24px;box-shadow:0 40px 70px -38px rgba(30,26,24,.8)}
+.play .h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:17px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.12)}
+.play .h i{font-style:normal;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.13)}
+.play .h i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--laranja);animation:pisca 1.4s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.play .som{display:flex;align-items:center;gap:16px;padding:24px 0 20px}
+.play .som>b{width:58px;height:58px;flex:none;border-radius:50%;background:var(--laranja);display:grid;place-items:center}.play .som>b svg{width:24px;height:24px;margin-left:3px}
+.play .fx{flex:1;height:58px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.play .fx u{width:4px;height:100%;border-radius:4px;background:rgba(255,255,255,.32);transform:scaleY(var(--a));animation:toca 9s linear infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes toca{0%{background:rgba(255,255,255,.32)}4%,72%{background:var(--laranja)}80%,100%{background:rgba(255,255,255,.32)}}
+.play ol{list-style:none;display:grid;gap:9px}
+.play li{display:grid;grid-template-columns:30px 1fr;gap:13px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:15px;line-height:1.4;color:rgba(255,255,255,.76)}
+.play li i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:800;background:rgba(255,74,0,.24);color:#FFB08C}.play li b{color:#fff}
+
 /* oferta */
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.pack>li{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--fio);border-radius:24px;background:var(--carta);padding:30px 20px 26px}
+.pack>li.novo{border-color:var(--fio2);background:linear-gradient(160deg,rgba(255,74,0,.24),transparent 60%),var(--carta)}
+.pack h3,.pack li>p{position:relative;z-index:1}.pack h3{font-size:19px;font-weight:800;margin-top:26px}.pack p{color:var(--fosco);font-size:15px;line-height:1.5;margin-top:7px}
+.cxa{--l:158px;--d:34px;width:var(--l);height:calc(var(--l)*1.34);perspective:900px;filter:drop-shadow(0 22px 20px rgba(0,0,0,.55))}
+.cxa>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(27deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pack>li:hover .cxa>div{transform:rotateY(12deg)}
+.cxa .fr3,.cxa .ld3{position:absolute;top:0;height:100%;overflow:hidden;backface-visibility:hidden}
+.cxa .fr3{left:0;width:100%;background:#FF4A00;border-radius:2px 5px 5px 2px;transform:translateZ(calc(var(--d)/2))}
+.cxa .ld3{left:calc(var(--d)/-2);width:var(--d);background:#B93400;border-radius:4px 0 0 4px;transform:rotateY(-90deg);display:grid;place-items:center}
+.cxa .ld3 span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;font-size:14px;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.cxa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cxa .fr3::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(23,20,18,.94) 84%)}
+.cxa .esc::after{background:radial-gradient(circle at 80% 8%,rgba(255,74,0,.75),transparent 62%)}.cxa .esc{background:#171412}
+.cxa .esc2{background:#171412}.cxa .esc2::after{background:linear-gradient(transparent 40%,#171412 74%)}.cxa .cor::after{background:linear-gradient(150deg,transparent 45%,rgba(110,30,0,.6))}
+.cxa .ic{position:absolute;z-index:2;top:11px;right:11px;width:34px;height:34px;border-radius:10px;background:var(--laranja);color:#fff;display:grid;place-items:center}.cxa .ic svg{width:19px;height:19px}
+.cxa .cor .ic{background:#171412}
+.cxa .des{position:absolute;z-index:1;left:0;right:0;top:27%;margin:auto;width:66%;color:#fff}
+.cxa .tt{position:absolute;z-index:2;left:13px;right:8px;bottom:14px;text-align:left;font-weight:900;font-size:22px;line-height:.92;letter-spacing:-.055em;color:#fff}
+.cxa .tt small{display:block;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px;color:rgba(255,255,255,.85)}
+.soma{max-width:900px;margin:64px auto 0}.soma .dv{display:grid;grid-template-columns:1.08fr 1fr;gap:38px;align-items:center}
+.cx.soma ul{border-bottom:0;padding:0 38px 0 0;border-right:1px solid var(--fio)}
+.soma .tit{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:18px}
+.soma .preco{padding-top:0}.conta{margin-top:14px;padding:11px 14px;border-radius:14px;background:rgba(255,74,0,.16);color:#FFD2BF;font-size:14.5px;line-height:1.45}.conta b{color:#fff}
+.of .pas{grid-template-columns:repeat(3,1fr);margin-top:36px}
 .of{background:radial-gradient(ellipse 80% 60% at 50% 0,rgba(255,74,0,.26),transparent 70%),#171412}
-.of .lado{grid-template-columns:1fr 1fr}
+
 .cx{position:relative;border-radius:30px;padding:2px;background:linear-gradient(140deg,#FFB08C,var(--laranja) 42%,#7A2400 78%,var(--laranja2));box-shadow:0 44px 90px -40px rgba(255,74,0,.8)}
 .cx>div{border-radius:28px;background:linear-gradient(#241F1C,#171412);padding:40px clamp(22px,3.4vw,38px) 30px}
 .cx .tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--laranja);color:#fff;border-radius:99px;font-weight:800;font-size:14px;padding:7px 18px}
@@ -232,7 +272,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
 @media(max-width:900px){
   .lado,.quem,.of .lado{grid-template-columns:1fr;gap:42px}
   .comp,.res{grid-template-columns:1fr}
-  .cx{order:-1;margin-top:16px}
+  .pack{grid-template-columns:1fr 1fr}.soma .dv{grid-template-columns:1fr;gap:26px}.cx.soma ul{border-right:0;border-bottom:1px solid var(--fio);padding:0 0 25px}.of .pas{grid-template-columns:1fr}
   .ret{max-width:440px}
   .fotos{grid-template-columns:1fr 1fr}.fotos div{height:215px}.fotos .g{grid-column:1/-1}
   .videos{grid-template-columns:1fr 1fr}
@@ -254,6 +294,8 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   .avisos{--h:47px;--p:52px;width:116px;right:calc(50% - var(--l)*.5 + 5px);top:calc(var(--l)*.23)}.avisos li{gap:5px;padding:0 6px}.avisos i{font-size:13px;width:15px;overflow:hidden}.avisos b{font-size:9.6px;letter-spacing:-.045em}
   .filme .ficha.x{left:-8px;bottom:34px}.filme .ficha.y{right:-8px;top:66px}.aula .ficha.y{right:-8px;top:auto;bottom:-36px}
   .grade{grid-template-columns:1fr 1fr}
+  .pack{gap:11px;margin-top:32px}.pack>li{padding:20px 9px 18px;border-radius:19px}.pack h3{font-size:16px;margin-top:18px}.pack p{font-size:13.5px;line-height:1.42}
+  .cxa{--l:112px;--d:25px}.cxa .tt{font-size:16px;left:9px;bottom:10px}.cxa .tt small{font-size:7px;margin-bottom:4px}.cxa .ic{width:26px;height:26px;top:8px;right:8px;border-radius:8px}.cxa .ic svg{width:15px;height:15px}.cxa .ld3 span{font-size:11px}
   .res li{grid-template-columns:60px 1fr;gap:12px;padding:23px 0}
   .nums{grid-template-columns:1fr}.nums li{display:flex;align-items:center;gap:14px;font-size:15px}.nums li+li{border-left:0;border-top:1px solid var(--fio)}.nums b{margin:0;min-width:112px;font-size:25px}
   .videos{grid-template-columns:1fr}.videos .d{grid-column:auto}.videos .pe{width:min(100%,290px);margin:0 auto}
@@ -292,7 +334,7 @@ fbq('init','443849876254772');fbq('track','PageView');
     </div>
     <div class="cta">
       <a class="btn" href="#oferta">Quero vender mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-      <div class="selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span></div>
+      <div class="selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>6 produtos em 1</span></div>
     </div>
   </div>
   <div class="provas">
@@ -463,21 +505,56 @@ fbq('init','443849876254772');fbq('track','PageView');
   </div>
 </section>
 
-<!-- OFERTA -->
-<section class="of" id="oferta">
+<!-- VENDAS GRAVADAS -->
+<section class="claro">
   <div class="w lado">
     <div class="rv e">
-      <span class="olho">Sua próxima venda começa aqui</span>
-      <h2>Tudo pronto pra você <em>copiar, colar e vender</em></h2>
-      <p class="t" style="margin-top:15px">Um único pagamento. <b>Uma venda a mais já pode pagar o material inteiro.</b></p>
-      <ul class="pas cs"><li><i>1</i><span><b>Você garante o acesso</b><br>no Pix ou no cartão.</span></li><li><i>2</i><span><b>Recebe no seu e-mail</b><br>assim que o pagamento é aprovado.</span></li><li><i>3</i><span><b>Usa na próxima conversa</b><br>no WhatsApp, na ligação ou cara a cara.</span></li></ul>
+      <span class="olho">Vendas reais gravadas</span>
+      <h2>Qualquer um te entrega um script. <em>Eu te mostro ele vendendo.</em></h2>
+      <p class="t" style="margin-top:15px">Você vai receber <b>gravações de vendas feitas na vida real</b>, com cliente de verdade do outro lado. Sem ator e sem cena ensaiada.</p>
+      <p class="t">Você acompanha <b>a pergunta que faz o cliente se abrir</b>, a hora certa de falar o preço, a objeção chegando e <b>o que é dito logo depois dela</b>.</p>
+      <p class="t">Lendo, você aprende o que falar. <b>Vendo acontecer, você perde o medo de falar.</b></p>
+      <div class="ac" style="justify-content:flex-start;margin-top:28px"><a class="btn" href="#oferta">Quero ver as vendas</a></div>
     </div>
-    <div class="cx rv z" data-oferta><span class="tag">Táticas e Scripts de Vendas</span><div>
-      <ul id="itens"></ul>
-      <div class="preco">Por apenas<div class="v"><small>12x de</small><span>R$&nbsp;8,75</span></div><span class="av">ou R$&nbsp;84,56 à vista</span></div>
-      <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero garantir meu acesso</a>
-      <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Kiwify</p>
+    <div class="rv d">
+      <div class="play">
+        <div class="h"><span>Venda gravada</span><i>Vida real</i></div>
+        <div class="som" aria-hidden="true"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></b><div class="fx" id="fx"></div></div>
+        <ol>
+          <li><i>1</i><span><b>A abertura</b> que segura o cliente na conversa</span></li>
+          <li><i>2</i><span><b>As perguntas</b> que mostram o que ele quer</span></li>
+          <li><i>3</i><span><b>O preço</b> dito na hora certa</span></li>
+          <li><i>4</i><span><b>A objeção</b> e a resposta pra ela</span></li>
+          <li><i>5</i><span><b>O pedido de decisão</b>, sem enrolar</span></li>
+        </ol>
+      </div>
+      <p class="nota">Imagem ilustrativa. As gravações ficam na sua área de acesso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="of" id="oferta">
+  <div class="w">
+    <div class="c rv"><span class="olho">O que você recebe</span><h2>Não é só um PDF. São <em>6&nbsp;produtos num pack só</em></h2><p class="t">Cada um resolve uma parte da venda. <b>Juntos, você sabe o que fazer do “oi” até o pagamento.</b></p></div>
+    <ul class="pack rv">
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>táticas</span></div><div class="fr3 "><img src="img/rinoel-perfil.webp" alt="" loading="lazy" style="top:16%;height:84%;object-position:60% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>táticas</p></div></div></div><h3>Táticas de Vendas</h3><p>Quem chamar, quando chamar e quantas vezes insistir, do primeiro contato até a indicação.</p></li>
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>scripts</span></div><div class="fr3 "><img src="img/rinoel-marca.webp" alt="" loading="lazy" style="object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>scripts</p></div></div></div><h3>Scripts Copia e Cola</h3><p>As palavras prontas, da abertura ao fechamento. Você copia, cola e manda.</p></li>
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>follow-up</span></div><div class="fr3 "><img src="img/rinoel.webp" alt="" loading="lazy" style="object-position:50% 30%"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.7A8 8 0 1 1 21 12z"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>follow<br>-up</p></div></div></div><h3>Mensagens de Follow-up</h3><p>O que mandar pra quem visualizou, sumiu ou disse que ia pensar.</p></li>
+      <li class="novo"><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>vendas gravadas</span></div><div class="fr3 esc"><svg class="des" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25v10M17 17v26M28 8v44M39 20v20M50 3v54M61 15v30M72 8v44M83 21v18M94 26v8"/></svg><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>vendas<br>gravadas</p></div></div></div><h3>Vendas Reais Gravadas</h3><p>O script sendo usado com cliente de verdade, pra você ver como acontece.</p></li>
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>aula</span></div><div class="fr3 esc2"><img src="img/aula-capa.webp" alt="" loading="lazy" style="height:76%;object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>aula de<br>30 min</p></div></div></div><h3>Aula com o Rinoel</h3><p>Eu abro o material na tela e explico por que cada frase funciona.</p></li>
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>métricas</span></div><div class="fr3 cor"><svg class="des" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 55V38M29 55V28M50 55V33M71 55V16M92 55V5"/></svg><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>métricas</p></div></div></div><h3>Métricas de Referência</h3><p>Os números do mercado, pra você comparar com os seus e ver onde tá perdendo venda.</p></li>
+    </ul>
+    <div class="cx soma rv z" data-oferta><span class="tag">O pack completo</span><div class="dv">
+      <div><p class="tit">Você leva os 6:</p><ul id="itens"></ul></div>
+      <div>
+        <div class="preco">Tudo isso por<div class="v"><small>12x de</small><span>R$&nbsp;8,75</span></div><span class="av">ou R$&nbsp;84,56 à vista</span>
+          <p class="conta">No cartão, são <b>menos de R$&nbsp;1,50 por mês em cada produto</b>. Uma venda a mais já pode pagar o pack inteiro.</p></div>
+        <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero os 6 produtos</a>
+        <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Kiwify</p>
+      </div>
     </div></div>
+    <ul class="pas rv cs"><li><i>1</i><span><b>Você garante o acesso</b><br>no Pix ou no cartão.</span></li><li><i>2</i><span><b>Recebe no seu e-mail</b><br>assim que o pagamento é aprovado.</span></li><li><i>3</i><span><b>Usa na próxima conversa</b><br>no WhatsApp, na ligação ou cara a cara.</span></li></ul>
   </div>
 </section>
 
@@ -485,6 +562,8 @@ fbq('init','443849876254772');fbq('track','PageView');
   <div class="w">
     <div class="c rv"><span class="olho">Dúvidas</span><h2>Perguntas frequentes</h2></div>
     <div class="faq rv">
+      <details><summary>O que eu recebo, exatamente?</summary><p>Seis coisas: táticas, scripts pra copiar e colar, mensagens de follow-up, vendas reais gravadas, uma aula de 30 minutos comigo e as métricas de referência do mercado. Tudo num pagamento só.</p></details>
+      <details><summary>Já vi pack de script mais barato. Qual a diferença?</summary><p>A maioria te entrega um arquivo com frases. Aqui você recebe as frases, entende por que elas funcionam na aula e ainda vê o script sendo usado numa venda de verdade.</p></details>
       <details><summary>Serve pro que eu vendo?</summary><p>Se você precisa conversar com alguém pra vender, serve. Produto, serviço, consulta ou projeto: muda o que você oferece, mas quem decide continua sendo uma pessoa.</p></details>
       <details><summary>Nunca vendi na vida. Consigo aplicar?</summary><p>Consegue. As palavras já vêm na sua mão, então você não depende de experiência pra começar. Quanto mais usa, mais natural fica.</p></details>
       <details><summary>Não vou parecer que decorei um texto?</summary><p>Não. Quando você já sabe pra onde levar a conversa, sobra atenção pra ouvir o cliente. É isso que deixa a fala natural.</p></details>
@@ -513,7 +592,8 @@ fbq('init','443849876254772');fbq('track','PageView');
   var lista=function(id,c,ic,it){$(id).innerHTML=it.map(function(t){return '<li><span class="'+c+'">'+ic+'</span><span>'+t+'</span></li>'}).join('')};
   lista('nao','errado',X,['Liga uma vez, ninguém atende e desiste.','Gasta o dia convencendo quem não decide.','Solta o preço e fica esperando a resposta.','Dá desconto por medo de perder o cliente.','Vive de mês bom e mês ruim.']);
   lista('sim','certo',OK,['Sabe quantas vezes ligar e o que dizer em cada uma.','Descobre logo quem bate o martelo.','Fala o preço quando o cliente já quer comprar.','Defende o valor com tranquilidade.','Sabe o que fazer pra vender de novo amanhã.']);
-  lista('itens','certo',OK,['<b>Táticas</b> pra saber quem chamar, quando chamar e quanto insistir','<b>Scripts pra copiar e colar</b>, da abertura ao fechamento da conversa','<b>Técnicas de persuasão</b> pra gerar confiança e desejo','<b>Mensagens</b> pra reacender o interesse de quem sumiu','<b>Aula de 30 minutos comigo</b>, te mostrando como usar tudo isso']);
+  lista('itens','certo',OK,['<b>Táticas</b> de Vendas','<b>Scripts</b> Copia e Cola','Mensagens de <b>Follow-up</b>','<b>Vendas Reais</b> Gravadas','<b>Aula de 30 minutos</b> comigo','<b>Métricas de referência</b> do mercado']);
+  $('fx').innerHTML=[.3,.5,.8,.4,.65,1,.55,.35,.7,.9,.45,.6,.3,.75,.95,.5,.35,.8,.6,.4,.7,.3].map(function(a,i){return '<u style="--i:'+i+';--a:'+a+'"></u>'}).join('');
   $('res').innerHTML=[
     ['Você fala com mais confiança','Saber o que dizer tira o medo. E cliente sente segurança de longe.'],
     ['Você para de correr atrás de curioso','Seu tempo vai pra quem tem chance real de comprar.'],
