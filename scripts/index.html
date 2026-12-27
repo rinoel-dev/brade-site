@@ -231,6 +231,7 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 @media(max-width:640px){.filme.num{margin:26px auto}.filme.num .ficha.y{top:-40px;right:-6px}.filme.num .ficha.x{bottom:-36px;left:-6px}}
 
 /* oferta */
+#preco{scroll-margin-top:clamp(90px,18vh,170px)}
 .bonus{position:relative;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin-top:34px;border:1px solid var(--laranja);border-radius:24px;padding:32px clamp(20px,3.4vw,44px);background:linear-gradient(110deg,rgba(255,74,0,.34),rgba(255,74,0,.06) 70%),var(--carta)}
 .bonus .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;border-radius:99px;font-weight:800;font-size:14px;line-height:1;padding:9px 18px;white-space:nowrap}
 .bonus h3{font-size:clamp(20px,2.2vw,26px);font-weight:800}.bonus p.d{color:rgba(255,255,255,.78);margin-top:8px}.bonus .tt{line-height:.92}
@@ -638,7 +639,7 @@ fbq('init','443849876254772');fbq('track','PageView');
     <div class="cx soma rv z" data-oferta><span class="tag">O pack completo</span><div class="dv">
       <div><p class="tit">Você leva tudo isso:</p><ul id="itens"></ul></div>
       <div>
-        <div class="preco">Tudo isso por<div class="v"><small>12x de</small><span>R$&nbsp;8,75</span></div><span class="av">ou R$&nbsp;84,56 à vista</span></div>
+        <div class="preco" id="preco">Tudo isso por<div class="v"><small>12x de</small><span>R$&nbsp;8,75</span></div><span class="av">ou R$&nbsp;84,56 à vista</span></div>
         <div class="gar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.3 7.8-8 9-4.7-1.2-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Garantia de 7 dias</b>Não gostou? Você pede e recebe 100% do seu dinheiro de volta.</p></div>
         <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero o pack completo</a>
         <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Kiwify</p>
@@ -667,7 +668,7 @@ fbq('init','443849876254772');fbq('track','PageView');
 
 <section class="fim">
   <div class="w c rv z"><span class="olho">Comece hoje</span><h2>Seu próximo “sim” pode estar a um <em>copiar e colar</em> de distância</h2><p class="t">Seu cliente já vai te chamar de qualquer jeito. A diferença é o que você vai falar.</p>
-    <div class="ac"><a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero vender mais</a></div></div>
+    <div class="ac"><a class="btn" href="#preco">Quero vender mais</a></div></div>
 </section>
 <footer><div class="w"><img src="../elementos%20logo/logo-white.svg" width="1176" height="672" alt="Brade" loading="lazy"><p>© 2026 Brade Consultoria Comercial. As notificações e os valores mostrados no topo são ilustrativos. Os resultados variam de pessoa pra pessoa. Contamos as visitas de forma anônima, pra saber de qual link elas vieram, e usamos o pixel da Meta pra medir nossos anúncios. Este site não faz parte do Instagram nem da Meta.</p></div></footer>
 <div class="fixo" id="fixo"><a class="btn" href="#oferta">Quero vender mais</a></div>
