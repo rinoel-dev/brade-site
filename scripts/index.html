@@ -170,6 +170,7 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .nums b{display:block;font-weight:900;font-size:clamp(21px,2.1vw,26px);line-height:1.1;letter-spacing:-.05em;color:var(--laranja);margin-bottom:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fotos{display:grid;grid-template-columns:30fr 19fr 19fr 38fr;gap:12px;margin-top:clamp(40px,5vw,60px)}
 .fotos div{border-radius:20px;overflow:hidden;height:300px}.fotos img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.fotos div:hover img{transform:scale(1.05)}
+.fotos figcaption{padding:10px 0 0;text-align:center;text-wrap:balance;letter-spacing:-.02em;font-size:14px;font-weight:400;line-height:1.35;color:var(--fosco)}
 
 /* flávio fala do rinoel */
 .fla{padding-bottom:clamp(76px,8vw,110px);background:radial-gradient(60% 40% at 50% 56%,rgba(255,74,0,.2),transparent 72%),var(--fundo)}
@@ -321,7 +322,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   .comp,.res{grid-template-columns:1fr}
   .pack{grid-template-columns:1fr 1fr}.soma .dv{grid-template-columns:1fr;gap:26px}.cx.soma ul{border-right:0;border-bottom:1px solid var(--fio);padding:0 0 25px}.of .pas{grid-template-columns:1fr}
   .ret{max-width:440px}
-  .fotos{grid-template-columns:1fr 1fr}.fotos div{height:215px}.fotos .g{grid-column:1/-1}
+  .fotos{grid-template-columns:1fr 1fr;row-gap:20px}.fotos div{height:215px}.fotos .g{grid-column:1/-1}
   .videos{grid-template-columns:1fr 1fr}
 }
 @media(min-width:431px) and (max-width:640px){.topo .fundo img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)!important}}
@@ -631,10 +632,10 @@ fbq('init','443849876254772');fbq('track','PageView');
       </div>
     </div>
     <div class="fotos rv cs">
-      <div class="g"><img src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Grupo na entrada da Wiser Sales Conference"></div>
-      <div><img src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Dois homens abraçados sorrindo num evento"></div>
-      <div><img src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Time reunido no auditório"></div>
-      <div class="g"><img src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online do Rinoel com sete participantes"></div>
+      <figure class="g"><div><img src="img/wiser-sales-conference.webp" width="1400" height="1048" loading="lazy" alt="Time comercial do Rinoel na entrada da Wiser Sales Conference"></div><figcaption>Meu time comercial</figcaption></figure>
+      <figure><div><img src="img/evento-dupla.webp" width="800" height="1067" loading="lazy" alt="Rinoel Marinho e Flávio Augusto abraçados num evento"></div><figcaption>Eu e o Flávio Augusto</figcaption></figure>
+      <figure><div><img src="img/evento-time.webp" width="900" height="1126" loading="lazy" alt="Rinoel com a equipe de vendas no auditório"></div><figcaption>Minha equipe de vendas</figcaption></figure>
+      <figure class="g"><div><img src="img/aula-online.webp" width="1400" height="782" loading="lazy" alt="Aula online do Rinoel com mentorados"></div><figcaption>Mentorados</figcaption></figure>
     </div>
     <div class="ac rv"><a class="btn" href="#oferta">Quero aprender com o Rinoel</a></div>
   </div>
