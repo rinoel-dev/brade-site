@@ -254,6 +254,7 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .cxa .pnl::after{background:linear-gradient(rgba(255,74,0,.12),transparent 30%,rgba(23,20,18,.96) 74%)}
 .cxa .des{position:absolute;z-index:1;left:0;right:0;top:27%;margin:auto;width:66%;color:#fff}
 .cxa .tt{position:absolute;z-index:2;left:13px;right:8px;bottom:14px;text-align:left;font-weight:900;font-size:22px;line-height:.92;letter-spacing:-.055em;color:#fff}
+.cxa .g1,.cxa .g2{display:block;white-space:nowrap}.cxa .g1{font-size:1.36em}.cxa .g2{font-size:.585em;font-weight:800;letter-spacing:-.035em;margin-top:5px}.pack li>p b{color:#fff}
 .cxa .tt small{display:block;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px;color:rgba(255,255,255,.85)}
 .soma{max-width:900px;margin:64px auto 0}.soma .dv{display:grid;grid-template-columns:1.08fr 1fr;gap:38px;align-items:center}
 .cx.soma ul{border-bottom:0;padding:0 38px 0 0;border-right:1px solid var(--fio)}
@@ -335,6 +336,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
 }
 /* celulares pequenos: título inteiro acima do botão fixo */
 @media(max-width:374px),(max-width:640px) and (max-height:700px){h1{font-size:23px;margin-top:calc(var(--l) - 96px)}}
+@media(max-width:389px){.pack h3{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .cs>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}
@@ -627,7 +629,7 @@ fbq('init','443849876254772');fbq('track','PageView');
     <ul class="pack rv">
       <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>táticas</span></div><div class="fr3 "><img src="img/rinoel-perfil.webp" alt="" loading="lazy" style="top:16%;height:84%;object-position:60% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>táticas</p></div></div></div><h3>Táticas de Vendas</h3><p>Quem chamar, quando chamar e quantas vezes insistir, do primeiro contato até a indicação.</p></li>
       <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>scripts</span></div><div class="fr3 "><img src="img/rinoel-marca.webp" alt="" loading="lazy" style="object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>scripts</p></div></div></div><h3>Scripts Copia e Cola</h3><p>As palavras prontas, da abertura ao fechamento. Você copia, cola e manda.</p></li>
-      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>follow-up</span></div><div class="fr3 "><img src="img/rinoel.webp" alt="" loading="lazy" style="object-position:50% 30%"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.7A8 8 0 1 1 21 12z"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small><span style="white-space:nowrap">follow-up</span></p></div></div></div><h3>Mensagens de Follow-up</h3><p>O que mandar pra quem visualizou, sumiu ou disse que ia pensar.</p></li>
+      <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>resgate</span></div><div class="fr3 "><img src="img/rinoel.webp" alt="" loading="lazy" style="object-position:50% 30%"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.7A8 8 0 1 1 21 12z"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small><span class="g1">resgate</span><span class="g2">de clientes sumidos</span></p></div></div></div><h3>Resgate de<br>Clientes Sumidos</h3><p><b>Mensagens estratégicas:</b> o que mandar pra quem visualizou, sumiu ou disse que ia pensar.</p></li>
       <li><div class="cxa" aria-hidden="true"><div><div class="ld3"><span>aula</span></div><div class="fr3 esc2"><img src="img/aula-capa.webp" alt="" loading="lazy" style="height:76%;object-position:50% 0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><p class="tt" style="margin:0"><small>Rinoel Marinho</small>táticas<br>e scripts</p></div></div></div><h3>Aula de táticas e scripts com o Rinoel</h3><p>Eu abro o material na tela e explico por que cada frase funciona.</p></li>
     </ul>
     <div class="bonus rv"><span class="tag">E mais 3 bônus</span>
@@ -654,7 +656,7 @@ fbq('init','443849876254772');fbq('track','PageView');
   <div class="w">
     <div class="c rv"><span class="olho">Dúvidas</span><h2>Perguntas frequentes</h2></div>
     <div class="faq rv">
-      <details><summary>O que eu recebo, exatamente?</summary><p>Quatro produtos: táticas, scripts pra copiar e colar, mensagens de follow-up e uma aula de táticas e scripts comigo. E três bônus: mais de 7 horas de vendas reais sem corte, os meus números secretos e o Raio-X do Script, com mais de 2 horas de análise avançada de uma venda real. Tudo num pagamento só.</p></details>
+      <details><summary>O que eu recebo, exatamente?</summary><p>Quatro produtos: táticas, scripts pra copiar e colar, o Resgate de Clientes Sumidos, com mensagens estratégicas pra quem parou de responder, e uma aula de táticas e scripts comigo. E três bônus: mais de 7 horas de vendas reais sem corte, os meus números secretos e o Raio-X do Script, com mais de 2 horas de análise avançada de uma venda real. Tudo num pagamento só.</p></details>
       <details><summary>Já vi pack de script mais barato. Qual a diferença?</summary><p>A maioria te entrega um arquivo com frases. Aqui você recebe as frases, entende na aula por que elas funcionam, vê mais de 7 horas de venda acontecendo e ainda acompanha a análise de uma delas.</p></details>
       <details><summary>E se eu comprar e não gostar?</summary><p>Você tem 7 dias de garantia, contados da compra. Se não gostar, é só pedir o reembolso pela Kiwify dentro desse prazo e você recebe 100% do seu dinheiro de volta.</p></details>
       <details><summary>Serve pro que eu vendo?</summary><p>Se você precisa conversar com alguém pra vender, serve. Produto, serviço, consulta ou projeto: muda o que você oferece, mas quem decide continua sendo uma pessoa.</p></details>
@@ -685,7 +687,7 @@ fbq('init','443849876254772');fbq('track','PageView');
   var lista=function(id,c,ic,it){$(id).innerHTML=it.map(function(t){return '<li><span class="'+c+'">'+ic+'</span><span>'+t+'</span></li>'}).join('')};
   lista('nao','errado',X,['Liga uma vez, ninguém atende e desiste.','Gasta o dia convencendo quem não decide.','Solta o preço e fica esperando a resposta.','Dá desconto por medo de perder o cliente.','Vive de mês bom e mês ruim.']);
   lista('sim','certo',OK,['Sabe quantas vezes ligar e o que dizer em cada uma.','Descobre logo quem bate o martelo.','Fala o preço quando o cliente já quer comprar.','Defende o valor com tranquilidade.','Sabe o que fazer pra vender de novo amanhã.']);
-  lista('itens','certo',OK,['<b>Táticas</b> de Vendas','<b>Scripts</b> Copia e Cola','Mensagens de <b>Follow-up</b>','<b>Aula de táticas e scripts</b> com o Rinoel','<b>Bônus:</b> Vendas Sem Corte, mais de 7 horas','<b>Bônus:</b> Números Secretos','<b>Bônus:</b> Raio-X do Script, mais de 2 horas']);
+  lista('itens','certo',OK,['<b>Táticas</b> de Vendas','<b>Scripts</b> Copia e Cola','<b>Resgate</b> de Clientes Sumidos','<b>Aula de táticas e scripts</b> com o Rinoel','<b>Bônus:</b> Vendas Sem Corte, mais de 7 horas','<b>Bônus:</b> Números Secretos','<b>Bônus:</b> Raio-X do Script, mais de 2 horas']);
   $('fx').innerHTML=[.3,.5,.8,.4,.65,1,.55,.35,.7,.9,.45,.6,.3,.75,.95,.5,.35,.8,.6,.4,.7,.3].map(function(a,i){return '<u style="--i:'+i+';--a:'+a+'"></u>'}).join('');
   $('res').innerHTML=[
     ['Você fala com mais confiança','Saber o que dizer tira o medo. E cliente sente segurança de longe.'],
