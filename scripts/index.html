@@ -198,6 +198,15 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .nao{max-width:760px;margin:30px auto 0;background:#171412;color:#fff;border-radius:20px;padding:26px 30px}
 .nao h3{font-size:clamp(21px,2.3vw,26px);font-weight:800}.nao p{margin-top:9px;color:rgba(255,255,255,.82);line-height:1.55}.nao b{color:#FF7A3D}
 @media(max-width:700px){.nic{gap:7px;margin-top:20px}.nic li{font-size:13.5px;padding:9px 11px;border-radius:9px}.nao{margin-top:22px;padding:22px 18px}}
+/* 50 primeiros e garantia */
+.p50{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border:1.5px solid #FF4A00;border-radius:12px;font-size:15px;line-height:1.35;text-align:left}
+.p50 i{flex:none;width:9px;height:9px;border-radius:50%;background:#FF4A00}
+.sup{background:#FF4A00;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:22px;text-align:left}
+.sup small{display:inline-block;background:#14100E;color:#fff;font-weight:800;font-size:13px;padding:5px 11px;border-radius:7px}
+.sup h3{color:#fff;font-weight:900;font-size:23px;line-height:1.12;letter-spacing:-.03em;margin:11px 0 8px}
+.sup p{color:#fff;font-size:16px;line-height:1.42;font-weight:600;margin:0}.sup .d{margin-top:7px;font-weight:800}
+.gar p small{display:block;margin-top:8px;font-size:13.5px;line-height:1.42;opacity:.82}
+.so50{text-align:center;text-wrap:balance;font-weight:700;font-size:15px;margin-top:12px}
 /* prints de alunos */
 .prints{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 .prints button{position:relative;display:block;width:100%;height:100%;padding:0;font:inherit;text-align:center;cursor:zoom-in;background:#fff;border:2px solid var(--laranja);border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -18px rgba(255,74,0,.45);transition:transform .25s,box-shadow .25s}
@@ -390,6 +399,7 @@ fbq('init','443849876254772');fbq('track','PageView');
     </div>
     <div class="cta">
       <a class="btn" href="#oferta">Quero vender mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <p class="p50"><i></i><span><b>Os 50 primeiros</b> têm suporte pessoal meu no WhatsApp</span></p>
       <div class="selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>4 produtos + 3 bônus</span></div>
     </div>
   </div>
@@ -688,9 +698,11 @@ fbq('init','443849876254772');fbq('track','PageView');
     <div class="cx soma rv z" data-oferta><span class="tag">O pack completo</span><div class="dv">
       <div><p class="tit">Você leva tudo isso:</p><ul id="itens"></ul></div>
       <div>
+        <div class="sup"><small>Para os 50 primeiros</small><h3>Eu te ajudo pessoalmente no WhatsApp</h3><p>Travou numa conversa? Me manda o print. Eu te digo o que responder.</p><p class="d">Direto comigo. Não é robô nem equipe.</p></div>
         <div class="preco" id="preco">Tudo isso por<div class="v"><small>12x de</small><span>R$&nbsp;8,75</span></div><span class="av">ou R$&nbsp;84,56 à vista</span></div>
-        <div class="gar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.3 7.8-8 9-4.7-1.2-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Garantia de 7 dias</b>Não gostou? Você pede e recebe 100% do seu dinheiro de volta.</p></div>
+        <div class="gar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.3 7.8-8 9-4.7-1.2-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Ou vende, ou eu devolvo</b>Use em 10 conversas. Se em 30 dias não vender o valor do pack, devolvo tudo.<small>É só mandar os prints das 10 conversas. E, se não gostar, você tem 7 dias pra pedir o dinheiro de volta, sem explicar nada.</small></p></div>
         <a class="btn" data-checkout href="https://pay.kiwify.com.br/uBxOStL">Quero o pack completo</a>
+        <p class="so50">Suporte pessoal só para os 50 primeiros.</p>
         <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Kiwify</p>
       </div>
     </div></div>
@@ -705,6 +717,8 @@ fbq('init','443849876254772');fbq('track','PageView');
       <details><summary>O que eu recebo, exatamente?</summary><p>Quatro produtos: táticas, scripts pra copiar e colar, o Resgate de Clientes Sumidos, com mensagens estratégicas pra quem parou de responder, e uma aula de táticas e scripts comigo. E três bônus: mais de 7 horas de vendas reais sem corte, os meus números secretos e o Raio-X do Script, com mais de 2 horas de análise avançada de uma venda real. Tudo num pagamento só.</p></details>
       <details><summary>Já vi pack de script mais barato. Qual a diferença?</summary><p>A maioria te entrega um arquivo com frases. Aqui você recebe as frases, entende na aula por que elas funcionam, vê mais de 7 horas de venda acontecendo e ainda acompanha a análise de uma delas.</p></details>
       <details><summary>E se eu comprar e não gostar?</summary><p>Você tem 7 dias de garantia, contados da compra. Se não gostar, é só pedir o reembolso pela Kiwify dentro desse prazo e você recebe 100% do seu dinheiro de volta.</p></details>
+      <details><summary>E se eu usar e não vender?</summary><p>Me manda os prints de 10 conversas em que você usou os scripts, em até 30 dias da compra. Se não vendeu pelo menos o valor do pack, eu devolvo 100%.</p></details>
+      <details><summary>Como funciona o suporte com o Rinoel?</summary><p>Os 50 primeiros compradores recebem meu contato junto com o acesso. Você manda sua dúvida ou o print da conversa, e eu respondo em até 1 dia útil, por 30 dias, contados da compra.</p></details>
       <details><summary>Serve pro que eu vendo?</summary><p>Se você precisa conversar com alguém pra vender, serve. Produto, serviço, consulta ou projeto: muda o que você oferece, mas quem decide continua sendo uma pessoa.</p></details>
       <details><summary>Nunca vendi na vida. Consigo aplicar?</summary><p>Consegue. As palavras já vêm na sua mão, então você não depende de experiência pra começar. Quanto mais usa, mais natural fica.</p></details>
       <details><summary>Não vou parecer que decorei um texto?</summary><p>Não. Quando você já sabe pra onde levar a conversa, sobra atenção pra ouvir o cliente. É isso que deixa a fala natural.</p></details>
