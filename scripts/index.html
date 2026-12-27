@@ -191,6 +191,13 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 /* vídeos */
 .videos{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;margin-top:38px}
 .videos .d{grid-column:span 2}.videos video,.videos iframe{width:100%;border-radius:20px;background:#000}.videos video{object-fit:cover}
+/* nicho */
+.nicho .w{text-align:center}.nicho p.t{margin:12px auto 0}
+.nic{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;max-width:940px;margin:28px auto 0}
+.nic li{background:#D63E00;color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:12px 18px;border-radius:12px;box-shadow:0 10px 20px -12px rgba(214,62,0,.8)}
+.nao{max-width:760px;margin:30px auto 0;background:#171412;color:#fff;border-radius:20px;padding:26px 30px}
+.nao h3{font-size:clamp(21px,2.3vw,26px);font-weight:800}.nao p{margin-top:9px;color:rgba(255,255,255,.82);line-height:1.55}.nao b{color:#FF7A3D}
+@media(max-width:700px){.nic{gap:7px;margin-top:20px}.nic li{font-size:13.5px;padding:9px 11px;border-radius:9px}.nao{margin-top:22px;padding:22px 18px}}
 /* prints de alunos */
 .prints{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 .prints button{position:relative;display:block;width:100%;height:100%;padding:0;font:inherit;text-align:center;cursor:zoom-in;background:#fff;border:2px solid var(--laranja);border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -18px rgba(255,74,0,.45);transition:transform .25s,box-shadow .25s}
@@ -495,6 +502,14 @@ fbq('init','443849876254772');fbq('track','PageView');
   <div class="w c rv z"><span class="olho">Para e pensa</span>
     <p class="g">Se você soubesse exatamente quais táticas e scripts usar com cada cliente, <em>quantas vendas a mais teria feito no mês passado?</em></p></div>
 </section>
+
+<!-- funciona pro meu nicho -->
+<section class="claro b nicho"><div class="w">
+    <div class="c rv"><span class="olho">Será que serve pra mim?</span><h2>Funciona <em>pro meu nicho?</em></h2></div>
+    <p class="t rv">Olha só algumas das áreas que eu já atendi:</p>
+    <ul class="nic rv"><li>Corretor de imóveis</li><li>Vendedor de carros</li><li>Energia solar</li><li>Vendedor de seguros</li><li>Proteção veicular</li><li>Vendedor de roupas</li><li>Médico</li><li>Dentista</li><li>Psicólogo</li><li>Terapeuta</li><li>Nutricionista</li><li>Fisioterapeuta</li><li>Profissional da saúde</li><li>Advogado</li><li>Cabeleireiro</li><li>Mentorias</li><li>Marketing digital</li><li>Gestor de tráfego</li><li>Eventos</li><li>Bolos e festas</li><li>Comida pela internet</li><li>Ar-condicionado</li><li>Profissional de TI</li><li>Serviços de RH</li><li>Prestador de serviço</li></ul>
+    <div class="nao rv"><h3>Não achou a sua?</h3><p>Persuasão não foi feita pra robô. <b>Foi feita pra pessoas.</b> Se você conversa com gente pra vender, as táticas e scripts servem pra você.</p></div>
+</div></section>
 
 <section>
   <div class="w">
