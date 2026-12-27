@@ -175,13 +175,13 @@ h1{font-size:clamp(27px,2.9vw,38px);font-weight:800;letter-spacing:-.035em;line-
 .videos{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;margin-top:38px}
 .videos .d{grid-column:span 2}.videos video,.videos iframe{width:100%;border-radius:20px;background:#000}.videos video{object-fit:cover}
 /* prints de alunos */
-.prints{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
-.prints li{display:flex;flex-direction:column;background:#fff;color:#1E1A18;border-radius:22px;overflow:hidden;border-top:5px solid var(--laranja);box-shadow:0 22px 44px -20px rgba(0,0,0,.75)}
-.prints img{width:100%;padding:16px 12px 12px}
-.prints b{margin-top:auto;padding:13px 16px 15px;border-top:1px solid rgba(30,26,24,.1);font-weight:800;font-size:14.5px;line-height:1.3;color:#D63E00}
+.prints{columns:2;column-gap:28px;max-width:860px;margin:30px auto 0}
+.prints li{break-inside:avoid;padding-bottom:30px}
+.prints img{width:100%;border-radius:20px;border:1px solid rgba(255,255,255,.16)}
+.prints b{display:block;padding-top:12px;text-align:center;font-weight:800;font-size:17px;line-height:1.3}
 .sub{margin-top:clamp(44px,5vw,64px);text-align:center;font-size:clamp(21px,2.3vw,27px)}
 .sub+p.t{text-align:center;margin-top:8px}
-@media(max-width:960px){.prints{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:4px 20px 34px;scrollbar-width:none}.prints::-webkit-scrollbar{display:none}.prints li{flex:0 0 min(82%,330px);scroll-snap-align:center}}
+@media(max-width:700px){.prints{columns:auto;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:0 20px 6px;scrollbar-width:none}.prints::-webkit-scrollbar{display:none}.prints li{flex:0 0 min(90%,350px);scroll-snap-align:center;padding-bottom:0}}
 .v9{aspect-ratio:9/16}.v16{aspect-ratio:16/9}
 .videos figcaption{text-align:center;font-weight:700;padding-top:12px;line-height:1.35}.videos figcaption span{display:block;font-weight:400;font-size:15px;color:var(--fosco)}
 
@@ -482,10 +482,10 @@ fbq('init','443849876254772');fbq('track','PageView');
     <h3 class="sub rv">E olha o que chega <em>no WhatsApp</em></h3>
     <p class="t rv">Mensagens de alunos da mentoria em que eu dou aula.</p>
     <ul class="prints rv" tabindex="0" aria-label="Mensagens de alunos">
-      <li><img src="img/print1.webp" width="815" height="1214" loading="lazy" alt="Mensagem de Marieli Oliveira, closer: Hoje fiz minha primeira call de vendas neste primeiro projeto e deu gol. A análise de call do Rinoel foi crucial pra eu conseguir fechar."><b>Vendeu na primeira call</b></li>
-      <li><img src="img/print2.webp" width="815" height="1196" loading="lazy" alt="Mensagem de Luiz Ricardo agradecendo o aprendizado e as vendas realizadas já nas primeiras calls marcadas."><b>Vendeu nas primeiras calls</b></li>
-      <li><img src="img/print3.webp" width="815" height="992" loading="lazy" alt="Mensagem de Queila: no primeiro dia com a agenda aberta, 6 agendamentos, 5 comparecimentos e 3 fechamentos em call."><b>3 vendas em um dia</b></li>
-      <li><img src="img/print4.webp" width="815" height="1260" loading="lazy" alt="Mensagem de aluno: minha primeira venda high ticket foi feita, com sinal de entrada pago em call."><b>Primeira venda high ticket</b></li>
+      <li><img src="img/zap1.webp" width="1022" height="1403" loading="lazy" alt="Mensagem de Marieli Oliveira, closer: Hoje fiz minha primeira call de vendas neste primeiro projeto e deu gol. A análise de call do Rinoel foi crucial pra eu conseguir fechar."><b>Vendeu na primeira call</b></li>
+      <li><img src="img/zap2.webp" width="1022" height="1394" loading="lazy" alt="Mensagem de Luiz Ricardo agradecendo o aprendizado e as vendas realizadas já nas primeiras calls marcadas."><b>Vendeu nas primeiras calls</b></li>
+      <li><img src="img/zap4.webp" width="1022" height="1919" loading="lazy" alt="Mensagem de aluno: minha primeira venda high ticket foi feita, com sinal de entrada pago em call."><b>Primeira venda high ticket</b></li>
+      <li><img src="img/zap3.webp" width="1022" height="1150" loading="lazy" alt="Mensagem de Queila: no primeiro dia com a agenda aberta, 6 agendamentos, 5 comparecimentos e 3 fechamentos em call."><b>3 vendas em um dia</b></li>
     </ul>
   </div>
 </section>
