@@ -347,11 +347,11 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
 }
 @media(min-width:431px) and (max-width:640px){.topo .fundo img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)!important}}
 @media(max-width:640px){
-  .topo{--l:min(100vw,430px);padding:20px 0 40px}.topo .cab,.topo .cta{width:100%}
+  .topo{--l:min(100vw,430px);--mt:calc(var(--l) - 70px);padding:20px 0 40px}.topo .cab,.topo .cta{width:100%}
   .topo .fundo{width:calc(var(--l)*1.12);height:calc(var(--l)*1.494);left:calc(50% - var(--l)*.616);right:auto;top:10px;bottom:auto}
   .topo .fundo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
-  .topo .fundo::after{background:linear-gradient(#171412,rgba(23,20,18,.6) 14%,transparent 27%,transparent 50%,rgba(23,20,18,.8) 70%,#171412 92%)}
-  .nome{font-size:31px}h1{margin-top:calc(var(--l) - 70px)}
+  .topo .fundo::after{background:linear-gradient(#171412,rgba(23,20,18,.6) 14%,transparent 27%,transparent calc(var(--mt) - 29px),rgba(23,20,18,.8) calc(var(--mt) + 88px),#171412 calc(var(--mt) + 217px))}
+  .nome{font-size:31px}h1{font-size:calc(var(--l)*.069);max-width:calc(var(--l) - 36px);margin-top:var(--mt)}
   .btn{width:100%}
   .topo .promessa{font-size:15px;line-height:1.5;margin-top:12px}
   .topo .selos{justify-content:center}
@@ -374,7 +374,8 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
   .fixo.on{transform:none;visibility:visible}.fixo .btn{min-height:54px;padding:12px;box-shadow:none}
 }
 /* celulares pequenos: título inteiro acima do botão fixo */
-@media(max-width:374px){h1{font-size:23px;margin-top:calc(var(--l) - 96px)}}
+/* svh nao muda quando a barra do navegador encolhe: sobe o titulo em tela baixa sem trocar de tamanho ao rolar */
+@supports(height:1svh){@media(max-width:640px){.topo{--mt:max(calc(var(--l)*.5),min(calc(var(--l) - 70px),calc(100svh - 190px - var(--l)*.393)))}}}
 @media(max-width:389px){.pack h3{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
