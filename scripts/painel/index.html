@@ -267,12 +267,19 @@ function tabela(){
   $('ped').innerHTML=R.pedidos.length?'<thead><tr><th>Quando</th><th>Situação</th><th>Pagamento</th><th>Origem</th></tr></thead><tbody>'+R.pedidos.slice(0,12).map(v=>{const t=v.a||v.t;return `<tr><td>${dm(P.diaSP(t))} ${P.horaSP(t)}</td><td>${esc(ST[v.s]||v.s)}</td><td>${esc(PAGO[v.m]||v.m)}</td><td>${esc((P.NOMES[v.o]||P.NOMES.outros))}${v.c?' · <b>'+esc(v.c)+'</b>':''}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="vazio">Nenhum pedido nesse período.</td></tr></tbody>';
 }
 // Tabela por palavra-chave: todas as palavras do período, com filtro por canal.
+// O link dos novos seguidores não leva palavra: o que não tem ?v= entra numa linha só, "novo seguidor".
+function linhas(){
+  const x=R.por.seguidores,com=R.videos.filter(v=>v.origem==='seguidores'),v={nome:'novo seguidor',origem:'seguidores'};
+  ['visitantes','checkout','preencheu','vendas','valor','aguardando'].forEach(k=>v[k]=Math.max(0,x[k]-com.reduce((a,c)=>a+c[k],0)));
+  return v.visitantes||v.checkout||v.preencheu||v.vendas?[...R.videos,v]:R.videos;
+}
 function palavras(){
-  const tem=P.ORDEM.filter(o=>R.videos.some(v=>v.origem===o));
+  const todas=linhas();
+  const tem=P.ORDEM.filter(o=>todas.some(v=>v.origem===o));
   if(E.canal!=='todos'&&!tem.includes(E.canal))E.canal='todos';
-  $('canais').innerHTML=R.videos.length?[['todos','Todos os canais',COR.demais],...tem.map(o=>[o,P.NOMES[o],cor(o)])].map(c=>`<button type="button" data-v="${c[0]}" style="--c:${c[2]}" aria-pressed="${E.canal===c[0]}">${c[1]}</button>`).join(''):'';
+  $('canais').innerHTML=todas.length?[['todos','Todos os canais',COR.demais],...tem.map(o=>[o,P.NOMES[o],cor(o)])].map(c=>`<button type="button" data-v="${c[0]}" style="--c:${c[2]}" aria-pressed="${E.canal===c[0]}">${c[1]}</button>`).join(''):'';
   const conv=v=>v.visitantes?v.vendas/v.visitantes:v.vendas?1:0;
-  const lista=R.videos.filter(v=>E.canal==='todos'||v.origem===E.canal).sort(E.ordem==='conv'?(a,b)=>conv(b)-conv(a)||b.vendas-a.vendas:E.ordem==='visitantes'?(a,b)=>b.visitantes-a.visitantes||b.vendas-a.vendas:(a,b)=>b.vendas-a.vendas||b.valor-a.valor||b.visitantes-a.visitantes);
+  const lista=todas.filter(v=>E.canal==='todos'||v.origem===E.canal).sort(E.ordem==='conv'?(a,b)=>conv(b)-conv(a)||b.vendas-a.vendas:E.ordem==='visitantes'?(a,b)=>b.visitantes-a.visitantes||b.vendas-a.vendas:(a,b)=>b.vendas-a.vendas||b.valor-a.valor||b.visitantes-a.visitantes);
   if(!lista.length){$('vid').innerHTML='<tbody><tr><td class="vazio" style="white-space:normal">Nenhuma palavra-chave nesse período. Coloque ?v=palavra no fim do link de cada vídeo, story ou anúncio (o ManyChat já faz isso no comentário do reels).</td></tr></tbody>';return}
   const t=lista.reduce((a,v)=>{['visitantes','checkout','preencheu','vendas','valor','aguardando'].forEach(k=>a[k]+=v[k]);return a},{visitantes:0,checkout:0,preencheu:0,vendas:0,valor:0,aguardando:0});
   const l=(v,tot)=>`<tr class="${tot?'tot':v.visitantes||v.vendas||v.preencheu?'':'zero'}"><td>${tot?'Total':`<i class="dot" style="--c:${cor(v.origem)}"></i>${esc(v.nome)}`}</td><td class="canal">${tot?'':esc(P.NOMES[v.origem]||'')}</td><td>${num(v.visitantes)}</td><td>${num(v.checkout)}</td><td>${pct(v.checkout,v.visitantes)}</td><td>${num(v.preencheu)}</td><td>${num(v.vendas)}${v.aguardando?`<small> +${num(v.aguardando)} aguardando</small>`:''}</td><td>${pct(v.vendas,v.checkout)}</td><td><b>${pct(v.vendas,v.visitantes)}</b></td><td>${brl(v.valor)}</td></tr>`;
