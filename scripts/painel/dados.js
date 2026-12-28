@@ -96,6 +96,9 @@
 
   function vazio() { return { views: 0, visitantes: 0, oferta: 0, checkout: 0, preencheu: 0, pessoas: new Set(), vendas: 0, valor: 0, liquido: 0, aguardando: 0, reembolsos: 0, recusadas: 0 }; }
 
+  // O ManyChat mandou o link com o código do campo no lugar da palavra (25 a 28/12/2026), só no caminho de duas mensagens do S60.
+  var APELIDO = { cuf_14959859: 's60' };
+
   function calcular(tsv, ini, fim) {
     var por = {}, dias = {}, videos = {};
     ORDEM.forEach(function (o) { por[o] = vazio(); });
@@ -108,7 +111,7 @@
       });
     });
     // Conteúdo (?v=): chave "canal~nome"
-    var video = function (o, c) { var k = o + '~' + c; return videos[k] || (videos[k] = { nome: c, origem: o, visitantes: 0, checkout: 0, pessoas: new Set(), preencheu: 0, vendas: 0, valor: 0, aguardando: 0 }); };
+    var video = function (o, c) { c = APELIDO[c] || c; var k = o + '~' + c; return videos[k] || (videos[k] = { nome: c, origem: o, visitantes: 0, checkout: 0, pessoas: new Set(), preencheu: 0, vendas: 0, valor: 0, aguardando: 0 }); };
     faixa(ini, fim).forEach(function (d) {
       var dd = (tsv.conteudo || {})[d] || {};
       Object.keys(dd).forEach(function (k) {
