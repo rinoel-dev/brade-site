@@ -81,7 +81,7 @@ section{margin-bottom:54px}
 .cal .ok{width:100%;background:var(--charcoal);color:#fff}.cal .ok:hover{background:var(--soft)!important}
 @media(max-width:700px){#mud{width:100%;font-size:16px}#modo{display:flex;width:100%}#modo button{flex:1;padding:6px 8px;font-size:14px;justify-content:center;text-align:center}.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
 /* funis */
-.funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}#funis>article:last-child:nth-child(odd){grid-column:1/-1}}
+.funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}#funis>article:first-child{grid-column:1/-1}}
 .fu{background:var(--mid);padding:20px 22px 22px}
 .fu h3{margin:0 0 16px;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center}
 .fu .et{display:grid;grid-template-columns:repeat(3,1fr) 104px;column-gap:4px;grid-template-rows:auto 118px auto}
@@ -279,7 +279,7 @@ function funis(){
     <div class="f f3">${num(x.vendas)}</div><div class="rot" style="grid-column:3/5"><strong>Compraram</strong><b>${pct(x.vendas,x.checkout)}</b> do checkout</div>
     <div class="los"><b>${pct(x.vendas,x.visitantes)}</b>visita<br>→ venda</div></div></article>`;
   const fixos=GRUPOS.slice(0,6);
-  $('funis').innerHTML=fixos.map(o=>um(P.NOMES[o],R.por[o],COR[o])).join('')+um('Todos os canais somados',R.total,COR.demais);
+  $('funis').innerHTML=um('Todos os canais somados',R.total,COR.demais)+fixos.map(o=>um(P.NOMES[o],R.por[o],COR[o])).join('');
   $('funisMais').innerHTML=P.ORDEM.filter(o=>!fixos.includes(o)).map(o=>um(P.NOMES[o],R.por[o],COR.demais)).join('');
 }
 function tabela(){
