@@ -19,12 +19,14 @@ h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 :focus-visible{outline:3px solid var(--orange-light);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
 header{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:24px 0}
+header>div:first-child{flex:1 1 262px}header h1{white-space:nowrap}header .sub{line-height:1.35}
 h1{font-weight:900;font-size:30px;letter-spacing:-.035em;text-transform:lowercase;line-height:1.1}
 h2{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2}
 .sub{color:var(--txt);font-size:14px}
 button,.btn{font:700 15px/1.2 Montserrat,sans-serif;color:#fff;background:none;border:1px solid var(--line);padding:0 15px;min-height:44px;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;text-decoration:none}
 button:hover{background:var(--soft)}
 select{font:700 16px/1.2 Montserrat,sans-serif;color:#fff;background:var(--mid);border:1px solid var(--line);min-height:46px;padding:0 12px;border-radius:0}
+#mud{font-size:14px;padding:0 6px 0 8px;min-height:44px;width:186px;cursor:pointer;text-overflow:ellipsis}#mud.on{background:#fff;color:var(--charcoal);border-color:#fff}
 tr.zero td{color:rgba(255,255,255,.5)}
 button[aria-pressed=true]{background:#fff;color:var(--charcoal);border-color:#fff}
 .cta{background:var(--orange);border-color:var(--orange);font-size:19px;font-weight:800;min-height:58px;padding:0 26px}
@@ -73,7 +75,7 @@ section{margin-bottom:54px}
 .cal .hj{text-decoration:underline;text-underline-offset:4px}
 .cal p{font-size:13px;line-height:1.4;color:#5A514C;margin:10px 0}
 .cal .ok{width:100%;background:var(--charcoal);color:#fff}.cal .ok:hover{background:var(--soft)!important}
-@media(max-width:700px){#modo{display:flex;width:100%}#modo button{flex:1;padding:6px 8px;font-size:14px;justify-content:center;text-align:center}.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
+@media(max-width:700px){#mud{width:100%;font-size:16px}#modo{display:flex;width:100%}#modo button{flex:1;padding:6px 8px;font-size:14px;justify-content:center;text-align:center}.cal{right:auto;left:0}#periodo{display:flex;width:100%;flex-wrap:nowrap}#periodo button{padding:0 4px;flex:1 1 auto;justify-content:center;font-size:14px;white-space:nowrap}}
 /* funis */
 .funis{display:grid;gap:18px}@media(min-width:940px){.funis{grid-template-columns:1fr 1fr}#funis>article:last-child:nth-child(odd){grid-column:1/-1}}
 .fu{background:var(--mid);padding:20px 22px 22px}
@@ -121,7 +123,7 @@ tr.tot td{font-weight:800}
   <main id="app" hidden>
     <header>
       <div><h1>painel de vendas</h1><p class="sub" id="sub"></p></div>
-      <div class="ctrl"><div class="seg" id="periodo" role="group" aria-label="Período"></div>
+      <div class="ctrl"><select id="mud" aria-label="Ver os números desde uma mudança"></select><div class="seg" id="periodo" role="group" aria-label="Período"></div>
         <div class="data" id="data"><button type="button" id="abreCal" aria-expanded="false" aria-controls="cal"><span id="calTxt">Escolher data</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg></button><div class="cal" id="cal" role="dialog" aria-label="Escolher data" hidden></div></div>
         <button id="sair" hidden>Sair</button></div>
     </header>
@@ -175,7 +177,12 @@ const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAGO={pix:'Pix',credit_card:'Cartão',boleto:'Boleto'},ST={paid:'Paga',waiting_payment:'Aguardando',refused:'Recusada',refunded:'Reembolsada',chargedback:'Contestada'};
-const E={per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,6)),canal:'todos',ordem:'vendas',gIni:'',gFim:''};
+// Mudanças importantes do dropdown "Desde a mudança", da mais nova pra mais antiga.
+// dia: primeiro dia que conta (as visitas são guardadas por dia, não por hora). nome: curto, vai no dropdown. detalhe: tudo que mudou junto.
+const MUDANCAS=[
+  {dia:'2026-12-29',nome:'Preço R$ 49',detalhe:'preço de R$ 84,56 pra R$ 49 e garantia de 30 dias'}
+];
+const E={mud:0,per:'30',ini:'',fim:'',metrica:'vendas',passo:'dia',modo:'sep',ver:new Set(GRUPOS.slice(0,6)),canal:'todos',ordem:'vendas',gIni:'',gFim:''};
 let dados={},estranhos=0;
 
 function grupo(id,ops,chave){
@@ -185,6 +192,8 @@ function grupo(id,ops,chave){
   marcar();return marcar;
 }
 const marcarPer=grupo('periodo',[['hoje','Hoje'],['ontem','Ontem'],['7','7 dias'],['30','30 dias'],['90','90 dias']],'per');
+$('mud').innerHTML='<option value="">Desde a mudança</option>'+MUDANCAS.map((m,i)=>`<option value="${i}">${dm(m.dia)} · ${esc(m.nome)}</option>`).join('');
+$('mud').onchange=e=>{const v=e.target.value;E.per=v===''?'30':'mud';E.mud=+v;marcarPer();pintar()};
 grupo('metrica',[['vendas','Vendas'],['valor','Faturamento'],['visitantes','Visitantes']],'metrica');
 grupo('passo',[['dia','Por dia'],['semana','Por semana']],'passo');
 grupo('modo',[['sep','Barras separadas'],['juntos','Barras juntas'],['linhas','Linhas sobrepostas']],'modo');
@@ -197,6 +206,7 @@ $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b
 function datas(){
   const h=P.diaSP(Date.now());
   if(E.per==='cal')return [E.ini,E.fim];
+  if(E.per==='mud')return [MUDANCAS[E.mud].dia,h];
   if(E.per==='hoje')return [h,h];
   if(E.per==='ontem'){const o=P.somaDias(h,-1);return [o,o]}
   return [P.somaDias(h,1-E.per),h];
@@ -237,7 +247,8 @@ function pintar(){
   R=P.calcular(dados,ini,fim);
   const A=P.calcular(dados,P.somaDias(ini,-dias),P.somaDias(ini,-1)).total,T=R.total,ano=d=>d.slice(0,4)===hoje.slice(0,4)?dm(d):dm(d)+'/'+d.slice(0,4);
   const faixa=ini===fim?ano(ini):`${ano(ini)} a ${ano(fim)}`;
-  $('sub').textContent=E.per==='hoje'?'Hoje, '+faixa:E.per==='ontem'?'Ontem, '+faixa:ini===fim?'Dia '+faixa:'De '+faixa;
+  $('mud').value=E.per==='mud'?E.mud:'';$('mud').classList.toggle('on',E.per==='mud');
+  $('sub').textContent=E.per==='mud'?`Desde ${ano(ini)}: ${MUDANCAS[E.mud].detalhe}`:E.per==='hoje'?'Hoje, '+faixa:E.per==='ontem'?'Ontem, '+faixa:ini===fim?'Dia '+faixa:'De '+faixa;
   $('calTxt').textContent=E.per==='cal'?faixa:'Escolher data';$('abreCal').setAttribute('aria-pressed',E.per==='cal');
   const antes=E.per==='hoje'?'ontem':dias===1?'dia anterior':`${dias} dias antes`;
   $('kpis').innerHTML=[
