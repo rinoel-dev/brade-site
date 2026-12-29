@@ -3,7 +3,7 @@
 window.TSV = {
   checkout: 'https://pay.kiwify.com.br/uBxOStL',
   produto: '53fac8d0-eebd-11f1-83dc-a14094b2c267',
-  preco: 84.56,
+  preco: 49,
   campanha: 'taticas-scripts',
   // Em localhost usa o banco falso do servidor de teste, pra não sujar os dados reais.
   db: /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
